@@ -25,8 +25,10 @@ export default defineConfig({
 			],
 			components: {
 				Header: './src/components/Header.astro',
+				ThemeProvider: './src/components/ThemeProvider.astro',
 			},
 			customCss: ['./src/styles/custom.css'],
+
 			sidebar: [
 				{
 					label: 'Getting Started',
@@ -80,7 +82,7 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Open Flow Format',
+					label: 'Flow Format',
 					items: [
 						{ label: 'Spec Overview', slug: 'spec' },
 						{ label: 'Specification 1.0', slug: 'spec/specification' },

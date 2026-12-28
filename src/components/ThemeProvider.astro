@@ -1,0 +1,28 @@
+{/* Inlined to avoid FOUC. Defaults to dark when starlight-theme is unset. */}
+<script is:inline>
+	(() => {
+		const key = 'starlight-theme';
+		let stored = null;
+		try {
+			stored =
+				typeof localStorage !== 'undefined' ? localStorage.getItem(key) : null;
+		} catch {
+			/* private mode / blocked storage */
+		}
+		if (stored === null) {
+			try {
+				localStorage.setItem(key, 'dark');
+			} catch {
+				/* private mode / blocked storage */
+			}
+			stored = 'dark';
+		}
+		const theme =
+			stored === 'light' || stored === 'dark'
+				? stored
+				: window.matchMedia('(prefers-color-scheme: light)').matches
+					? 'light'
+					: 'dark';
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>

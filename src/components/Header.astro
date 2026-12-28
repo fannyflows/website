@@ -13,7 +13,7 @@ const shouldRenderSearch =
 
 const nav = [
 	{ label: 'Docs', href: '/docs/quickstart/' },
-	{ label: 'Spec', href: '/spec/' },
+	{ label: 'Flow Format', href: '/spec/' },
 	{ label: 'Live Demo', href: '/demo/' },
 	{ label: 'pub.dev', href: 'https://pub.dev/packages/fanny', external: true },
 	{
@@ -71,6 +71,8 @@ const nav = [
 			padding: 0.25rem;
 			margin: -0.25rem;
 			min-width: 0;
+			display: flex;
+			align-items: center;
 		}
 
 		.site-nav {
@@ -87,6 +89,10 @@ const nav = [
 			font-size: var(--sl-text-sm);
 			font-weight: 500;
 			white-space: nowrap;
+			display: inline-flex;
+			align-items: center;
+			min-height: 2rem;
+			line-height: 1;
 		}
 
 		.site-nav__link:hover {
@@ -140,6 +146,7 @@ const nav = [
 					1fr
 					auto;
 				align-content: center;
+				align-items: center;
 			}
 		}
 	}

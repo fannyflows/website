@@ -1,0 +1,516 @@
+---
+import '../styles/landing.css';
+
+const title = 'Fanny — In-app JSON UI flows for Flutter';
+const description =
+	'Run QA journeys, interactive demos, AI-authored flows, and CI gates inside debug, profile, and release builds — no external test drivers.';
+const site = 'https://fannyflows.dev';
+
+/** Canonical sign_in catalog shown on the hero (also scraped by docs tests). */
+const signInFlowJson = `{
+  "$schema": "https://fannyflows.dev/schema/1.0.json",
+  "fannyFlow": "1.0",
+  "flows": [
+    {
+      "id": "sign_in",
+      "name": "Sign in",
+      "steps": [
+        {
+          "id": "email",
+          "name": "Enter email",
+          "action": "ui.enterText",
+          "params": { "key": "emailField", "text": "ada@field.test" }
+        },
+        {
+          "id": "submit",
+          "name": "Tap sign in",
+          "action": "ui.tap",
+          "params": { "key": "signInButton" }
+        },
+        {
+          "id": "landed",
+          "name": "Home is visible",
+          "action": "ui.waitFor",
+          "params": { "key": "homeTitle", "visible": true }
+        }
+      ]
+    }
+  ]
+}`;
+
+const k = (text: string) => `<span class="tok-key">${text}</span>`;
+const strTok = (text: string) => `<span class="tok-str">${text}</span>`;
+const punct = (text: string) => `<span class="tok-punct">${text}</span>`;
+const num = (text: string) => `<span class="tok-num">${text}</span>`;
+
+/** Lightweight JSON highlighter for the hero code card. */
+function highlightJson(raw: string): string {
+	return raw.replace(
+		/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[{}\[\],]/g,
+		(match, stringLiteral: string | undefined, isKey: string | undefined, literal: string | undefined) => {
+			if (stringLiteral !== undefined) {
+				return isKey ? `${k(stringLiteral)}${isKey}` : strTok(stringLiteral);
+			}
+			if (literal !== undefined) {
+				return literal === 'true' || literal === 'false' || literal === 'null'
+					? num(literal)
+					: match;
+			}
+			if (/^-?\d/.test(match)) return num(match);
+			return punct(match === '{' || match === '}' ? `&#${match === '{' ? 123 : 125};` : match);
+		},
+	);
+}
+
+const signInHighlight = highlightJson(signInFlowJson);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={`${site}/`} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={`${site}/`} />
+		<meta property="og:image" content={`${site}/images/fanny-mark.png`} />
+		<meta name="twitter:card" content="summary" />
+		<link rel="icon" href="/images/fanny-mark.png" type="image/png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		{/* Match Starlight's starlight-theme key; default dark on first visit. */}
+		<script is:inline>
+			(() => {
+				const key = 'starlight-theme';
+				let stored = null;
+				try {
+					stored =
+						typeof localStorage !== 'undefined'
+							? localStorage.getItem(key)
+							: null;
+				} catch {
+					/* private mode / blocked storage */
+				}
+				if (stored === null) {
+					try {
+						localStorage.setItem(key, 'dark');
+					} catch {
+						/* private mode / blocked storage */
+					}
+					stored = 'dark';
+				}
+				const theme =
+					stored === 'light' || stored === 'dark'
+						? stored
+						: window.matchMedia('(prefers-color-scheme: light)').matches
+							? 'light'
+							: 'dark';
+				document.documentElement.dataset.theme =
+					theme === 'light' ? 'light' : 'dark';
+			})();
+		</script>
+	</head>
+	<body class="landing">
+		<header class="lp-nav">
+			<div class="lp-shell lp-nav__inner">
+				<a class="lp-brand" href="/" aria-label="Fanny home">
+					<img src="/images/fanny-mark.png" alt="" width="28" height="28" />
+					<span>Fanny</span>
+				</a>
+
+				<nav class="lp-nav__links" aria-label="Primary">
+					<a href="/docs/quickstart/">Docs</a>
+					<a href="/docs/quickstart/">Search docs</a>
+					<a href="/spec/">Flow Format</a>
+					<a href="/demo/">Live Demo</a>
+				</nav>
+
+				<div class="lp-nav__actions">
+					<a
+						class="lp-pub-link"
+						href="https://pub.dev/packages/fanny"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						pub.dev
+					</a>
+					<a
+						class="lp-icon-btn"
+						href="https://github.com/fannyflows/fanny"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="GitHub repository"
+					>
+						<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M12 2C6.477 2 2 6.586 2 12.253c0 4.527 2.865 8.363 6.839 9.722.5.094.683-.222.683-.486 0-.24-.009-.875-.014-1.717-2.782.617-3.369-1.37-3.369-1.37-.455-1.177-1.11-1.49-1.11-1.49-.908-.635.069-.622.069-.622 1.003.072 1.532 1.053 1.532 1.053.892 1.561 2.341 1.11 2.91.849.091-.661.35-1.11.636-1.365-2.22-.258-4.555-1.135-4.555-5.051 0-1.116.39-2.028 1.03-2.743-.103-.258-.447-1.296.098-2.701 0 0 .84-.274 2.75 1.047A9.35 9.35 0 0 1 12 6.844c.85.004 1.705.117 2.504.343 1.909-1.321 2.747-1.047 2.747-1.047.547 1.405.203 2.443.1 2.701.64.715 1.028 1.627 1.028 2.743 0 3.926-2.339 4.79-4.566 5.043.359.316.679.94.679 1.895 0 1.368-.012 2.47-.012 2.807 0 .267.18.586.688.486A10.27 10.27 0 0 0 22 12.253C22 6.586 17.523 2 12 2Z"
+							></path>
+						</svg>
+					</a>
+					<button
+						type="button"
+						class="lp-theme-btn"
+						id="theme-toggle"
+						aria-label="Toggle light and dark theme"
+					>
+						<svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M21 14.3A9.1 9.1 0 0 1 9.7 3 7.8 7.8 0 1 0 21 14.3Z"
+							></path>
+						</svg>
+						<svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16v2m0 16v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M2 12h2m16 0h2M4.2 19.8l1.4-1.4m12.8-12.8 1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								fill="none"
+							></path>
+						</svg>
+					</button>
+					<button
+						type="button"
+						class="lp-menu-btn"
+						id="menu-toggle"
+						aria-expanded="false"
+						aria-controls="mobile-menu"
+						aria-label="Open menu"
+					>
+						<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M4 7h16v2H4V7Zm0 4h16v2H4v-2Zm0 4h16v2H4v-2Z"
+							></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+			<div class="lp-shell lp-menu-panel" id="mobile-menu">
+				<a href="/docs/quickstart/">Docs</a>
+				<a href="/docs/quickstart/">Search docs</a>
+				<a href="/spec/">Flow Format</a>
+				<a href="/demo/">Live Demo</a>
+				<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
+					>pub.dev</a
+				>
+				<a
+					href="https://github.com/fannyflows/fanny"
+					target="_blank"
+					rel="noopener noreferrer">GitHub</a
+				>
+			</div>
+		</header>
+
+		<main>
+			<section class="lp-shell lp-hero">
+				<div class="lp-hero__copy">
+					<span class="lp-pill">
+						<span class="lp-pill__dot" aria-hidden="true"></span>
+						Flow Format 1.0 · Apache 2.0
+					</span>
+					<h1>In-app JSON UI flows for Flutter</h1>
+					<p class="lp-hero__sub">
+						Run QA journeys, interactive demos, AI-authored flows, and CI gates
+						inside debug, profile, and release builds — no external test drivers.
+					</p>
+					<div class="lp-cta-row">
+						<a class="lp-btn lp-btn--primary" href="/demo/">Try live demo</a>
+						<a class="lp-btn lp-btn--ghost" href="/docs/quickstart/">Read the docs</a>
+					</div>
+					<div class="lp-install" role="group" aria-label="Install command">
+						<code id="install-cmd">flutter pub add fanny</code>
+						<button type="button" class="lp-install__copy" id="copy-install">
+							Copy
+						</button>
+					</div>
+				</div>
+
+				<aside class="lp-code-card" aria-label="Example sign_in flow">
+					<div class="lp-code-card__glow" aria-hidden="true"></div>
+					<div class="lp-code-card__tabs">
+						<div class="lp-code-card__dots" aria-hidden="true">
+							<span></span><span></span><span></span>
+						</div>
+						<span class="lp-code-card__file">assets/dev_flows/sign_in.json</span>
+					</div>
+					<pre><code set:html={signInHighlight}></code></pre>
+				</aside>
+			</section>
+
+			<ul class="lp-shell lp-trust">
+				<li>
+					<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
+						>pub.dev</a
+					>
+				</li>
+				<li>
+					<a
+						href="https://pub.dev/packages/fanny_mcp"
+						target="_blank"
+						rel="noopener noreferrer">fanny_mcp</a
+					>
+				</li>
+				<li>
+					<a
+						href="https://github.com/fannyflows/fanny"
+						target="_blank"
+						rel="noopener noreferrer">GitHub</a
+					>
+				</li>
+				<li><a href="/spec/">Flow Format</a></li>
+			</ul>
+
+			<section class="lp-shell lp-section">
+				<div class="lp-section__head">
+					<h2>Built for every seat at the table</h2>
+					<p>
+						One JSON format for QA, product, MCP authoring, and release gates —
+						replayed inside the build you already ship.
+					</p>
+				</div>
+				<div class="lp-bento">
+					<article class="lp-card">
+						<span class="lp-card__icon" aria-hidden="true">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+								<path
+									d="M9 11.5 11 13.5 15.5 9M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"></path>
+							</svg>
+						</span>
+						<h3>QA &amp; PMs</h3>
+						<p>
+							Run flows from the in-app HUD, record journeys, scrub failures with
+							Time Machine, and export step-by-step guides without leaving the
+							build.
+						</p>
+					</article>
+					<article class="lp-card">
+						<span class="lp-card__icon" aria-hidden="true">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+								<path
+									d="M8 8h.01M16 8h.01M9.5 15c.9.7 1.9 1 2.5 1s1.6-.3 2.5-1M7 4h10l2 5-7 9-7-9 2-5Z"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"></path>
+							</svg>
+						</span>
+						<h3>AI &amp; MCP</h3>
+						<p>
+							Author with{' '}
+							<a
+								href="https://pub.dev/packages/fanny_mcp"
+								target="_blank"
+								rel="noopener noreferrer">fanny_mcp</a
+							>
+							{' '}and the Claude Code plugin. Agents explore once; the JSON
+							replays deterministically without a model.
+						</p>
+					</article>
+					<article class="lp-card">
+						<span class="lp-card__icon" aria-hidden="true">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+								<path
+									d="M5 17h14M7 13V7a5 5 0 0 1 10 0v6M9 17v2a3 3 0 0 0 6 0v-2"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"></path>
+							</svg>
+						</span>
+						<h3>CI &amp; Automation</h3>
+						<p>
+							Gate releases with <code>fanny_ci</code> and GitHub Actions. Ship
+							JUnit and Cucumber reports, and apply automatic selector repair
+							patches when the UI moves.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section">
+				<div class="lp-showcase">
+					<div>
+						<div class="lp-section__head">
+							<h2>See it run</h2>
+							<p>Three steps from zero to a replayable in-app journey.</p>
+						</div>
+						<ol class="lp-steps">
+							<li>
+								<span class="lp-steps__n">1</span>
+								<div>
+									<strong>Add <code>fanny</code> &amp; wire handlers</strong>
+									<p>Install the package and register UI actions in your app.</p>
+								</div>
+							</li>
+							<li>
+								<span class="lp-steps__n">2</span>
+								<div>
+									<strong>Record or generate a JSON flow</strong>
+									<p>
+										Capture a journey from the HUD or author it as portable JSON.
+									</p>
+								</div>
+							</li>
+							<li>
+								<span class="lp-steps__n">3</span>
+								<div>
+									<strong>Replay in-app or in CI</strong>
+									<p>
+										Run from debug, profile, or release — and gate merges with
+										reports.
+									</p>
+								</div>
+							</li>
+						</ol>
+						<div class="lp-cta-row">
+							<a class="lp-btn lp-btn--ghost" href="/docs/quickstart/"
+								>Quickstart</a
+							>
+							<a class="lp-btn lp-btn--primary" href="/demo/">Open live demo</a>
+						</div>
+					</div>
+					<figure class="lp-device">
+						<div class="lp-device__screen">
+							<img
+								src="/images/fanny_demo.gif"
+								alt="Fanny demo: recording and replaying an in-app flow"
+								width="360"
+								height="640"
+								loading="lazy"
+							/>
+						</div>
+					</figure>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section">
+				<div class="lp-format">
+					<div>
+						<h2>Flow Format 1.0</h2>
+						<p>
+							A portable JSON format with a published schema, conformance suite,
+							and clear Flutter bindings — so flows stay readable, reviewable,
+							and shareable across tools.
+						</p>
+					</div>
+					<div class="lp-format__links">
+						<a class="lp-btn lp-btn--ghost" href="/schema/1.0.json">Schema 1.0</a>
+						<a class="lp-btn lp-btn--primary" href="/spec/">Read the spec</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="lp-footer">
+			<div class="lp-shell lp-footer__inner">
+				<a class="lp-brand" href="/">
+					<img src="/images/fanny-mark.png" alt="" width="28" height="28" />
+					<span>Fanny</span>
+				</a>
+				<ul class="lp-footer__links">
+					<li>
+						<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
+							>fanny</a
+						>
+					</li>
+					<li>
+						<a
+							href="https://pub.dev/packages/fanny_mcp"
+							target="_blank"
+							rel="noopener noreferrer">fanny_mcp</a
+						>
+					</li>
+					<li><a href="/docs/quickstart/">Docs</a></li>
+					<li><a href="/spec/">Flow Format</a></li>
+					<li><a href="/demo/">Live Demo</a></li>
+					<li>
+						<a
+							href="https://github.com/fannyflows/fanny"
+							target="_blank"
+							rel="noopener noreferrer">GitHub</a
+						>
+					</li>
+				</ul>
+				<a href="mailto:hello@fannyflows.dev">hello@fannyflows.dev</a>
+			</div>
+		</footer>
+
+		<script is:inline>
+			(() => {
+				const storageKey = 'starlight-theme';
+
+				const readTheme = () => {
+					try {
+						return typeof localStorage !== 'undefined'
+							? localStorage.getItem(storageKey)
+							: null;
+					} catch {
+						return null;
+					}
+				};
+
+				const applyTheme = (theme) => {
+					document.documentElement.dataset.theme = theme;
+					try {
+						localStorage.setItem(storageKey, theme);
+					} catch {
+						/* private mode / blocked storage */
+					}
+				};
+
+				const toggle = document.getElementById('theme-toggle');
+				toggle?.addEventListener('click', () => {
+					const current =
+						document.documentElement.dataset.theme ||
+						(readTheme() === 'light' ? 'light' : 'dark');
+					applyTheme(current === 'light' ? 'dark' : 'light');
+				});
+
+				const menuBtn = document.getElementById('menu-toggle');
+				const menu = document.getElementById('mobile-menu');
+				menuBtn?.addEventListener('click', () => {
+					const open = menu?.classList.toggle('is-open') ?? false;
+					menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+					menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+				});
+
+				const copyBtn = document.getElementById('copy-install');
+				const cmd = document.getElementById('install-cmd');
+				copyBtn?.addEventListener('click', async () => {
+					const text = cmd?.textContent?.trim() || 'flutter pub add fanny';
+					try {
+						await navigator.clipboard.writeText(text);
+					} catch {
+						const ta = document.createElement('textarea');
+						ta.value = text;
+						document.body.appendChild(ta);
+						ta.select();
+						document.execCommand('copy');
+						ta.remove();
+					}
+					copyBtn.textContent = 'Copied';
+					copyBtn.classList.add('is-copied');
+					setTimeout(() => {
+						copyBtn.textContent = 'Copy';
+						copyBtn.classList.remove('is-copied');
+					}, 1600);
+				});
+			})();
+		</script>
+	</body>
+</html>
