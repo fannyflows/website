@@ -19,8 +19,8 @@ const IMAGES_OUT = path.join(websiteRoot, 'public/images');
 const SCHEMA_OUT = path.join(websiteRoot, 'public/schema');
 const ASSETS_MARK = path.join(websiteRoot, 'src/assets/fanny-mark.png');
 
-const GITHUB_BLOB = 'https://github.com/lovemydocs/fanny/blob/main';
-const GITHUB_RAW = 'https://raw.githubusercontent.com/lovemydocs/fanny/main';
+const GITHUB_BLOB = 'https://github.com/fannyflows/fanny/blob/main';
+const GITHUB_RAW = 'https://raw.githubusercontent.com/fannyflows/fanny/main';
 
 /** Map source basenames → Starlight slug (no leading/trailing slash). */
 const DOC_SLUGS = Object.fromEntries(
@@ -134,7 +134,7 @@ function rewriteHref(href, kind, sourceFile) {
 	if (/^https?:\/\//i.test(href)) {
 		// Rewrite raw GitHub image URLs to local /images/
 		const rawImg = href.match(
-			/^https:\/\/raw\.githubusercontent\.com\/lovemydocs\/fanny\/[^/]+\/doc\/(?:images\/)?([^?#]+\.(?:png|jpe?g|gif|webp|svg))(?:\?[^#]*)?(#.*)?$/i,
+			/^https:\/\/raw\.githubusercontent\.com\/fannyflows\/fanny\/[^/]+\/doc\/(?:images\/)?([^?#]+\.(?:png|jpe?g|gif|webp|svg))(?:\?[^#]*)?(#.*)?$/i,
 		);
 		if (rawImg) {
 			return `/images/${rawImg[1]}${rawImg[2] || ''}`;
