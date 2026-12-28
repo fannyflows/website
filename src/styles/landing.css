@@ -673,8 +673,23 @@ html[data-theme='light'] .tok-num {
 .lp-device__screen img {
 	width: 100%;
 	height: auto;
-	aspect-ratio: 9 / 16;
+	aspect-ratio: 360 / 779;
 	object-fit: cover;
+	display: block;
+}
+
+.lp-device__still {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lp-device__gif {
+		display: none;
+	}
+
+	.lp-device__still {
+		display: block;
+	}
 }
 
 /* Format banner */

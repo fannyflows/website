@@ -62,11 +62,28 @@ function copyFile(src, dest) {
 }
 
 function stripMd(text) {
-	return text
+	const codes = [];
+	let out = text.replace(/`([^`]+)`/g, (_, code) => {
+		codes.push(code);
+		return `\0CODE${codes.length - 1}\0`;
+	});
+	out = out
 		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-		.replace(/[*_`#]/g, '')
+		.replace(/[*_#]/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
+	return out.replace(/\0CODE(\d+)\0/g, (_, i) => codes[Number(i)]);
+}
+
+/** Truncate at a word boundary when possible. */
+function truncateAtWord(text, max) {
+	if (text.length <= max) return text;
+	const sliced = text.slice(0, max);
+	const lastSpace = sliced.lastIndexOf(' ');
+	if (lastSpace > Math.floor(max * 0.6)) {
+		return sliced.slice(0, lastSpace).trimEnd();
+	}
+	return sliced.trimEnd();
 }
 
 function extractFrontmatter(body) {
@@ -106,7 +123,7 @@ function extractFrontmatter(body) {
 		descParts.push(stripMd(line));
 		if (descParts.join(' ').length > 140) break;
 	}
-	description = descParts.join(' ').slice(0, 160).trim();
+	description = truncateAtWord(descParts.join(' '), 160);
 	if (!title) title = 'Untitled';
 	if (!description) description = title;
 
@@ -317,7 +334,12 @@ function syncImages() {
 	rmrf(IMAGES_OUT);
 	ensureDir(IMAGES_OUT);
 
-	for (const name of ['fanny-mark.png', 'fanny-banner.jpg', 'fanny_demo.gif']) {
+	for (const name of [
+		'fanny-mark.png',
+		'fanny-banner.jpg',
+		'fanny_demo.gif',
+		'fanny_demo_still.png',
+	]) {
 		const src = path.join(DOC_SRC, name);
 		if (fs.existsSync(src)) copyFile(src, path.join(IMAGES_OUT, name));
 	}

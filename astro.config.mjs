@@ -16,6 +16,22 @@ export default defineConfig({
 				alt: 'Fanny',
 				replacesTitle: true,
 			},
+			head: [
+				{
+					tag: 'meta',
+					attrs: {
+						property: 'og:image',
+						content: 'https://fannyflows.dev/images/fanny-banner.jpg',
+					},
+				},
+				{
+					tag: 'meta',
+					attrs: {
+						name: 'twitter:image',
+						content: 'https://fannyflows.dev/images/fanny-banner.jpg',
+					},
+				},
+			],
 			social: [
 				{
 					icon: 'github',
@@ -33,6 +49,7 @@ export default defineConfig({
 				{
 					label: 'Getting Started',
 					items: [
+						{ label: 'Overview', slug: 'docs' },
 						{ label: 'Why Fanny', slug: 'docs/why-fanny' },
 						{ label: 'Quickstart', slug: 'docs/quickstart' },
 						{ label: 'Field Desk Demo', slug: 'docs/field-desk-demo' },
@@ -56,7 +73,6 @@ export default defineConfig({
 						{ label: 'HUD', slug: 'docs/hud' },
 						{ label: 'Time Machine', slug: 'docs/time-machine' },
 						{ label: 'Named Screenshots', slug: 'docs/named-screenshots' },
-						{ label: 'Screenshots', slug: 'docs/screenshots' },
 						{ label: 'Accessibility X-Ray', slug: 'docs/accessibility-xray' },
 						{ label: 'Selector Repair', slug: 'docs/selector-repair' },
 					],
@@ -82,7 +98,7 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Flow Format',
+					label: 'Flow Format 1.0',
 					items: [
 						{ label: 'Spec Overview', slug: 'spec' },
 						{ label: 'Specification 1.0', slug: 'spec/specification' },

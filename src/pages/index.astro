@@ -127,8 +127,8 @@ const signInHighlight = highlightJson(signInFlowJson);
 				</a>
 
 				<nav class="lp-nav__links" aria-label="Primary">
-					<a href="/docs/quickstart/">Docs</a>
-					<a href="/docs/quickstart/">Search docs</a>
+					<a href="/docs/">Docs</a>
+					<a href="/docs/">Search docs</a>
 					<a href="/spec/">Flow Format</a>
 					<a href="/demo/">Live Demo</a>
 				</nav>
@@ -197,8 +197,8 @@ const signInHighlight = highlightJson(signInFlowJson);
 				</div>
 			</div>
 			<div class="lp-shell lp-menu-panel" id="mobile-menu">
-				<a href="/docs/quickstart/">Docs</a>
-				<a href="/docs/quickstart/">Search docs</a>
+				<a href="/docs/">Docs</a>
+				<a href="/docs/">Search docs</a>
 				<a href="/spec/">Flow Format</a>
 				<a href="/demo/">Live Demo</a>
 				<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
@@ -226,7 +226,7 @@ const signInHighlight = highlightJson(signInFlowJson);
 					</p>
 					<div class="lp-cta-row">
 						<a class="lp-btn lp-btn--primary" href="/demo/">Try live demo</a>
-						<a class="lp-btn lp-btn--ghost" href="/docs/quickstart/">Read the docs</a>
+						<a class="lp-btn lp-btn--ghost" href="/docs/">Read the docs</a>
 					</div>
 					<div class="lp-install" role="group" aria-label="Install command">
 						<code id="install-cmd">flutter pub add fanny</code>
@@ -335,8 +335,8 @@ const signInHighlight = highlightJson(signInFlowJson);
 						<h3>CI &amp; Automation</h3>
 						<p>
 							Gate releases with <code>fanny_ci</code> and GitHub Actions. Ship
-							JUnit and Cucumber reports, and apply automatic selector repair
-							patches when the UI moves.
+							JUnit and Cucumber reports, and generate selector-repair patches
+							you can optionally apply when the UI moves.
 						</p>
 					</article>
 				</div>
@@ -387,10 +387,19 @@ const signInHighlight = highlightJson(signInFlowJson);
 					<figure class="lp-device">
 						<div class="lp-device__screen">
 							<img
+								class="lp-device__gif"
 								src="/images/fanny_demo.gif"
 								alt="Fanny demo: recording and replaying an in-app flow"
 								width="360"
-								height="640"
+								height="779"
+								loading="lazy"
+							/>
+							<img
+								class="lp-device__still"
+								src="/images/fanny_demo_still.png"
+								alt="Fanny demo: recording and replaying an in-app flow"
+								width="360"
+								height="779"
 								loading="lazy"
 							/>
 						</div>
@@ -405,7 +414,13 @@ const signInHighlight = highlightJson(signInFlowJson);
 						<p>
 							A portable JSON format with a published schema, conformance suite,
 							and clear Flutter bindings — so flows stay readable, reviewable,
-							and shareable across tools.
+							and shareable across tools. A
+							<a
+								href="https://github.com/fannyflows/fanny-web"
+								target="_blank"
+								rel="noopener noreferrer">web SDK</a
+							>
+							is in early development (not on npm yet).
 						</p>
 					</div>
 					<div class="lp-format__links">
@@ -435,7 +450,7 @@ const signInHighlight = highlightJson(signInFlowJson);
 							rel="noopener noreferrer">fanny_mcp</a
 						>
 					</li>
-					<li><a href="/docs/quickstart/">Docs</a></li>
+					<li><a href="/docs/">Docs</a></li>
 					<li><a href="/spec/">Flow Format</a></li>
 					<li><a href="/demo/">Live Demo</a></li>
 					<li>
