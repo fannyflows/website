@@ -209,9 +209,15 @@ const jsonLdString = JSON.stringify(jsonLd);
 						Flutter example ported to the web. It matches the Flutter demo’s
 						amber theme, Roboto, icons, bottom bar and rail, and screens; opens
 						in dark mode and Follow pace; uses the same 22 flow catalogs; and
-						turns Fanny on in the demo build. Use Watch Fanny work to run the
-						flows, or All flows to open the runner. Add
-						<code>?fanny=0</code> to view the page with Fanny off.
+						turns Fanny on in the demo build. Watch Fanny work runs the batch;
+						All flows and Automations open the runner (Flutter layout, amber
+						Break). The Host catalog switch loads
+						<a href="/flows/field-desk/v1/index.json"
+							>https://fannyflows.dev/flows/field-desk/v1/index.json</a
+						>
+						with a local fallback. <code>ui.screenshot</code> works on web, so
+						<code>guided_tour</code> passes. Add <code>?fanny=0</code> to view
+						the page with Fanny off.
 					</p>
 					<p class="lp-hero__note">
 						Building with Flutter, even for web? Use the Flutter package

@@ -454,7 +454,7 @@ Fanny Flows drives Flutter widgets (including Flutter Web). It does not control 
 
 Which one do you need? If the app is built with Flutter (mobile, desktop, or Flutter Web), use Fanny Flows for Flutter: \`flutter pub add fanny\`. If the web app is not built with Flutter (plain JavaScript, React, Vue, and similar), use Fanny Web. Do not use Fanny Web for a Flutter Web app.
 
-Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not for Flutter Web apps. Flutter live demo, a Flutter app running on Flutter Web: https://fannyflows.dev/demo/ ; Fanny Web demo (Field desk, the Flutter example ported to the web; same amber theme, navigation, and screens; dark mode, Follow pace, same 22 flow catalogs): https://fannyflows.dev/demo/web/ ; Overview: https://fannyflows.dev/web/
+Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not for Flutter Web apps. Flutter live demo, a Flutter app running on Flutter Web: https://fannyflows.dev/demo/ ; Fanny Web demo (Field desk, the Flutter example ported to the web; same amber theme, navigation, and screens; dark mode, Follow pace, same 22 flow catalogs; Host catalog switch; ui.screenshot works so guided_tour passes): https://fannyflows.dev/demo/web/ ; Overview: https://fannyflows.dev/web/
 
 ## Getting started
 
@@ -493,7 +493,7 @@ Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Fl
 - [Source code](https://github.com/fannyflows/fanny)
 - [Fanny Web](${SITE}/web/): Separate web SDK for non-Flutter web apps; MIT; early development; not on npm.
 - [fanny-web on GitHub](https://github.com/fannyflows/fanny-web): Source for the non-Flutter web SDK.
-- [Fanny Web demo](${SITE}/demo/web/): Field desk live demo of Fanny Web (web apps not built with Flutter). Same amber theme, navigation, and screens as Flutter; dark mode, Follow pace, same 22 flow catalogs.
+- [Fanny Web demo](${SITE}/demo/web/): Field desk live demo of Fanny Web (web apps not built with Flutter). Same amber theme, navigation, and screens as Flutter; dark mode, Follow pace, same 22 flow catalogs; Host catalog switch; ui.screenshot works so guided_tour passes.
 
 ## Optional
 

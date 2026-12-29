@@ -1,0 +1,1 @@
+import{c as e,d as t,b as o}from"./index-CauzE3OH.js";function r(){window.fannyPlaywrightHost={resolveL10n:t,reset:e,registerActions:s=>{o(s,{setPace:()=>{},resetToHome:e})}}}export{r as installPlaywrightHost};
