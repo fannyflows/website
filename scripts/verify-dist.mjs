@@ -276,11 +276,28 @@ if (fs.existsSync(demoWebPath)) {
 		errors.push('demo/web missing Twitter card tags');
 	}
 	if (
-		!demoWeb.includes('data-testid="demo-intro"') ||
-		!demoWeb.includes('<h1>Fanny Web demo</h1>') ||
-		!demoWeb.includes('Field desk is the Flutter example ported to the web')
+		demoWeb.includes('data-testid="demo-intro"') ||
+		/<h1[^>]*>\s*Fanny Web demo\s*<\/h1>/i.test(demoWeb)
 	) {
-		errors.push('demo/web missing intro text in HTML');
+		errors.push('demo/web must not include a visible page intro above Field desk');
+	}
+	if (
+		!/<noscript\b[^>]*>[\s\S]*Field desk is the Fanny Web live demo[\s\S]*?<\/noscript>/i.test(
+			demoWeb,
+		)
+	) {
+		errors.push('demo/web missing <noscript> Field desk description');
+	}
+	const bodyMatch = demoWeb.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+	if (bodyMatch) {
+		const body = bodyMatch[1];
+		const appIndex = body.search(/<main\b[^>]*\bid=["']app["']/i);
+		const noscriptIndex = body.search(/<noscript\b/i);
+		if (appIndex < 0) {
+			errors.push('demo/web missing <main id="app">');
+		} else if (noscriptIndex >= 0 && noscriptIndex < appIndex) {
+			errors.push('demo/web must place <main id="app"> before <noscript>');
+		}
 	}
 	if (
 		demoWeb.includes('Run sample flows') ||
@@ -536,7 +553,9 @@ console.log(
 	'  landing SEO: title Fanny Flows, H1, canonical, JSON-LD, robots, llms, OG image, Fanny Web links',
 );
 console.log('  /web/ SEO: title, description, canonical, JSON-LD');
-console.log('  demo/web SEO: title, description, canonical, OG/Twitter, lang, intro HTML');
+console.log(
+	'  demo/web SEO: title, description, canonical, OG/Twitter, lang, noscript (no intro)',
+);
 console.log(
 	'  compare/guide SEO: /compare/, /compare/maestro/, /compare/appium/, /guides/flutter-e2e-testing/',
 );
