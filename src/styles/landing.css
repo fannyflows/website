@@ -406,6 +406,55 @@ html[data-theme='light'] .lp-btn--primary {
 	color: var(--lp-ink);
 }
 
+/* Which library */
+.lp-which {
+	padding-top: 1.25rem;
+}
+
+.lp-which__grid {
+	display: grid;
+	gap: 1rem;
+}
+
+@media (min-width: 800px) {
+	.lp-which__grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 1.15rem;
+	}
+}
+
+.lp-which__card {
+	padding: 1.2rem 1.25rem 1.15rem;
+	border-radius: calc(var(--lp-radius) + 2px);
+	border: 1px solid var(--lp-border);
+	background: var(--lp-surface);
+}
+
+.lp-which__q {
+	margin: 0 0 0.45rem;
+	color: var(--lp-muted);
+	font-size: 0.9rem;
+}
+
+.lp-which__a {
+	margin: 0 0 0.55rem;
+	color: var(--lp-ink);
+	font-size: 1.05rem;
+	font-weight: 650;
+	letter-spacing: -0.02em;
+}
+
+.lp-which__card > p:not(.lp-which__q):not(.lp-which__a):not(.lp-inline-links) {
+	margin: 0 0 0.85rem;
+	color: var(--lp-muted);
+	font-size: 0.92rem;
+}
+
+.lp-which__card code {
+	font-family: var(--lp-mono);
+	font-size: 0.86em;
+}
+
 /* Code card */
 .lp-code-card {
 	position: relative;

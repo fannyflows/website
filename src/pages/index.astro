@@ -102,9 +102,16 @@ const faqItems: FaqItem[] = [
 	{
 		question: 'Which platforms does Fanny Flows support?',
 		answerHtml:
-			'<p>Fanny Flows supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. That includes Flutter Web apps: Fanny Flows runs inside the Flutter widget tree. We run it in our own Flutter apps on iOS, Android, and the web.</p>',
+			'<p>Fanny Flows supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. It works on every Flutter platform, including Flutter Web: the same <code>fanny</code> package runs inside the Flutter widget tree. We run it in our own Flutter apps on iOS, Android, and the web.</p>',
 		answerText:
-			'Fanny Flows supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. That includes Flutter Web apps: Fanny Flows runs inside the Flutter widget tree. We run it in our own Flutter apps on iOS, Android, and the web.',
+			'Fanny Flows supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. It works on every Flutter platform, including Flutter Web: the same fanny package runs inside the Flutter widget tree. We run it in our own Flutter apps on iOS, Android, and the web.',
+	},
+	{
+		question: 'Do I use Fanny Web for my Flutter Web app?',
+		answerHtml:
+			'<p><strong>No.</strong> The Flutter package <code>fanny</code> already supports Flutter Web. Fanny Web is for web apps not built with Flutter — plain JavaScript, React, Vue, and similar. See the <a href="/demo/">Flutter live demo</a> (a Flutter app running on Flutter Web) or the <a href="/demo/web/">Fanny Web demo</a>.</p>',
+		answerText:
+			'No. The Flutter package fanny already supports Flutter Web. Fanny Web is for web apps not built with Flutter — plain JavaScript, React, Vue, and similar. See the Flutter live demo (a Flutter app running on Flutter Web) at /demo/, or the Fanny Web demo at /demo/web/.',
 	},
 	{
 		question: 'What is Fanny Web, and is it the same as Fanny Flows?',
@@ -182,6 +189,8 @@ const jsonLd = {
 			image: ogImage,
 			applicationCategory: 'DeveloperApplication',
 			operatingSystem: 'Android, iOS, Web, Linux, macOS, Windows',
+			featureList:
+				'Works on every Flutter platform, including Flutter Web. Package name: fanny.',
 			softwareRequirements: 'Flutter 3.32.0 or later',
 			programmingLanguage: 'Dart',
 			license: 'https://www.apache.org/licenses/LICENSE-2.0',
@@ -324,7 +333,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<a href="/docs/why-fanny/">Why Fanny Flows</a>
 					<a href="/spec/">Flow Format</a>
 					<a href="/web/">Fanny Web</a>
-					<a href="/demo/">Live Demo</a>
+					<a href="/demo/">Flutter live demo</a>
 				</nav>
 
 				<div class="lp-nav__actions">
@@ -395,7 +404,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<a href="/docs/why-fanny/">Why Fanny Flows</a>
 				<a href="/spec/">Flow Format</a>
 				<a href="/web/">Fanny Web</a>
-				<a href="/demo/">Live Demo</a>
+				<a href="/demo/">Flutter live demo</a>
 				<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
 					>pub.dev</a
 				>
@@ -426,7 +435,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<a class="lp-btn lp-btn--primary" href="/docs/quickstart/"
 							>Get started with Flutter</a
 						>
-						<a class="lp-btn lp-btn--ghost" href="/demo/">Try the live demo</a>
+						<a class="lp-btn lp-btn--ghost" href="/demo/">Try the Flutter live demo</a>
 					</div>
 					<div class="lp-install" role="group" aria-label="Install command">
 						<code id="install-cmd">flutter pub add fanny</code>
@@ -451,6 +460,47 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</div>
 					<pre><code set:html={signInHighlight}></code></pre>
 				</aside>
+			</section>
+
+			<section class="lp-shell lp-section lp-which" id="which">
+				<div class="lp-section__head">
+					<h2>Which one do I need?</h2>
+					<p>
+						Two libraries, one JSON format. Pick by what your app is built with.
+					</p>
+				</div>
+				<div class="lp-which__grid">
+					<article class="lp-which__card">
+						<p class="lp-which__q">
+							Your app is built with Flutter (mobile, desktop or Flutter Web)
+						</p>
+						<p class="lp-which__a">
+							Fanny Flows for Flutter — <code>flutter pub add fanny</code>
+						</p>
+						<p>
+							Works on every Flutter platform, including Flutter Web. Install
+							the <code>fanny</code> package.
+						</p>
+						<p class="lp-inline-links">
+							<a href="/docs/quickstart/">Quick start</a>
+							<span aria-hidden="true">·</span>
+							<a href="/demo/">Flutter live demo</a>
+						</p>
+					</article>
+					<article class="lp-which__card">
+						<p class="lp-which__q">Your web app is not built with Flutter</p>
+						<p class="lp-which__a">Fanny Web</p>
+						<p>
+							Plain JavaScript, React, Vue, and similar. TypeScript library
+							<code>fanny-web</code> — not for Flutter Web apps.
+						</p>
+						<p class="lp-inline-links">
+							<a href="/web/">Fanny Web overview</a>
+							<span aria-hidden="true">·</span>
+							<a href="/demo/web/">Fanny Web demo</a>
+						</p>
+					</article>
+				</div>
 			</section>
 
 			<ul class="lp-shell lp-trust">
@@ -749,7 +799,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 							<a class="lp-btn lp-btn--ghost" href="/docs/quickstart/"
 								>Quickstart</a
 							>
-							<a class="lp-btn lp-btn--primary" href="/demo/">Open live demo</a>
+							<a class="lp-btn lp-btn--primary" href="/demo/">Open Flutter live demo</a>
 						</div>
 					</div>
 					<figure class="lp-device">
@@ -819,8 +869,10 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<p>
 						<strong>Fanny Web</strong> is Fanny Flows for the web — a separate
 						project. It is not the Flutter package, and you do not need it for
-						Flutter Web. The Flutter live demo is at <a href="/demo/">/demo/</a>;
-						Fanny Web has its own demo. Full overview: <a href="/web/">/web/</a>.
+						Flutter Web. The <a href="/demo/">Flutter live demo</a> is a Flutter
+						app running on Flutter Web. The
+						<a href="/demo/web/">Fanny Web demo</a> is the separate TypeScript
+						library. Full overview: <a href="/web/">/web/</a>.
 					</p>
 				</div>
 				<div class="lp-web-card">
@@ -901,7 +953,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<a class="lp-btn lp-btn--primary" href="/docs/quickstart/"
 							>Get started</a
 						>
-						<a class="lp-btn lp-btn--ghost" href="/demo/">Try the live demo</a>
+						<a class="lp-btn lp-btn--ghost" href="/demo/">Try the Flutter live demo</a>
 						<a
 							class="lp-btn lp-btn--ghost"
 							href="https://github.com/fannyflows/fanny"
@@ -942,7 +994,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</li>
 					<li><a href="/docs/">Docs</a></li>
 					<li><a href="/spec/">Flow Format</a></li>
-					<li><a href="/demo/">Flutter demo</a></li>
+					<li><a href="/demo/">Flutter live demo (Flutter Web)</a></li>
 					<li><a href="/demo/web/">Fanny Web demo</a></li>
 					<li>
 						<a

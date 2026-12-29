@@ -93,6 +93,17 @@ if (fs.existsSync(landingPath)) {
 	if (!/<title>[^<]*Fanny Flows[^<]*<\/title>/i.test(landing)) {
 		errors.push('landing <title> must contain "Fanny Flows"');
 	}
+	if (
+		!landing.includes('id="which"') ||
+		!landing.includes('Which one do I need?') ||
+		!landing.includes('flutter pub add fanny') ||
+		!landing.includes('Your web app is not built with Flutter')
+	) {
+		errors.push('landing missing Which one do I need? Flutter vs Fanny Web cards');
+	}
+	if (!landing.includes('Do I use Fanny Web for my Flutter Web app?')) {
+		errors.push('landing FAQ missing Flutter Web vs Fanny Web question');
+	}
 	if (!landing.includes('rel="canonical"') || !landing.includes('https://fannyflows.dev/')) {
 		errors.push('landing missing absolute canonical https://fannyflows.dev/');
 	}
@@ -124,6 +135,12 @@ if (fs.existsSync(landingPath)) {
 		const web = fs.readFileSync(webPath, 'utf8');
 		if (!/<title>[^<]*Fanny Web[^<]*<\/title>/i.test(web)) {
 			errors.push('/web/ missing Fanny Web <title>');
+		}
+		if (
+			!web.includes('Building with Flutter') ||
+			!web.includes('including Flutter Web')
+		) {
+			errors.push('/web/ missing Flutter Web vs Fanny Web guidance');
 		}
 		if (
 			!web.includes('name="description"') ||
@@ -217,7 +234,7 @@ if (fs.existsSync(demoWebPath)) {
 	}
 	if (
 		!demoWeb.includes('<title>Fanny Web demo') ||
-		!demoWeb.includes('Fanny Flows for the web</title>')
+		!demoWeb.includes('non-Flutter web apps</title>')
 	) {
 		errors.push('demo/web missing Fanny Web demo title');
 	}
