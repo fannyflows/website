@@ -125,10 +125,11 @@ if (fs.existsSync(landingPath)) {
 		!landing.includes('id="fanny-web"') ||
 		!landing.includes('non-Flutter') ||
 		!landing.includes('/demo/web/') ||
-		!landing.includes('/web/')
+		!landing.includes('/web/') ||
+		!landing.includes('Field desk')
 	) {
 		errors.push(
-			'landing missing clearly labelled Fanny Web section linking to /web/ and /demo/web/',
+			'landing missing clearly labelled Fanny Web section linking to /web/, /demo/web/, and Field desk',
 		);
 	}
 
@@ -146,6 +147,9 @@ if (fs.existsSync(landingPath)) {
 			!web.includes('including Flutter Web')
 		) {
 			errors.push('/web/ missing Flutter Web vs Fanny Web guidance');
+		}
+		if (!web.includes('Field desk') || !web.includes('/demo/web/')) {
+			errors.push('/web/ missing Field desk demo description');
 		}
 		if (
 			!web.includes('name="description"') ||
@@ -239,13 +243,13 @@ if (fs.existsSync(demoWebPath)) {
 	}
 	if (
 		!demoWeb.includes('<title>Fanny Web demo') ||
-		!demoWeb.includes('non-Flutter web apps</title>')
+		!demoWeb.includes('Field desk')
 	) {
-		errors.push('demo/web missing Fanny Web demo title');
+		errors.push('demo/web missing Fanny Web Field desk title');
 	}
 	if (
 		!demoWeb.includes('name="description"') ||
-		!demoWeb.includes('Run declarative, deterministic JSON UI flows')
+		!demoWeb.includes('Field desk is the Fanny Web live demo')
 	) {
 		errors.push('demo/web missing meta description');
 	}
@@ -272,9 +276,38 @@ if (fs.existsSync(demoWebPath)) {
 	}
 	if (
 		!demoWeb.includes('data-testid="demo-intro"') ||
-		!demoWeb.includes('<h1>Fanny Web demo</h1>')
+		!demoWeb.includes('<h1>Fanny Web demo</h1>') ||
+		!demoWeb.includes('Field desk is the Flutter example ported to the web')
 	) {
 		errors.push('demo/web missing intro text in HTML');
+	}
+	if (
+		demoWeb.includes('Run sample flows') ||
+		demoWeb.includes('reader@example.com')
+	) {
+		errors.push('demo/web still describes the old Notes sample');
+	}
+}
+
+for (const rel of [
+	'compare/index.html',
+	'compare/maestro/index.html',
+	'compare/appium/index.html',
+	'guides/flutter-e2e-testing/index.html',
+]) {
+	const full = path.join(dist, rel);
+	if (!fs.existsSync(full)) continue;
+	const html = fs.readFileSync(full, 'utf8');
+	if (!html.includes('Field desk') || !html.includes('/demo/web/')) {
+		errors.push(`${rel} missing Field desk demo link`);
+	}
+}
+
+const llmsPath = path.join(dist, 'llms.txt');
+if (fs.existsSync(llmsPath)) {
+	const llms = fs.readFileSync(llmsPath, 'utf8');
+	if (!llms.includes('Field desk') || !llms.includes('/demo/web/')) {
+		errors.push('llms.txt missing Field desk Fanny Web demo');
 	}
 }
 

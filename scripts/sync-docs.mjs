@@ -454,7 +454,7 @@ Fanny Flows drives Flutter widgets (including Flutter Web). It does not control 
 
 Which one do you need? If the app is built with Flutter (mobile, desktop, or Flutter Web), use Fanny Flows for Flutter: \`flutter pub add fanny\`. If the web app is not built with Flutter (plain JavaScript, React, Vue, and similar), use Fanny Web. Do not use Fanny Web for a Flutter Web app.
 
-Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not for Flutter Web apps. Flutter live demo, a Flutter app running on Flutter Web: https://fannyflows.dev/demo/ ; Fanny Web demo: https://fannyflows.dev/demo/web/ ; Overview: https://fannyflows.dev/web/
+Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not for Flutter Web apps. Flutter live demo, a Flutter app running on Flutter Web: https://fannyflows.dev/demo/ ; Fanny Web demo (Field desk, the Flutter example ported to the web; dark mode, Follow pace, same 22 flow catalogs): https://fannyflows.dev/demo/web/ ; Overview: https://fannyflows.dev/web/
 
 ## Getting started
 
@@ -493,7 +493,7 @@ Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Fl
 - [Source code](https://github.com/fannyflows/fanny)
 - [Fanny Web](${SITE}/web/): Separate web SDK for non-Flutter web apps; MIT; early development; not on npm.
 - [fanny-web on GitHub](https://github.com/fannyflows/fanny-web): Source for the non-Flutter web SDK.
-- [Fanny Web demo](${SITE}/demo/web/): Live demo of Fanny Web (web apps not built with Flutter).
+- [Fanny Web demo](${SITE}/demo/web/): Field desk live demo of Fanny Web (web apps not built with Flutter). Dark mode, Follow pace, same 22 flow catalogs as the Flutter example.
 
 ## Optional
 
@@ -509,7 +509,7 @@ Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Fl
 		`> Fanny Flows is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI. The Flutter package installs as fanny; the optional MCP server is fanny_mcp.\n`,
 	);
 	sections.push(
-		`Fanny Flows drives Flutter widgets on every Flutter platform, including Flutter Web. Fanny Web is a separate TypeScript library for non-Flutter web apps (plain JavaScript, React, Vue, and similar); they share Flow Format 1.0 only. Do not use Fanny Web for a Flutter Web app.\n`,
+		`Fanny Flows drives Flutter widgets on every Flutter platform, including Flutter Web. Fanny Web is a separate TypeScript library for non-Flutter web apps (plain JavaScript, React, Vue, and similar); they share Flow Format 1.0 only. Do not use Fanny Web for a Flutter Web app. The Fanny Web live demo at ${SITE}/demo/web/ is Field desk.\n`,
 	);
 	sections.push(`\n## Compare & guides\n`);
 	sections.push(
