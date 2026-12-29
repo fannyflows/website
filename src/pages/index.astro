@@ -386,22 +386,20 @@ const signInHighlight = highlightJson(signInFlowJson);
 					</div>
 					<figure class="lp-device">
 						<div class="lp-device__screen">
-							<img
-								class="lp-device__gif"
-								src="/images/fanny_demo.gif"
-								alt="Fanny demo: record a flow, then play it back"
-								width="360"
-								height="779"
-								loading="lazy"
-							/>
-							<img
-								class="lp-device__still"
-								src="/images/fanny_demo_still.png"
-								alt="Fanny demo: record a flow, then play it back"
-								width="360"
-								height="779"
-								loading="lazy"
-							/>
+							{/* One image only: GIF by default, still when reduced motion. */}
+							<picture>
+								<source
+									srcset="/images/fanny_demo_still.png"
+									media="(prefers-reduced-motion: reduce)"
+								/>
+								<img
+									src="/images/fanny_demo.gif"
+									alt="Fanny demo: record a flow, then play it back"
+									width="360"
+									height="779"
+									loading="lazy"
+								/>
+							</picture>
 						</div>
 					</figure>
 				</div>
@@ -414,12 +412,12 @@ const signInHighlight = highlightJson(signInFlowJson);
 						<p>
 							A portable JSON format with a published schema, conformance suite,
 							and clear Flutter bindings — so flows stay readable, reviewable,
-							and shareable across tools. Want Fanny on the web too? The
+							and shareable across tools. Want Fanny on the web too? The{' '}
 							<a
 								href="https://github.com/fannyflows/fanny-web"
 								target="_blank"
 								rel="noopener noreferrer">web SDK</a
-							>
+							>{' '}
 							is early and not on npm yet.
 						</p>
 					</div>
