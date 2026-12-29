@@ -138,6 +138,54 @@ if (fs.existsSync(landingPath)) {
 	}
 }
 
+// Fanny Web demo page SEO (static build under public/demo/web/)
+const demoWebPath = path.join(dist, 'demo/web/index.html');
+if (fs.existsSync(demoWebPath)) {
+	const demoWeb = fs.readFileSync(demoWebPath, 'utf8');
+	if (!/<html\b[^>]*\blang=["']en["']/i.test(demoWeb)) {
+		errors.push('demo/web missing html lang="en"');
+	}
+	if (
+		!demoWeb.includes('<title>Fanny Web demo') ||
+		!demoWeb.includes('run UI flows in the browser</title>')
+	) {
+		errors.push('demo/web missing Fanny Web demo title');
+	}
+	if (
+		!demoWeb.includes('name="description"') ||
+		!demoWeb.includes('Run declarative, deterministic JSON UI flows')
+	) {
+		errors.push('demo/web missing meta description');
+	}
+	if (
+		!demoWeb.includes('rel="canonical"') ||
+		!demoWeb.includes('https://fannyflows.dev/demo/web/')
+	) {
+		errors.push('demo/web missing canonical https://fannyflows.dev/demo/web/');
+	}
+	if (
+		!demoWeb.includes('og:title') ||
+		!demoWeb.includes('og:description') ||
+		!demoWeb.includes('og:url') ||
+		!demoWeb.includes('og:image')
+	) {
+		errors.push('demo/web missing Open Graph tags');
+	}
+	if (
+		!demoWeb.includes('twitter:card') ||
+		!demoWeb.includes('twitter:title') ||
+		!demoWeb.includes('twitter:description')
+	) {
+		errors.push('demo/web missing Twitter card tags');
+	}
+	if (
+		!demoWeb.includes('data-testid="demo-intro"') ||
+		!demoWeb.includes('<h1>Fanny Web demo</h1>')
+	) {
+		errors.push('demo/web missing intro text in HTML');
+	}
+}
+
 // Prefer /demo/web/ in the generated sitemap when one exists.
 const sitemapFiles = fs
 	.readdirSync(dist)
@@ -214,3 +262,4 @@ console.log(
 	`  scanned ${walkHtml(dist).length} HTML files for /docs/, /spec/, and /demo/web/ links`,
 );
 console.log('  landing SEO: H1, canonical, JSON-LD, robots, llms, OG image, Fanny Web demo');
+console.log('  demo/web SEO: title, description, canonical, OG/Twitter, lang, intro HTML');
