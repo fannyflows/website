@@ -86,29 +86,39 @@ function truncateAtWord(text, max) {
 	return sliced.trimEnd();
 }
 
-function extractFrontmatter(body) {
-	const lines = body.split(/\r?\n/);
-	let title = '';
-	let description = '';
-	let contentStart = 0;
-
-	// Skip HTML comments / blank lines at the top.
-	while (contentStart < lines.length) {
-		const line = lines[contentStart].trim();
-		if (line === '' || line.startsWith('<!--')) {
-			contentStart += 1;
+/** Skip blank lines and full HTML comment blocks (including multi-line). */
+function skipLeadingNoise(lines, start = 0) {
+	let i = start;
+	while (i < lines.length) {
+		const trimmed = lines[i].trim();
+		if (trimmed === '') {
+			i += 1;
+			continue;
+		}
+		if (trimmed.startsWith('<!--')) {
+			if (trimmed.includes('-->')) {
+				i += 1;
+				continue;
+			}
+			i += 1;
+			while (i < lines.length && !lines[i].includes('-->')) i += 1;
+			if (i < lines.length) i += 1;
 			continue;
 		}
 		break;
 	}
+	return i;
+}
+
+function extractFrontmatter(body) {
+	const lines = body.split(/\r?\n/);
+	let title = '';
+	let description = '';
+	let contentStart = skipLeadingNoise(lines, 0);
 
 	if (lines[contentStart]?.startsWith('# ')) {
 		title = stripMd(lines[contentStart].slice(2));
-		contentStart += 1;
-		// Drop blank lines right after the H1 so the page body starts cleanly.
-		while (contentStart < lines.length && lines[contentStart].trim() === '') {
-			contentStart += 1;
-		}
+		contentStart = skipLeadingNoise(lines, contentStart + 1);
 	}
 
 	const descParts = [];
@@ -118,8 +128,23 @@ function extractFrontmatter(body) {
 			if (descParts.length) break;
 			continue;
 		}
-		if (line.startsWith('#') || line.startsWith('```') || line.startsWith('|')) break;
-		if (line.startsWith('<!--')) continue;
+		if (line.startsWith('<!--')) {
+			if (!line.includes('-->')) {
+				while (i + 1 < lines.length && !lines[i + 1].includes('-->')) i += 1;
+				i += 1;
+			}
+			continue;
+		}
+		if (
+			line.startsWith('#') ||
+			line.startsWith('```') ||
+			line.startsWith('|') ||
+			line.startsWith('- ') ||
+			line.startsWith('* ') ||
+			line.startsWith('> ')
+		) {
+			break;
+		}
 		descParts.push(stripMd(line));
 		if (descParts.join(' ').length > 140) break;
 	}
@@ -337,6 +362,7 @@ function syncImages() {
 	for (const name of [
 		'fanny-mark.png',
 		'fanny-banner.jpg',
+		'fanny-og.png',
 		'fanny_demo.gif',
 		'fanny_demo_still.png',
 	]) {
@@ -356,6 +382,113 @@ function syncImages() {
 			}
 		}
 	}
+}
+
+const SITE = 'https://fannyflows.dev';
+
+/** Rewrite relative markdown links to absolute site or GitHub URLs. */
+function absolutizeMarkdownLinks(body, kind, sourceFile) {
+	return body.replace(/\[([^\]]*)\]\(([^)]+)\)/g, (full, text, url) => {
+		const rewritten = rewriteHref(url.trim(), kind, sourceFile);
+		if (rewritten.startsWith('/')) {
+			return `[${text}](${SITE}${rewritten})`;
+		}
+		return `[${text}](${rewritten})`;
+	});
+}
+
+function stripHtmlComments(text) {
+	return text.replace(/<!--[\s\S]*?-->/g, '');
+}
+
+function writeLlmsFiles() {
+	const publicDir = path.join(websiteRoot, 'public');
+	ensureDir(publicDir);
+
+	const llmsTxt = `# Fanny
+
+> Fanny is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI.
+
+Fanny is released under Apache 2.0 and requires Flutter 3.32 or later. Flows follow Flow Format 1.0 and can be written by hand, recorded in the app, or created by an AI assistant through the optional fanny_mcp server. Saved flows run without calling a model.
+
+Fanny drives Flutter widgets (including Flutter Web). It does not control OS permission prompts, notifications, platform views, or other apps, and it does not provide a device farm. Use it alongside Appium, Maestro, or Patrol for those cases.
+
+Fanny Web (https://github.com/fannyflows/fanny-web) is a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not required for Flutter Web. Live demo: https://fannyflows.dev/demo/web/
+
+## Getting started
+
+- [Quick start](${SITE}/docs/quickstart/): Install Fanny and run a first flow.
+- [Why Fanny](${SITE}/docs/why-fanny/): How Fanny differs from other Flutter testing tools.
+- [Documentation](${SITE}/docs/): All Fanny documentation.
+
+## Guides
+
+- [Recording](${SITE}/docs/recording/): Record and export a flow.
+- [Flow reference](${SITE}/docs/reference/): Actions, finders, and lint rules.
+- [CI](${SITE}/docs/ci-gate/): Run flows with flutter test or fanny_ci.
+- [Reports](${SITE}/docs/reports/): JSON, JUnit, and Cucumber reports.
+- [Selector repair](${SITE}/docs/selector-repair/): Review suggestions for broken finders.
+- [MCP server](${SITE}/docs/mcp/): Create and run flows with fanny_mcp.
+
+## Specification
+
+- [Flow Format overview](${SITE}/spec/)
+- [Flow Format 1.0 specification](${SITE}/spec/specification/)
+- [JSON Schema](${SITE}/schema/1.0.json)
+
+## Packages
+
+- [fanny on pub.dev](https://pub.dev/packages/fanny)
+- [fanny_mcp on pub.dev](https://pub.dev/packages/fanny_mcp)
+- [Source code](https://github.com/fannyflows/fanny)
+- [fanny-web](https://github.com/fannyflows/fanny-web): Separate web SDK for non-Flutter web apps; MIT; early development; not on npm.
+- [Fanny Web demo](${SITE}/demo/web/): Live demo for the non-Flutter web SDK.
+
+## Optional
+
+- [Full documentation](${SITE}/llms-full.txt)
+- [Flutter live demo](${SITE}/demo/)
+`;
+
+	fs.writeFileSync(path.join(publicDir, 'llms.txt'), llmsTxt);
+
+	const sections = [];
+	sections.push(`# Fanny — full documentation for AI systems\n`);
+	sections.push(
+		`> Fanny is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI.\n`,
+	);
+	sections.push(
+		`Fanny drives Flutter widgets. Fanny Web is a separate TypeScript library for non-Flutter web apps; they share Flow Format 1.0 only.\n`,
+	);
+
+	const docFiles = fs
+		.readdirSync(DOC_SRC)
+		.filter((f) => f.endsWith('.md'))
+		.sort((a, b) => {
+			if (a === 'README.md') return -1;
+			if (b === 'README.md') return 1;
+			return a.localeCompare(b);
+		});
+
+	for (const file of docFiles) {
+		const slug = DOC_SLUGS[file];
+		if (!slug) continue;
+		const raw = fs.readFileSync(path.join(DOC_SRC, file), 'utf8');
+		const cleaned = stripHtmlComments(raw).trim();
+		const absolute = absolutizeMarkdownLinks(cleaned, 'doc', file);
+		sections.push(`\n---\n\nCanonical: ${SITE}${sitePathForSlug(slug)}\n\n${absolute}\n`);
+	}
+
+	for (const [file, slug] of Object.entries(SPEC_SLUGS)) {
+		const src = path.join(SPEC_SRC, file);
+		if (!fs.existsSync(src)) continue;
+		const raw = fs.readFileSync(src, 'utf8');
+		const cleaned = stripHtmlComments(raw).trim();
+		const absolute = absolutizeMarkdownLinks(cleaned, 'spec', file);
+		sections.push(`\n---\n\nCanonical: ${SITE}${sitePathForSlug(slug)}\n\n${absolute}\n`);
+	}
+
+	fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), sections.join('\n'));
 }
 
 function syncSchema() {
@@ -399,6 +532,7 @@ function main() {
 	syncSchema();
 	syncDocs();
 	syncSpec();
+	writeLlmsFiles();
 	console.log('sync-docs: done.');
 }
 

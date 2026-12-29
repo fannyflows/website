@@ -11,6 +11,8 @@ src/content/docs/docs/
 src/content/docs/spec/
 public/images/
 public/schema/
+public/llms.txt
+public/llms-full.txt
 src/assets/fanny-mark.png
 
 # logs

@@ -9,7 +9,7 @@ export default defineConfig({
 		starlight({
 			title: 'Fanny',
 			description:
-				'In-app JSON UI flows for Flutter — QA, demos, AI authoring, and CI without external test drivers.',
+				'Create Flutter UI tests with AI, then replay them as deterministic JSON — no model, no API keys, no per-step cost. Open source, Apache 2.0, free.',
 			favicon: '/images/fanny-mark.png',
 			logo: {
 				src: './src/assets/fanny-mark.png',
@@ -21,14 +21,51 @@ export default defineConfig({
 					tag: 'meta',
 					attrs: {
 						property: 'og:image',
-						content: 'https://fannyflows.dev/images/fanny-banner.jpg',
+						content: 'https://fannyflows.dev/images/fanny-og.png',
+					},
+				},
+				{
+					tag: 'meta',
+					attrs: {
+						property: 'og:image:width',
+						content: '1200',
+					},
+				},
+				{
+					tag: 'meta',
+					attrs: {
+						property: 'og:image:height',
+						content: '630',
+					},
+				},
+				{
+					tag: 'meta',
+					attrs: {
+						property: 'og:image:alt',
+						content:
+							'Fanny — open-source Flutter test automation with JSON flows',
+					},
+				},
+				{
+					tag: 'meta',
+					attrs: {
+						name: 'twitter:card',
+						content: 'summary_large_image',
 					},
 				},
 				{
 					tag: 'meta',
 					attrs: {
 						name: 'twitter:image',
-						content: 'https://fannyflows.dev/images/fanny-banner.jpg',
+						content: 'https://fannyflows.dev/images/fanny-og.png',
+					},
+				},
+				{
+					tag: 'meta',
+					attrs: {
+						name: 'twitter:image:alt',
+						content:
+							'Fanny — open-source Flutter test automation with JSON flows',
 					},
 				},
 			],

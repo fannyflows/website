@@ -1,10 +1,16 @@
 ---
 import '../styles/landing.css';
 
-const title = 'Fanny — In-app JSON UI flows for Flutter';
-const description =
-	'Run QA journeys, interactive demos, AI-authored flows, and CI gates inside debug, profile, and release builds — no external test drivers.';
 const site = 'https://fannyflows.dev';
+const title = 'Fanny — Open-Source Flutter Test Automation in JSON';
+const description =
+	'Create Flutter UI tests with AI, then replay them as deterministic JSON — no model, no API keys, no per-step cost. Open source, Apache 2.0, free.';
+const ogImage = `${site}/images/fanny-og.png`;
+const ogImageAlt =
+	'Fanny — open-source Flutter test automation with JSON flows';
+
+const entityDefinition =
+	'Fanny is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI.';
 
 /** Canonical sign_in catalog shown on the hero (also scraped by docs tests). */
 const signInFlowJson = `{
@@ -63,6 +69,180 @@ function highlightJson(raw: string): string {
 }
 
 const signInHighlight = highlightJson(signInFlowJson);
+
+type FaqItem = { question: string; answerHtml: string; answerText: string };
+
+const faqItems: FaqItem[] = [
+	{
+		question: 'What is Fanny?',
+		answerHtml: `<p>${entityDefinition} It is released under the Apache 2.0 license. The Flutter package is <code>fanny</code> on pub.dev.</p>`,
+		answerText: `${entityDefinition} It is released under the Apache 2.0 license. The Flutter package is fanny on pub.dev.`,
+	},
+	{
+		question: 'Does Fanny need AI to run tests?',
+		answerHtml:
+			'<p>No. AI is optional and helps you <strong>create</strong> or repair flows (for example through <code>fanny_mcp</code>). Saved flows run as plain JSON with no model, no API keys, and no per-step cost. Same JSON flow, same result, every run.</p>',
+		answerText:
+			'No. AI is optional and helps you create or repair flows (for example through fanny_mcp). Saved flows run as plain JSON with no model, no API keys, and no per-step cost. Same JSON flow, same result, every run.',
+	},
+	{
+		question: 'Can Fanny replace Appium or Maestro for Flutter testing?',
+		answerHtml:
+			'<p>For many journeys inside a Flutter app, yes: Fanny can tap, enter text, scroll, wait, and check results. It cannot control OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep <a href="https://appium.io/" target="_blank" rel="noopener noreferrer">Appium</a>, <a href="https://maestro.mobile.dev/" target="_blank" rel="noopener noreferrer">Maestro</a>, or <a href="https://patrol.leancode.co/" target="_blank" rel="noopener noreferrer">Patrol</a> for those cases. Fanny is a partial alternative for Flutter UI flows, and a complement when you still need native or multi-app coverage.</p>',
+		answerText:
+			'For many journeys inside a Flutter app, yes: Fanny can tap, enter text, scroll, wait, and check results. It cannot control OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep Appium, Maestro, or Patrol for those cases. Fanny is a partial alternative for Flutter UI flows, and a complement when you still need native or multi-app coverage.',
+	},
+	{
+		question: 'Do testers need to know Dart or write code?',
+		answerHtml:
+			'<p>A developer first adds Fanny to the app and registers its actions. After that, testers can record a journey, write or edit JSON flows, or ask an AI assistant to draft a flow. Anyone with access to the Fanny panel in the build can run a saved flow.</p>',
+		answerText:
+			'A developer first adds Fanny to the app and registers its actions. After that, testers can record a journey, write or edit JSON flows, or ask an AI assistant to draft a flow. Anyone with access to the Fanny panel in the build can run a saved flow.',
+	},
+	{
+		question: 'Which platforms does Fanny support?',
+		answerHtml:
+			'<p>Fanny supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. That includes Flutter Web apps: Fanny runs inside the Flutter widget tree. We run it in our own Flutter apps on iOS, Android, and the web.</p>',
+		answerText:
+			'Fanny supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. That includes Flutter Web apps: Fanny runs inside the Flutter widget tree. We run it in our own Flutter apps on iOS, Android, and the web.',
+	},
+	{
+		question: 'What is Fanny Web, and is it the same as Fanny?',
+		answerHtml:
+			'<p><strong>No.</strong> <a href="https://github.com/fannyflows/fanny-web" target="_blank" rel="noopener noreferrer">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It shares Flow Format 1.0 with Fanny, and nothing else. It is early stage, MIT licensed, and not published on npm yet (install from git). It is not required for Flutter Web — use the Flutter package <code>fanny</code> there. Try the <a href="/demo/web/">Fanny Web demo</a>.</p>',
+		answerText:
+			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It shares Flow Format 1.0 with Fanny, and nothing else. It is early stage, MIT licensed, and not published on npm yet (install from git). It is not required for Flutter Web — use the Flutter package fanny there. Try the Fanny Web demo at /demo/web/.',
+	},
+	{
+		question: 'How do Fanny tests run in CI?',
+		answerHtml:
+			'<p>With the Flutter package, you can run flows as widget tests with <code>flutter test</code> (no device), or use <code>fanny_ci</code> on a running build. A failed step fails the run. Fanny exports JSON, JUnit, and Cucumber reports.</p>',
+		answerText:
+			'With the Flutter package, you can run flows as widget tests with flutter test (no device), or use fanny_ci on a running build. A failed step fails the run. Fanny exports JSON, JUnit, and Cucumber reports.',
+	},
+	{
+		question: 'Does Fanny automatically fix broken tests?',
+		answerHtml:
+			'<p>When certain finders stop matching, Fanny may suggest a replacement selector. The failed step still fails. You can review the suggestion, apply it in the current session, or apply the patch generated in CI. <code>fanny_ci</code> can also write repairs to the flow files when run with <code>--apply-repairs</code>.</p>',
+		answerText:
+			'When certain finders stop matching, Fanny may suggest a replacement selector. The failed step still fails. You can review the suggestion, apply it in the current session, or apply the patch generated in CI. fanny_ci can also write repairs to the flow files when run with --apply-repairs.',
+	},
+	{
+		question: 'Can I use Fanny in release builds?',
+		answerHtml:
+			'<p>Yes. Fanny is added as a regular dependency. Keep the runner and its panel hidden from end users and make them available to your team through a feature flag, a flavor, or an internal menu. You can also limit access to debug builds.</p>',
+		answerText:
+			'Yes. Fanny is added as a regular dependency. Keep the runner and its panel hidden from end users and make them available to your team through a feature flag, a flavor, or an internal menu. You can also limit access to debug builds.',
+	},
+	{
+		question: 'Can I update tests without rebuilding the app?',
+		answerHtml:
+			'<p>Yes, if your app loads a flow catalog from a URL, or if you paste a flow into the panel. Flows bundled as app assets change with the next build.</p>',
+		answerText:
+			'Yes, if your app loads a flow catalog from a URL, or if you paste a flow into the panel. Flows bundled as app assets change with the next build.',
+	},
+	{
+		question: 'Can I reuse tests from integration_test, Patrol, or Maestro?',
+		answerHtml:
+			'<p>Yes. The <code>fanny-migrate</code> skill helps an AI assistant convert those tests into Fanny flows and points out steps that cannot be converted. Keep the original tests that cover native UI or multiple devices.</p>',
+		answerText:
+			'Yes. The fanny-migrate skill helps an AI assistant convert those tests into Fanny flows and points out steps that cannot be converted. Keep the original tests that cover native UI or multiple devices.',
+	},
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${site}/#website`,
+			url: `${site}/`,
+			name: 'Fanny',
+			alternateName: 'Fanny for Flutter',
+			inLanguage: 'en',
+			publisher: { '@id': `${site}/#organization` },
+		},
+		{
+			'@type': 'Organization',
+			'@id': `${site}/#organization`,
+			name: 'Fanny',
+			url: `${site}/`,
+			logo: `${site}/images/fanny-mark.png`,
+			email: 'hello@fannyflows.dev',
+			sameAs: ['https://github.com/fannyflows'],
+		},
+		{
+			'@type': ['SoftwareApplication', 'SoftwareSourceCode'],
+			'@id': `${site}/#software`,
+			name: 'Fanny',
+			alternateName: 'Fanny for Flutter',
+			url: `${site}/`,
+			description: entityDefinition,
+			image: ogImage,
+			applicationCategory: 'DeveloperApplication',
+			operatingSystem: 'Android, iOS, Web, Linux, macOS, Windows',
+			softwareRequirements: 'Flutter 3.32.0 or later',
+			programmingLanguage: 'Dart',
+			license: 'https://www.apache.org/licenses/LICENSE-2.0',
+			isAccessibleForFree: true,
+			offers: {
+				'@type': 'Offer',
+				price: '0',
+				priceCurrency: 'USD',
+			},
+			downloadUrl: 'https://pub.dev/packages/fanny',
+			codeRepository: 'https://github.com/fannyflows/fanny',
+			publisher: { '@id': `${site}/#organization` },
+			sameAs: [
+				'https://github.com/fannyflows/fanny',
+				'https://pub.dev/packages/fanny',
+			],
+		},
+		{
+			'@type': 'SoftwareApplication',
+			'@id': `${site}/#mcp`,
+			name: 'fanny_mcp',
+			url: `${site}/docs/mcp/`,
+			description:
+				'An MCP server that lets AI assistants inspect a running Flutter app and create, record, and run Fanny flows.',
+			applicationCategory: 'DeveloperApplication',
+			softwareRequirements:
+				'Dart 3.8 or later; a current Fanny release for recording and exporting flows',
+			license: 'https://www.apache.org/licenses/LICENSE-2.0',
+			downloadUrl: 'https://pub.dev/packages/fanny_mcp',
+			isRelatedTo: { '@id': `${site}/#software` },
+		},
+		{
+			'@type': 'SoftwareApplication',
+			'@id': `${site}/#fanny-web`,
+			name: 'Fanny Web',
+			alternateName: 'fanny-web',
+			url: 'https://github.com/fannyflows/fanny-web',
+			description:
+				'Early-stage TypeScript library that runs Flow Format 1.0 UI flows inside regular (non-Flutter) web apps on the real DOM. MIT licensed; not yet published on npm.',
+			applicationCategory: 'DeveloperApplication',
+			programmingLanguage: 'TypeScript',
+			license: 'https://opensource.org/licenses/MIT',
+			codeRepository: 'https://github.com/fannyflows/fanny-web',
+			isRelatedTo: { '@id': `${site}/#software` },
+			sameAs: ['https://github.com/fannyflows/fanny-web'],
+		},
+		{
+			'@type': 'FAQPage',
+			'@id': `${site}/#faq`,
+			mainEntity: faqItems.map((item) => ({
+				'@type': 'Question',
+				name: item.question,
+				acceptedAnswer: {
+					'@type': 'Answer',
+					text: item.answerText,
+				},
+			})),
+		},
+	],
+};
+
+const jsonLdString = JSON.stringify(jsonLd);
 ---
 
 <!doctype html>
@@ -73,12 +253,23 @@ const signInHighlight = highlightJson(signInFlowJson);
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={`${site}/`} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={`${site}/`} />
-		<meta property="og:image" content={`${site}/images/fanny-mark.png`} />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:site_name" content="Fanny" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={ogImageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={ogImageAlt} />
 		<link rel="icon" href="/images/fanny-mark.png" type="image/png" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,6 +277,7 @@ const signInHighlight = highlightJson(signInFlowJson);
 			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
 			rel="stylesheet"
 		/>
+		<script type="application/ld+json" set:html={jsonLdString} />
 		{/* Match Starlight's starlight-theme key; default dark on first visit. */}
 		<script is:inline>
 			(() => {
@@ -128,7 +320,7 @@ const signInHighlight = highlightJson(signInFlowJson);
 
 				<nav class="lp-nav__links" aria-label="Primary">
 					<a href="/docs/">Docs</a>
-					<a href="/docs/">Search docs</a>
+					<a href="/docs/why-fanny/">Why Fanny</a>
 					<a href="/spec/">Flow Format</a>
 					<a href="/demo/">Live Demo</a>
 				</nav>
@@ -198,7 +390,7 @@ const signInHighlight = highlightJson(signInFlowJson);
 			</div>
 			<div class="lp-shell lp-menu-panel" id="mobile-menu">
 				<a href="/docs/">Docs</a>
-				<a href="/docs/">Search docs</a>
+				<a href="/docs/why-fanny/">Why Fanny</a>
 				<a href="/spec/">Flow Format</a>
 				<a href="/demo/">Live Demo</a>
 				<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
@@ -217,16 +409,21 @@ const signInHighlight = highlightJson(signInFlowJson);
 				<div class="lp-hero__copy">
 					<span class="lp-pill">
 						<span class="lp-pill__dot" aria-hidden="true"></span>
-						Flow Format 1.0 · Apache 2.0
+						Open source · Apache 2.0 · Flow Format 1.0
 					</span>
-					<h1>In-app JSON UI flows for Flutter</h1>
+					<h1>Open-source Flutter test automation for QA teams</h1>
 					<p class="lp-hero__sub">
-						Run QA journeys, interactive demos, AI-authored flows, and CI gates
-						inside debug, profile, and release builds — no external test drivers.
+						AI helps you <strong>create</strong> flows. Running them is
+						<strong> deterministic</strong>: same JSON flow, same result, every
+						run — no LLM deciding each step, no API keys, no per-step cost.
+						Fast, simple, and free.
 					</p>
+					<p class="lp-hero__motto">Explore with AI. Replay without it.</p>
 					<div class="lp-cta-row">
-						<a class="lp-btn lp-btn--primary" href="/demo/">Try live demo</a>
-						<a class="lp-btn lp-btn--ghost" href="/docs/">Read the docs</a>
+						<a class="lp-btn lp-btn--primary" href="/docs/quickstart/"
+							>Get started with Flutter</a
+						>
+						<a class="lp-btn lp-btn--ghost" href="/demo/">Try the live demo</a>
 					</div>
 					<div class="lp-install" role="group" aria-label="Install command">
 						<code id="install-cmd">flutter pub add fanny</code>
@@ -271,9 +468,172 @@ const signInHighlight = highlightJson(signInFlowJson);
 				<li><a href="/spec/">Flow Format</a></li>
 			</ul>
 
+			<section class="lp-shell lp-section" id="what-is-fanny">
+				<div class="lp-section__head">
+					<h2>What is Fanny for Flutter?</h2>
+					<p>{entityDefinition}</p>
+				</div>
+				<ul class="lp-define">
+					<li>
+						<strong>Deterministic runs.</strong> AI can draft a flow; Fanny
+						replays the saved JSON without calling a model.
+					</li>
+					<li>
+						<strong>Readable tests.</strong> Each test is a JSON flow your team
+						can review and version with the app.
+					</li>
+					<li>
+						<strong>Inside the app.</strong> QA runs flows from a panel in the
+						app, without a command line.
+					</li>
+					<li>
+						<strong>Shared with CI.</strong> The same flows run under{' '}
+						<code>flutter test</code>, which fails the build if a step fails.
+					</li>
+					<li>
+						<strong>Open source and free.</strong> Apache 2.0. Requires Flutter
+						3.32 or later. We run Fanny in our own Flutter apps on iOS, Android,
+						and the web.
+					</li>
+				</ul>
+			</section>
+
+			<section class="lp-shell lp-section" id="why-fanny">
+				<div class="lp-section__head">
+					<h2>Why use Fanny instead of typical Flutter testing tools?</h2>
+					<p>
+						Fanny covers user journeys inside your Flutter UI. It can replace
+						some of the tests you write in Dart or run through an external
+						driver, and it can sit alongside tools that test native interfaces.
+					</p>
+				</div>
+
+				<div class="lp-table-wrap" tabindex="0" role="region" aria-label="Comparison of Flutter testing tools">
+					<table class="lp-table">
+						<thead>
+							<tr>
+								<th scope="col"></th>
+								<th scope="col">Fanny</th>
+								<th scope="col">
+									<a href="https://appium.io/" target="_blank" rel="noopener noreferrer"
+										>Appium</a
+									>
+								</th>
+								<th scope="col">
+									<a
+										href="https://maestro.mobile.dev/"
+										target="_blank"
+										rel="noopener noreferrer">Maestro</a
+									>
+								</th>
+								<th scope="col">
+									integration_test /{' '}
+									<a
+										href="https://patrol.leancode.co/"
+										target="_blank"
+										rel="noopener noreferrer">Patrol</a
+									>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Test format</th>
+								<td>JSON</td>
+								<td>Code, in the language of your Appium client</td>
+								<td>YAML</td>
+								<td>Dart</td>
+							</tr>
+							<tr>
+								<th scope="row">Where tests run</th>
+								<td>Inside the Flutter app</td>
+								<td>Through an Appium server and driver</td>
+								<td>Outside the app, driving the device</td>
+								<td>From a Flutter test target</td>
+							</tr>
+							<tr>
+								<th scope="row">Authoring options</th>
+								<td>
+									Write JSON, record in the app, or use the Fanny MCP server
+								</td>
+								<td>Write automation code</td>
+								<td>Write YAML, use Maestro Studio, or use Maestro MCP</td>
+								<td>Write Dart tests; Patrol also has an MCP server</td>
+							</tr>
+							<tr>
+								<th scope="row">Native permissions and system UI</th>
+								<td>Not supported</td>
+								<td>Supported through its platform drivers</td>
+								<td>Supported</td>
+								<td>Supported by Patrol; limited in integration_test</td>
+							</tr>
+							<tr>
+								<th scope="row">Best fit</th>
+								<td>Shared Flutter UI flows for QA, demos, and CI</td>
+								<td>Native, hybrid, and multi-platform automation</td>
+								<td>Black-box end-to-end tests</td>
+								<td>Developer-written Flutter integration tests</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="lp-points">
+					<article>
+						<h3>QA can read, run, and fix tests</h3>
+						<p>
+							A tester can record a journey in the app or edit a JSON step
+							without writing Dart. When a step fails, the in-app panel shows
+							which finder failed and what was on screen.
+						</p>
+						<p class="lp-inline-links">
+							<a href="/docs/recording/">Record a flow</a>
+							<span aria-hidden="true">·</span>
+							<a href="/docs/reports/">Read reports</a>
+						</p>
+					</article>
+					<article>
+						<h3>The same flow works in the app and in CI</h3>
+						<p>
+							Bundle flows with the app, load them from a URL, or paste them
+							into the panel. In a flow, you can combine UI steps with actions
+							registered by your app.
+						</p>
+						<p class="lp-inline-links">
+							<a href="/docs/ci-gate/">Run flows in CI</a>
+						</p>
+					</article>
+					<article>
+						<h3>Use AI to write tests, not to run them</h3>
+						<p>
+							An assistant can create a flow through the Fanny MCP server.
+							After you review it, Fanny replays the JSON without calling a
+							model. That is what QA and dev teams need for reliable
+							automation.
+						</p>
+						<p class="lp-inline-links">
+							<a href="/docs/mcp/">See how Fanny works with MCP</a>
+						</p>
+					</article>
+					<article>
+						<h3>When to choose another tool</h3>
+						<p>
+							Fanny only drives Flutter widgets. For OS permission prompts,
+							notifications, native share sheets, WebViews, native maps, or
+							journeys across several apps, use Appium, Maestro, or Patrol.
+							Fanny does not provide a device farm. If you cannot add a library
+							to the app, choose an external tool.
+						</p>
+						<p class="lp-inline-links">
+							<a href="/docs/why-fanny/">Compare Flutter testing tools</a>
+						</p>
+					</article>
+				</div>
+			</section>
+
 			<section class="lp-shell lp-section">
 				<div class="lp-section__head">
-					<h2>Built for every seat at the table</h2>
+					<h2>Flutter UI testing shared by QA and developers</h2>
 					<p>
 						One JSON format for QA, product, MCP authoring, and release gates —
 						replayed inside the build you already ship.
@@ -291,11 +651,10 @@ const signInHighlight = highlightJson(signInFlowJson);
 									stroke-linejoin="round"></path>
 							</svg>
 						</span>
-						<h3>QA &amp; PMs</h3>
+						<h3>QA and product</h3>
 						<p>
-							Run flows from the in-app HUD, record journeys, scrub failures with
-							Time Machine, and export step-by-step guides without leaving the
-							build.
+							Record user journeys, run them from the in-app panel, inspect
+							failures with Time Machine, and export step-by-step guides.
 						</p>
 					</article>
 					<article class="lp-card">
@@ -309,16 +668,16 @@ const signInHighlight = highlightJson(signInFlowJson);
 									stroke-linejoin="round"></path>
 							</svg>
 						</span>
-						<h3>AI &amp; MCP</h3>
+						<h3>AI and MCP</h3>
 						<p>
-							Author with{' '}
+							Connect an MCP client to{' '}
 							<a
 								href="https://pub.dev/packages/fanny_mcp"
 								target="_blank"
 								rel="noopener noreferrer">fanny_mcp</a
 							>
-							{' '}and the Claude Code plugin. Agents explore once; the JSON
-							replays deterministically without a model.
+							{' '}to inspect the Flutter app, record steps, and save reviewed
+							flows. Replay stays model-free.
 						</p>
 					</article>
 					<article class="lp-card">
@@ -332,11 +691,11 @@ const signInHighlight = highlightJson(signInFlowJson);
 									stroke-linejoin="round"></path>
 							</svg>
 						</span>
-						<h3>CI &amp; Automation</h3>
+						<h3>CI and automation</h3>
 						<p>
-							Fail a release with <code>fanny_ci</code> and GitHub Actions. Get
-							JUnit and Cucumber reports. When the UI moves, Fanny can write a
-							repair patch you choose to apply.
+							Run the same flows in CI and export JSON, JUnit, or Cucumber
+							reports. If a selector stops matching, Fanny can suggest a patch
+							for you to review.
 						</p>
 					</article>
 				</div>
@@ -346,33 +705,34 @@ const signInHighlight = highlightJson(signInFlowJson);
 				<div class="lp-showcase">
 					<div>
 						<div class="lp-section__head">
-							<h2>See it run</h2>
+							<h2>How to automate your first Flutter test</h2>
 							<p>Three steps from zero to a replayable in-app journey.</p>
 						</div>
 						<ol class="lp-steps">
 							<li>
 								<span class="lp-steps__n">1</span>
 								<div>
-									<strong>Add <code>fanny</code> &amp; wire handlers</strong>
+									<strong>Add <code>fanny</code> and register UI actions</strong>
 									<p>Install the package and register UI actions in your app.</p>
 								</div>
 							</li>
 							<li>
 								<span class="lp-steps__n">2</span>
 								<div>
-									<strong>Record or generate a JSON flow</strong>
+									<strong>Write, record, or create a JSON flow</strong>
 									<p>
-										Capture a journey from the HUD or author it as portable JSON.
+										Write JSON by hand, record a journey in the app, or create
+										one with AI through MCP.
 									</p>
 								</div>
 							</li>
 							<li>
 								<span class="lp-steps__n">3</span>
 								<div>
-									<strong>Replay in-app or in CI</strong>
+									<strong>Run inside the app or in CI</strong>
 									<p>
-										Run from debug, profile, or release — and gate merges with
-										reports.
+										Replay from the panel or gate merges with{' '}
+										<code>flutter test</code> / <code>fanny_ci</code>.
 									</p>
 								</div>
 							</li>
@@ -405,20 +765,37 @@ const signInHighlight = highlightJson(signInFlowJson);
 				</div>
 			</section>
 
-			<section class="lp-shell lp-section">
+			<section class="lp-shell lp-section" id="mcp">
 				<div class="lp-format">
 					<div>
-						<h2>Flow Format 1.0</h2>
+						<h2>Create Flutter tests with AI through MCP</h2>
 						<p>
-							A portable JSON format with a published schema, conformance suite,
-							and clear Flutter bindings — so flows stay readable, reviewable,
-							and shareable across tools. Want Fanny on the web too? The{' '}
-							<a
-								href="https://github.com/fannyflows/fanny-web"
-								target="_blank"
-								rel="noopener noreferrer">web SDK</a
-							>{' '}
-							is early and not on npm yet.
+							<code>fanny_mcp</code> connects MCP clients such as GitHub Copilot,
+							Cursor, and Claude Code to a running Flutter app. The assistant can
+							inspect the screen, perform actions, and record them as a flow. The
+							server starts in read-only mode, connects only to a local Dart VM
+							Service, and does not send data to the cloud. After you review the
+							flow, Fanny replays it without a model.
+						</p>
+					</div>
+					<div class="lp-format__links">
+						<a class="lp-btn lp-btn--primary" href="/docs/mcp/"
+							>Set up the Flutter MCP server</a
+						>
+					</div>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section" id="flow-format">
+				<div class="lp-format">
+					<div>
+						<h2>Flow Format 1.0: an open JSON format for UI tests</h2>
+						<p>
+							Fanny flows follow Flow Format 1.0, a published specification with
+							a JSON Schema and conformance tests. Your editor can use the schema
+							to validate flows and autocomplete actions. The same format is
+							shared by Fanny for Flutter and by Fanny Web for non-Flutter web
+							apps — two different libraries, one format.
 						</p>
 					</div>
 					<div class="lp-format__links">
@@ -432,20 +809,94 @@ const signInHighlight = highlightJson(signInFlowJson);
 				<div class="lp-section__head">
 					<h2>Fanny Web for non-Flutter web apps</h2>
 					<p>
-						<strong>Fanny Web</strong> is a separate TypeScript library (MIT,
-						early stage) for regular web apps that are not built with Flutter. It
-						shares Flow Format 1.0 with the Flutter package — nothing else. The
-						live demo above is the Flutter package; Fanny Web has its own demo.
+						<strong>Fanny Web</strong> is a separate project. It is not the Flutter
+						package, and you do not need it for Flutter Web. The Flutter live demo
+						is at <a href="/demo/">/demo/</a>; Fanny Web has its own demo.
 					</p>
 				</div>
-				<div class="lp-cta-row">
-					<a class="lp-btn lp-btn--primary" href="/demo/web/">Try Fanny Web demo</a>
-					<a
-						class="lp-btn lp-btn--ghost"
-						href="https://github.com/fannyflows/fanny-web"
-						target="_blank"
-						rel="noopener noreferrer">Fanny Web on GitHub</a
-					>
+				<div class="lp-web-card">
+					<p>
+						<a
+							href="https://github.com/fannyflows/fanny-web"
+							target="_blank"
+							rel="noopener noreferrer">fanny-web</a
+						>{' '}
+						is an early-stage TypeScript library (MIT) for regular web apps that
+						are <em>not</em> built with Flutter. It runs Flow Format 1.0 flows
+						inside the web app on the real DOM — no external process, browser
+						extension, or driven browser. Install from git; it is not published
+						on npm yet.
+					</p>
+					<ul class="lp-define">
+						<li>
+							<strong>Same format, different runtime.</strong> Shares Flow Format
+							1.0 with Fanny for Flutter. Features such as{' '}
+							<code>fanny_mcp</code>, <code>flutter test</code> gates, and
+							Cucumber reports belong to the Flutter package, not Fanny Web.
+						</li>
+						<li>
+							<strong>DOM runner.</strong> Pass <code>dom: true</code> (or{' '}
+							<code>createDomDriver</code>) to run portable <code>ui.*</code>{' '}
+							actions on the page. Register app actions with{' '}
+							<code>registerAction</code>.
+						</li>
+						<li>
+							<strong>Safe by design.</strong> Enable it only behind a
+							development or feature flag. Actions marked <code>mutates</code>{' '}
+							can ask for confirmation. Password field values are masked in
+							results and hooks.
+						</li>
+					</ul>
+					<div class="lp-cta-row">
+						<a class="lp-btn lp-btn--primary" href="/demo/web/">Try Fanny Web demo</a>
+						<a
+							class="lp-btn lp-btn--ghost"
+							href="https://github.com/fannyflows/fanny-web"
+							target="_blank"
+							rel="noopener noreferrer">Fanny Web on GitHub</a
+						>
+					</div>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section" id="faq">
+				<div class="lp-section__head">
+					<h2>Flutter test automation FAQ</h2>
+					<p>Short answers for QA leads and developers evaluating Fanny.</p>
+				</div>
+				<div class="lp-faq">
+					{
+						faqItems.map((item) => (
+							<details class="lp-faq__item">
+								<summary>{item.question}</summary>
+								<div class="lp-faq__body" set:html={item.answerHtml} />
+							</details>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section" id="start">
+				<div class="lp-format lp-format--cta">
+					<div>
+						<h2>Start automating your Flutter app</h2>
+						<p>
+							Add Fanny to your Flutter app and turn a user journey into a
+							repeatable, deterministic test — open source and free.
+						</p>
+					</div>
+					<div class="lp-format__links">
+						<a class="lp-btn lp-btn--primary" href="/docs/quickstart/"
+							>Get started</a
+						>
+						<a class="lp-btn lp-btn--ghost" href="/demo/">Try the live demo</a>
+						<a
+							class="lp-btn lp-btn--ghost"
+							href="https://github.com/fannyflows/fanny"
+							target="_blank"
+							rel="noopener noreferrer">View on GitHub</a
+						>
+					</div>
 				</div>
 			</section>
 		</main>
@@ -467,6 +918,13 @@ const signInHighlight = highlightJson(signInFlowJson);
 							href="https://pub.dev/packages/fanny_mcp"
 							target="_blank"
 							rel="noopener noreferrer">fanny_mcp</a
+						>
+					</li>
+					<li>
+						<a
+							href="https://github.com/fannyflows/fanny-web"
+							target="_blank"
+							rel="noopener noreferrer">fanny-web</a
 						>
 					</li>
 					<li><a href="/docs/">Docs</a></li>
