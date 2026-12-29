@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fannyflows/fanny/main/schema/fanny-flow.schema.json",
+  "flows": [
+    {
+      "id": "load_catalog",
+      "name": "Load catalog (HTTP)",
+      "layer": "mw",
+      "domain": "network",
+      "description": "GET DummyJSON products into the Open lane, then stamps the first title. cURL shows on the fetch step.",
+      "steps": [
+        {
+          "id": "fetch",
+          "name": "Fetch product catalog",
+          "action": "app.loadCatalog",
+          "params": {},
+          "extract": {
+            "count": "count",
+            "firstTitle": "firstTitle",
+            "source": "source"
+          }
+        },
+        {
+          "id": "stamp_first",
+          "name": "Stamp first title",
+          "action": "app.stamp",
+          "params": {
+            "label": "$vars.firstTitle"
+          },
+          "extract": {
+            "stamp": "stamp"
+          }
+        }
+      ]
+    }
+  ]
+}

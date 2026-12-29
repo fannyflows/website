@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "sync": "node scripts/sync-docs.mjs",
+    "sync:flows": "node scripts/sync-flows.mjs",
     "predev": "node scripts/sync-docs.mjs",
     "dev": "astro dev",
     "start": "astro dev",

@@ -1,0 +1,9 @@
+# Shared demo flows: open CORS for Flutter / Fanny Web demos (any origin).
+/flows/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300
+
+/flows/*.json
+  Content-Type: application/json; charset=utf-8

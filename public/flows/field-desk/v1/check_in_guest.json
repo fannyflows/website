@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fannyflows/fanny/main/schema/fanny-flow.schema.json",
+  "flows": [
+    {
+      "id": "check_in_guest",
+      "name": "Check in contact",
+      "layer": "ui",
+      "domain": "site",
+      "description": "Sign in, open Site, add a contact, long-press lead, read the badge, then go back.",
+      "steps": [
+        {
+          "id": "reset",
+          "name": "Reset board",
+          "action": "app.resetBoard",
+          "params": {}
+        },
+        {
+          "id": "sign_in",
+          "name": "Sign in",
+          "action": "ui.runFlow",
+          "params": {
+            "flowId": "sign_in"
+          }
+        },
+        {
+          "id": "open_site",
+          "name": "Open Site",
+          "action": "ui.tap",
+          "params": {
+            "key": "siteButton"
+          }
+        },
+        {
+          "id": "wait_field",
+          "name": "Wait for contact field",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "contactNameField",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "enter_name",
+          "name": "Enter contact name",
+          "action": "ui.enterText",
+          "params": {
+            "key": "contactNameField",
+            "text": "Ada Lovelace"
+          }
+        },
+        {
+          "id": "add_contact",
+          "name": "Tap Add contact",
+          "action": "ui.tap",
+          "params": {
+            "key": "addContactButton"
+          }
+        },
+        {
+          "id": "wait_name",
+          "name": "Wait for contact row",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "contactName_ada_lovelace",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "mark_lead",
+          "name": "Long-press contact for lead",
+          "action": "ui.longPress",
+          "params": {
+            "key": "contactRow_ada_lovelace",
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "read_lead",
+          "name": "Read lead badge",
+          "action": "ui.readText",
+          "params": {
+            "key": "leadBadge_ada_lovelace"
+          },
+          "extract": {
+            "leadText": "text"
+          }
+        },
+        {
+          "id": "go_back",
+          "name": "Back to desk",
+          "action": "ui.back",
+          "params": {}
+        },
+        {
+          "id": "wait_site_gone",
+          "name": "Wait until Site is gone",
+          "action": "ui.waitUntilGone",
+          "params": {
+            "key": "siteTitle",
+            "timeoutSeconds": 15
+          }
+        }
+      ]
+    }
+  ]
+}

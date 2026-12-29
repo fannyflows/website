@@ -1,0 +1,127 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fannyflows/fanny/main/schema/fanny-flow.schema.json",
+  "flows": [
+    {
+      "id": "finish_job",
+      "name": "Finish job",
+      "layer": "ui",
+      "domain": "board",
+      "description": "Best first watch: reset, sign in, drag jobs into Done, confirm the dialog, and read the Done label.",
+      "steps": [
+        {
+          "id": "reset",
+          "name": "Reset board",
+          "action": "app.resetBoard",
+          "params": {}
+        },
+        {
+          "id": "sign_in",
+          "name": "Sign in",
+          "action": "ui.runFlow",
+          "params": {
+            "flowId": "sign_in"
+          }
+        },
+        {
+          "id": "suggest",
+          "name": "Suggest job note",
+          "action": "app.suggest",
+          "params": {},
+          "extract": {
+            "title": "title"
+          }
+        },
+        {
+          "id": "add_boiler",
+          "name": "Add Boiler job",
+          "action": "ui.runFlow",
+          "params": {
+            "flowId": "add_job",
+            "fromKey": "jobBoiler"
+          }
+        },
+        {
+          "id": "add_gutters",
+          "name": "Add Gutters job",
+          "action": "ui.runFlow",
+          "params": {
+            "flowId": "add_job",
+            "fromKey": "jobGutters"
+          },
+          "when": {
+            "visible": {
+              "key": "jobGutters"
+            },
+            "timeoutSeconds": 2
+          }
+        },
+        {
+          "id": "pick_site",
+          "name": "Pick Oak St",
+          "action": "ui.selectOption",
+          "params": {
+            "key": "siteField",
+            "text": "Oak St",
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "enter_note",
+          "name": "Enter suggested title",
+          "action": "ui.enterText",
+          "params": {
+            "key": "noteField",
+            "text": "$vars.title"
+          }
+        },
+        {
+          "id": "hide_keyboard",
+          "name": "Hide keyboard",
+          "action": "ui.hideKeyboard",
+          "params": {}
+        },
+        {
+          "id": "tap_done",
+          "name": "Tap Mark done",
+          "action": "ui.tap",
+          "params": {
+            "key": "doneButton"
+          }
+        },
+        {
+          "id": "confirm_done",
+          "name": "Confirm mark done",
+          "action": "ui.confirmDialog",
+          "params": {
+            "dialogType": "AppDialog",
+            "primaryType": "AppPrimaryButton",
+            "secondaryType": "AppSecondaryButton",
+            "button": "primary",
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "wait_done",
+          "name": "Wait for Done label",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "doneLabel",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "read_done",
+          "name": "Read Done label",
+          "action": "ui.readText",
+          "params": {
+            "key": "doneLabel"
+          },
+          "extract": {
+            "doneText": "text"
+          }
+        }
+      ]
+    }
+  ]
+}

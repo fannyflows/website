@@ -2,6 +2,7 @@
 /**
  * Post-build checks for the Starlight output under website/dist.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -441,6 +442,85 @@ function checkLlmsLinks(fileName) {
 
 checkLlmsLinks('llms.txt');
 
+// Shared Field desk demo flows (vendored from demo-flows @ pinned tag)
+const flowsIndexRel = 'flows/field-desk/v1/index.json';
+const flowsIndexPath = path.join(dist, flowsIndexRel);
+if (!fs.existsSync(flowsIndexPath)) {
+	errors.push(`missing ${flowsIndexRel}`);
+} else {
+	let flowsIndex;
+	try {
+		flowsIndex = JSON.parse(fs.readFileSync(flowsIndexPath, 'utf8'));
+	} catch (err) {
+		errors.push(`${flowsIndexRel} is not parseable JSON: ${err.message}`);
+		flowsIndex = null;
+	}
+	if (flowsIndex) {
+		if (!Array.isArray(flowsIndex.flows) || !flowsIndex.flows.length) {
+			errors.push(`${flowsIndexRel} missing non-empty flows[]`);
+		} else {
+			for (const entry of flowsIndex.flows) {
+				const file = entry?.file;
+				if (typeof file !== 'string') {
+					errors.push(`${flowsIndexRel} entry missing file`);
+					continue;
+				}
+				const rel = `flows/field-desk/v1/${file}`;
+				const full = path.join(dist, rel);
+				if (!fs.existsSync(full)) {
+					errors.push(`missing ${rel} (referenced by index)`);
+					continue;
+				}
+				let body;
+				try {
+					body = fs.readFileSync(full);
+					JSON.parse(body.toString('utf8'));
+				} catch (err) {
+					errors.push(`${rel} is not parseable JSON: ${err.message}`);
+					continue;
+				}
+				const expected = entry.sha256;
+				if (typeof expected === 'string' && /^[a-f0-9]{64}$/.test(expected)) {
+					const actual = crypto.createHash('sha256').update(body).digest('hex');
+					if (actual !== expected) {
+						errors.push(
+							`${rel} sha256 mismatch: expected ${expected}, got ${actual}`,
+						);
+					}
+				} else {
+					errors.push(`${flowsIndexRel} entry for ${file} missing sha256`);
+				}
+			}
+		}
+	}
+}
+
+const headersPath = path.join(dist, '_headers');
+if (!fs.existsSync(headersPath)) {
+	errors.push('missing _headers');
+} else {
+	const headers = fs.readFileSync(headersPath, 'utf8');
+	if (!headers.includes('/flows/*')) {
+		errors.push('_headers missing /flows/* rule');
+	}
+	if (!headers.includes('Access-Control-Allow-Origin: *')) {
+		errors.push('_headers missing Access-Control-Allow-Origin: * for flows');
+	}
+	if (!/Access-Control-Allow-Methods:\s*GET,\s*HEAD,\s*OPTIONS/.test(headers)) {
+		errors.push('_headers missing Access-Control-Allow-Methods for flows');
+	}
+}
+
+// /flows/ must stay out of the sitemap (JSON catalogs, not pages)
+if (sitemapFiles.length) {
+	const sitemapText = sitemapFiles
+		.map((file) => fs.readFileSync(file, 'utf8'))
+		.join('\n');
+	if (/https:\/\/fannyflows\.dev\/flows\//i.test(sitemapText)) {
+		errors.push('sitemap must not list /flows/ URLs');
+	}
+}
+
 if (errors.length) {
 	console.error('verify-dist: FAILED');
 	for (const e of errors) console.error(`  - ${e}`);
@@ -462,4 +542,7 @@ console.log(
 );
 console.log(
 	'  sitemap: /web/, /demo/, /demo/web/, /compare/, /compare/maestro/, /compare/appium/, /guides/flutter-e2e-testing/',
+);
+console.log(
+	'  flows: field-desk/v1/index.json + referenced catalogs (sha256), _headers CORS',
 );

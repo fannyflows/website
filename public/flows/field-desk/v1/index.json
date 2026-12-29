@@ -1,0 +1,140 @@
+{
+  "demo": "field-desk",
+  "format": "1.0",
+  "generated": "scripts/generate-manifest.mjs",
+  "count": 22,
+  "flows": [
+    {
+      "file": "add_job.json",
+      "id": "add_job",
+      "name": "Add job",
+      "sha256": "2296a5588d1d3f83daf3d354b83b098792dba2fd3515feec9cc66ec7b04e179e"
+    },
+    {
+      "file": "ask_for_note.json",
+      "id": "ask_for_note",
+      "name": "Ask for note",
+      "sha256": "96def2ce1eb3ef38cd35e87f695fff0a333f8d13ea99007b85ccd7ebd74d915d"
+    },
+    {
+      "file": "audit_overflow.json",
+      "id": "audit_overflow",
+      "name": "Layout audit (overflow on purpose)",
+      "sha256": "8bd981e3f5e45c82a47d19110bb9db261f3d9f5b63b930d8287b23e310b9daa6"
+    },
+    {
+      "file": "check_in_guest.json",
+      "id": "check_in_guest",
+      "name": "Check in contact",
+      "sha256": "fc8b6980dccad049fb70bc6b4eb375b0eb22f51a6017a91acb6b40dc0ce499cb"
+    },
+    {
+      "file": "cucumber_failure_demo.json",
+      "id": "cucumber_failure_demo",
+      "name": "Cucumber screenshots (fails on purpose)",
+      "sha256": "aa823b164e0c49e4b4212a7a99a7a28ee4614998787e86b7cb42acfc647ac949"
+    },
+    {
+      "file": "dashboard_metrics.json",
+      "id": "dashboard_metrics",
+      "name": "Dashboard metrics",
+      "sha256": "dbcb0767c76a538479a39a51b11806f3237605e3a6b8d5f8d7784aed51fa9b90"
+    },
+    {
+      "file": "find_job.json",
+      "id": "find_job",
+      "name": "Find job",
+      "sha256": "5ed1a46a7600a2b368a1dc258672033a3ce20ec8e7f612fb7603acee65dc4631"
+    },
+    {
+      "file": "finish_job.json",
+      "id": "finish_job",
+      "name": "Finish job",
+      "sha256": "10e53e59456c9cfbec039de4930952f8ffe345cf154c96b84934371a1c45762e"
+    },
+    {
+      "file": "flaky_sync.json",
+      "id": "flaky_sync",
+      "name": "Flaky sync",
+      "sha256": "c87307a9b669d780a5ebee5ea633105ab50f6e0feda5dabd920b6d12749a6655"
+    },
+    {
+      "file": "guided_tour.json",
+      "id": "guided_tour",
+      "name": "Guided tour",
+      "sha256": "34e58f73f162ec848b69cefa9f62ae559d111fd6b88420c812ab2b94d06b9673"
+    },
+    {
+      "file": "http_session.json",
+      "id": "http_session",
+      "name": "HTTP session (JSONPlaceholder)",
+      "sha256": "1a937ab66a1fa310d1870a45b76f02b66ff98e7884ea40b523b8a1f01e439805"
+    },
+    {
+      "file": "i18n_switch.json",
+      "id": "i18n_switch",
+      "name": "Switch language",
+      "sha256": "08ee857b7a76878a71771eaf778e0a9eb79b53ec2577cb6e5e075cd2e11d6e8a"
+    },
+    {
+      "file": "inbox_triage.json",
+      "id": "inbox_triage",
+      "name": "Inbox triage",
+      "sha256": "6f82a47809868e8359d6efde9d98499f48d0d82438f44d5eada818aec25252a9"
+    },
+    {
+      "file": "job_checklist.json",
+      "id": "job_checklist",
+      "name": "Job checklist",
+      "sha256": "339c1275f17ba2dae05256a4195769ce41d1ba582023c6769154e0d5eb32fb35"
+    },
+    {
+      "file": "load_catalog.json",
+      "id": "load_catalog",
+      "name": "Load catalog (HTTP)",
+      "sha256": "d8ff09b142617bd88a7329a2555c6f5a652a84ec2ccacdb034cebecd41090c88"
+    },
+    {
+      "file": "login_missing.json",
+      "id": "login_missing",
+      "name": "Login missing fields",
+      "sha256": "347c4b09a0c244501f1867ce0fb1347411295fd1cdcea96cc5997118c9f6af4b"
+    },
+    {
+      "file": "login_wrong.json",
+      "id": "login_wrong",
+      "name": "Login wrong password",
+      "sha256": "19f8eeb55e408fc0f4d06d7543d8c4348728fb3f641d9705b1838aa965bf122e"
+    },
+    {
+      "file": "offline_recovery.json",
+      "id": "offline_recovery",
+      "name": "Offline recovery",
+      "sha256": "34201bbc6d87bc5e51113e4f54b06ecc6895065baec8cddb8d3f539d99280b3e"
+    },
+    {
+      "file": "schedule_visit.json",
+      "id": "schedule_visit",
+      "name": "Schedule a visit",
+      "sha256": "829c78629e28771d3322d1109f75cf03fa5d26d210b638085a04e14d603c1e3f"
+    },
+    {
+      "file": "sign_in.json",
+      "id": "sign_in",
+      "name": "Sign in",
+      "sha256": "8c8a1690e7f5be8ecc51c614408ec325201a8cd9b2eebed9977a96b8244d9e4b"
+    },
+    {
+      "file": "smoke.json",
+      "id": "smoke",
+      "name": "Smoke",
+      "sha256": "0383a212a08e4520ba39a61688b55bab6fd61e30a478e697786a06fa0c19ddb6"
+    },
+    {
+      "file": "theme_tour.json",
+      "id": "theme_tour",
+      "name": "Dark mode end to end",
+      "sha256": "62c7ca8a5b633206616397677f9ce1eca82a436b80038d837da94f5a1dda6092"
+    }
+  ]
+}

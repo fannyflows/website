@@ -1,0 +1,230 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fannyflows/fanny/main/schema/fanny-flow.schema.json",
+  "flows": [
+    {
+      "id": "guided_tour",
+      "name": "Guided tour",
+      "layer": "ui",
+      "domain": "general",
+      "description": "Walks every shell tab and audits each screen for overflow — Follow pace makes the tour easy to watch.",
+      "steps": [
+        {
+          "id": "reset",
+          "name": "Reset board",
+          "action": "app.resetBoard",
+          "params": {}
+        },
+        {
+          "id": "sign_in",
+          "name": "Sign in",
+          "action": "ui.runFlow",
+          "params": {
+            "flowId": "sign_in"
+          }
+        },
+        {
+          "id": "audit_board",
+          "name": "Audit the board",
+          "action": "ui.auditScreen",
+          "params": {
+            "failOnError": false
+          },
+          "expect": [
+            {
+              "path": "overflowCount",
+              "equals": 0,
+              "message": "Board overflowed"
+            }
+          ]
+        },
+        {
+          "id": "shot_board",
+          "name": "Board overview",
+          "action": "ui.screenshot",
+          "params": {
+            "name": "board-overview",
+            "caption": "Kanban board after sign-in"
+          }
+        },
+        {
+          "id": "open_dashboard",
+          "name": "Open Dashboard",
+          "action": "ui.tap",
+          "params": {
+            "key": "navDashboard"
+          }
+        },
+        {
+          "id": "wait_dashboard",
+          "name": "Wait for the metrics",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "metricOpen",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "today_above_metrics",
+          "name": "Today sits above the metrics",
+          "action": "ui.assertAbove",
+          "params": {
+            "key": "todayLabel",
+            "thanKey": "metricOpen",
+            "timeoutSeconds": 10
+          }
+        },
+        {
+          "id": "audit_dashboard",
+          "name": "Audit the dashboard",
+          "action": "ui.auditScreen",
+          "params": {
+            "failOnError": false
+          },
+          "expect": [
+            {
+              "path": "overflowCount",
+              "equals": 0,
+              "message": "Dashboard overflowed"
+            }
+          ]
+        },
+        {
+          "id": "shot_dashboard",
+          "name": "Dashboard metrics",
+          "action": "ui.screenshot",
+          "params": {
+            "name": "dashboard-metrics",
+            "caption": "Dashboard with open metrics"
+          }
+        },
+        {
+          "id": "open_schedule",
+          "name": "Open Schedule",
+          "action": "ui.tap",
+          "params": {
+            "key": "navSchedule"
+          }
+        },
+        {
+          "id": "wait_schedule",
+          "name": "Wait for the day strip",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "dayStrip",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "audit_schedule",
+          "name": "Audit the schedule",
+          "action": "ui.auditScreen",
+          "params": {
+            "failOnError": false
+          },
+          "expect": [
+            {
+              "path": "overflowCount",
+              "equals": 0,
+              "message": "Schedule overflowed"
+            }
+          ]
+        },
+        {
+          "id": "open_inbox",
+          "name": "Open Inbox",
+          "action": "ui.tap",
+          "params": {
+            "key": "navInbox"
+          }
+        },
+        {
+          "id": "wait_inbox",
+          "name": "Wait for the inbox count",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "inboxCount",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "audit_inbox",
+          "name": "Audit the inbox",
+          "action": "ui.auditScreen",
+          "params": {
+            "failOnError": false
+          },
+          "expect": [
+            {
+              "path": "overflowCount",
+              "equals": 0,
+              "message": "Inbox overflowed"
+            }
+          ]
+        },
+        {
+          "id": "open_settings",
+          "name": "Open Settings",
+          "action": "ui.tap",
+          "params": {
+            "key": "navSettings"
+          }
+        },
+        {
+          "id": "wait_settings",
+          "name": "Wait for the dark mode switch",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "darkModeSwitch",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "audit_settings",
+          "name": "Audit the settings",
+          "action": "ui.auditScreen",
+          "params": {
+            "failOnError": false
+          },
+          "expect": [
+            {
+              "path": "overflowCount",
+              "equals": 0,
+              "message": "Settings overflowed"
+            }
+          ]
+        },
+        {
+          "id": "back_home",
+          "name": "Back to the dashboard",
+          "action": "ui.tap",
+          "params": {
+            "key": "navDashboard"
+          }
+        },
+        {
+          "id": "wait_home",
+          "name": "Wait for the dashboard",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "metricOpen",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "shot_tour_done",
+          "name": "Tour complete",
+          "action": "ui.screenshot",
+          "params": {
+            "name": "tour-complete",
+            "caption": "Back on the dashboard"
+          }
+        }
+      ]
+    }
+  ]
+}

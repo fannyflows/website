@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fannyflows/fanny/main/schema/fanny-flow.schema.json",
+  "flows": [
+    {
+      "id": "theme_tour",
+      "name": "Dark mode end to end",
+      "layer": "ui",
+      "domain": "theme",
+      "description": "Starts from light mode on purpose, taps the real switch to go dark, audits the dark settings screen and the dark dashboard for overflow, and restores the app default in one cleanup step. Fanny's own chrome does not change with it: it looks the same in every app.",
+      "steps": [
+        {
+          "id": "reset",
+          "name": "Reset board",
+          "action": "app.resetBoard",
+          "params": {}
+        },
+        {
+          "id": "sign_in",
+          "name": "Sign in",
+          "action": "ui.runFlow",
+          "params": {
+            "flowId": "sign_in"
+          }
+        },
+        {
+          "id": "open_settings",
+          "name": "Open Settings",
+          "action": "ui.tap",
+          "params": {
+            "key": "navSettings"
+          }
+        },
+        {
+          "id": "start_light",
+          "name": "Start from light mode",
+          "action": "app.setTheme",
+          "params": {
+            "dark": false
+          }
+        },
+        {
+          "id": "dark_on",
+          "name": "Turn dark mode on",
+          "action": "ui.tap",
+          "params": {
+            "key": "darkModeSwitch"
+          }
+        },
+        {
+          "id": "audit_dark",
+          "name": "Audit the dark settings screen",
+          "action": "ui.auditScreen",
+          "params": {
+            "failOnError": true
+          },
+          "expect": [
+            {
+              "path": "overflowCount",
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "id": "open_dashboard",
+          "name": "Open Dashboard in the dark",
+          "action": "ui.tap",
+          "params": {
+            "key": "navDashboard"
+          }
+        },
+        {
+          "id": "wait_metric",
+          "name": "Wait for the metrics",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "metricOpen",
+            "visible": true,
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "audit_dashboard",
+          "name": "Audit the dark dashboard",
+          "action": "ui.auditScreen",
+          "params": {
+            "failOnError": true
+          },
+          "expect": [
+            {
+              "path": "overflowCount",
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "id": "cleanup",
+          "name": "Restore the app default",
+          "action": "app.setTheme",
+          "params": {
+            "dark": true
+          },
+          "alwaysRun": true
+        }
+      ]
+    }
+  ]
+}

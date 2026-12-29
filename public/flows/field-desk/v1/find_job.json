@@ -1,0 +1,89 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fannyflows/fanny/main/schema/fanny-flow.schema.json",
+  "flows": [
+    {
+      "id": "find_job",
+      "name": "Find job",
+      "layer": "ui",
+      "domain": "board",
+      "description": "Sign in, filter Open for Boiler, confirm pump is hidden.",
+      "steps": [
+        {
+          "id": "reset",
+          "name": "Reset board",
+          "action": "app.resetBoard",
+          "params": {}
+        },
+        {
+          "id": "sign_in",
+          "name": "Sign in",
+          "action": "ui.runFlow",
+          "params": {
+            "flowId": "sign_in"
+          }
+        },
+        {
+          "id": "scroll_gutters",
+          "name": "Scroll Open to Gutters",
+          "action": "ui.scrollUntilVisible",
+          "params": {
+            "key": "jobGutters",
+            "withinKey": "laneOpen",
+            "direction": "down",
+            "timeoutSeconds": 20
+          }
+        },
+        {
+          "id": "boiler_above_gutters",
+          "name": "Boiler above Gutters",
+          "action": "ui.assertAbove",
+          "params": {
+            "key": "jobBoiler",
+            "thanKey": "jobGutters",
+            "timeoutSeconds": 15
+          }
+        },
+        {
+          "id": "search",
+          "name": "Search Boiler",
+          "action": "ui.enterText",
+          "params": {
+            "key": "searchField",
+            "text": "Boiler"
+          }
+        },
+        {
+          "id": "hide_keyboard",
+          "name": "Hide keyboard",
+          "action": "ui.hideKeyboard",
+          "params": {},
+          "when": {
+            "platform": [
+              "ios",
+              "android"
+            ]
+          }
+        },
+        {
+          "id": "wait_boiler",
+          "name": "Wait for Boiler",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "jobBoiler",
+            "withinKey": "laneOpen",
+            "timeoutSeconds": 10
+          }
+        },
+        {
+          "id": "pump_gone",
+          "name": "Pump filtered out",
+          "action": "ui.waitUntilGone",
+          "params": {
+            "key": "jobPump",
+            "timeoutSeconds": 5
+          }
+        }
+      ]
+    }
+  ]
+}
