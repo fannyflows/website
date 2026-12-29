@@ -23,6 +23,8 @@ const requiredFiles = [
 	'spec/inventory/index.html',
 	'spec/changelog/index.html',
 	'schema/1.0.json',
+	// Fanny Web overview page
+	'web/index.html',
 	// Fanny Web static demo (from website/public/demo/web/)
 	'demo/web/index.html',
 	'robots.txt',
@@ -103,11 +105,76 @@ if (fs.existsSync(landingPath)) {
 	if (
 		!landing.includes('id="fanny-web"') ||
 		!landing.includes('non-Flutter') ||
-		!landing.includes('/demo/web/')
+		!landing.includes('/demo/web/') ||
+		!landing.includes('/web/')
 	) {
 		errors.push(
-			'landing missing clearly labelled Fanny Web section linking to /demo/web/',
+			'landing missing clearly labelled Fanny Web section linking to /web/ and /demo/web/',
 		);
+	}
+
+	// /web/ Fanny Web overview SEO
+	const webPath = path.join(dist, 'web/index.html');
+	if (!fs.existsSync(webPath)) {
+		errors.push('missing web/index.html');
+	} else {
+		const web = fs.readFileSync(webPath, 'utf8');
+		if (!/<title>[^<]*Fanny Web[^<]*<\/title>/i.test(web)) {
+			errors.push('/web/ missing Fanny Web <title>');
+		}
+		if (
+			!web.includes('name="description"') ||
+			!/meta\s+name="description"\s+content="[^"]{40,}"/i.test(web)
+		) {
+			errors.push('/web/ missing meta description');
+		}
+		if (
+			!web.includes('rel="canonical"') ||
+			!web.includes('https://fannyflows.dev/web/')
+		) {
+			errors.push('/web/ missing absolute canonical https://fannyflows.dev/web/');
+		}
+		const webLd = [
+			...web.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi),
+		];
+		if (!webLd.length) {
+			errors.push('/web/ missing JSON-LD');
+		} else {
+			let hasSourceCode = false;
+			for (const [, raw] of webLd) {
+				try {
+					const data = JSON.parse(raw);
+					const nodes = data['@graph'] || [data];
+					for (const node of nodes) {
+						const t = node['@type'];
+						const types = Array.isArray(t) ? t : [t];
+						if (
+							types.includes('SoftwareSourceCode') ||
+							types.includes('SoftwareApplication')
+						) {
+							hasSourceCode = true;
+							if (node.codeRepository !== 'https://github.com/fannyflows/fanny-web') {
+								errors.push('/web/ JSON-LD missing fanny-web codeRepository');
+							}
+							const lang = node.programmingLanguage;
+							const langs = Array.isArray(lang) ? lang : [lang];
+							if (!langs.includes('TypeScript')) {
+								errors.push('/web/ JSON-LD missing programmingLanguage TypeScript');
+							}
+							const license = String(node.license || '');
+							if (!/MIT/i.test(license)) {
+								errors.push('/web/ JSON-LD missing MIT license');
+							}
+						}
+					}
+				} catch (err) {
+					errors.push(`/web/ JSON-LD is not parseable: ${err.message}`);
+				}
+			}
+			if (!hasSourceCode) {
+				errors.push('/web/ JSON-LD missing SoftwareSourceCode or SoftwareApplication');
+			}
+		}
 	}
 
 	const ldBlocks = [
@@ -186,7 +253,7 @@ if (fs.existsSync(demoWebPath)) {
 	}
 }
 
-// Prefer /demo/web/ in the generated sitemap when one exists.
+// Prefer /web/, /demo/, and /demo/web/ in the generated sitemap when one exists.
 const sitemapFiles = fs
 	.readdirSync(dist)
 	.filter((name) => /^sitemap.*\.xml$/i.test(name))
@@ -195,10 +262,16 @@ if (sitemapFiles.length) {
 	const sitemapText = sitemapFiles
 		.map((file) => fs.readFileSync(file, 'utf8'))
 		.join('\n');
-	if (
-		!sitemapText.includes('https://fannyflows.dev/demo/web') &&
-		!sitemapText.includes('/demo/web')
-	) {
+	const locs = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) =>
+		m[1].replace(/\/$/, ''),
+	);
+	if (!locs.some((loc) => loc === 'https://fannyflows.dev/web')) {
+		errors.push('sitemap missing /web/');
+	}
+	if (!locs.some((loc) => loc === 'https://fannyflows.dev/demo')) {
+		errors.push('sitemap missing /demo/');
+	}
+	if (!locs.some((loc) => loc === 'https://fannyflows.dev/demo/web')) {
 		errors.push('sitemap missing /demo/web/');
 	}
 }
@@ -261,5 +334,9 @@ console.log(`  checked ${requiredFiles.length} required outputs`);
 console.log(
 	`  scanned ${walkHtml(dist).length} HTML files for /docs/, /spec/, and /demo/web/ links`,
 );
-console.log('  landing SEO: H1, canonical, JSON-LD, robots, llms, OG image, Fanny Web demo');
+console.log(
+	'  landing SEO: H1, canonical, JSON-LD, robots, llms, OG image, Fanny Web links',
+);
+console.log('  /web/ SEO: title, description, canonical, JSON-LD');
 console.log('  demo/web SEO: title, description, canonical, OG/Twitter, lang, intro HTML');
+console.log('  sitemap: /web/, /demo/, /demo/web/');

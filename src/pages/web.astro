@@ -1,0 +1,449 @@
+---
+import '../styles/landing.css';
+
+const site = 'https://fannyflows.dev';
+const pageUrl = `${site}/web/`;
+const title = 'Fanny Web — Deterministic JSON UI Flows for Web Apps';
+const description =
+	'Fanny Web runs deterministic JSON UI flows inside your web app on the real DOM — no LLM, no API keys, no driven browser. MIT, early stage.';
+const ogImage = `${site}/images/fanny-og.png`;
+const ogImageAlt =
+	'Fanny Web — deterministic JSON UI flows for non-Flutter web apps';
+
+const entityDefinition =
+	'Fanny Web is an early-stage TypeScript library that runs Flow Format 1.0 UI flows inside regular (non-Flutter) web apps on the real DOM.';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareSourceCode',
+	'@id': `${site}/web/#software`,
+	name: 'Fanny Web',
+	alternateName: 'fanny-web',
+	url: pageUrl,
+	description: entityDefinition,
+	image: ogImage,
+	programmingLanguage: 'TypeScript',
+	license: 'https://opensource.org/licenses/MIT',
+	codeRepository: 'https://github.com/fannyflows/fanny-web',
+	isAccessibleForFree: true,
+	applicationCategory: 'DeveloperApplication',
+	sameAs: ['https://github.com/fannyflows/fanny-web'],
+};
+
+const jsonLdString = JSON.stringify(jsonLd);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={pageUrl} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={pageUrl} />
+		<meta property="og:site_name" content="Fanny" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={ogImageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={ogImageAlt} />
+		<link rel="icon" href="/images/fanny-mark.png" type="image/png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<script type="application/ld+json" set:html={jsonLdString} />
+		{/* Match Starlight's starlight-theme key; default dark on first visit. */}
+		<script is:inline>
+			(() => {
+				const key = 'starlight-theme';
+				let stored = null;
+				try {
+					stored =
+						typeof localStorage !== 'undefined'
+							? localStorage.getItem(key)
+							: null;
+				} catch {
+					/* private mode / blocked storage */
+				}
+				if (stored === null) {
+					try {
+						localStorage.setItem(key, 'dark');
+					} catch {
+						/* private mode / blocked storage */
+					}
+					stored = 'dark';
+				}
+				const theme =
+					stored === 'light' || stored === 'dark'
+						? stored
+						: window.matchMedia('(prefers-color-scheme: light)').matches
+							? 'light'
+							: 'dark';
+				document.documentElement.dataset.theme =
+					theme === 'light' ? 'light' : 'dark';
+			})();
+		</script>
+	</head>
+	<body class="landing">
+		<header class="lp-nav">
+			<div class="lp-shell lp-nav__inner">
+				<a class="lp-brand" href="/" aria-label="Fanny home">
+					<img src="/images/fanny-mark.png" alt="" width="28" height="28" />
+					<span>Fanny</span>
+				</a>
+
+				<nav class="lp-nav__links" aria-label="Primary">
+					<a href="/docs/">Docs</a>
+					<a href="/spec/">Flow Format</a>
+					<a href="/web/" aria-current="page">Fanny Web</a>
+					<a href="/demo/web/">Live Demo</a>
+				</nav>
+
+				<div class="lp-nav__actions">
+					<a
+						class="lp-pub-link"
+						href="https://github.com/fannyflows/fanny-web"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						GitHub
+					</a>
+					<button
+						type="button"
+						class="lp-theme-btn"
+						id="theme-toggle"
+						aria-label="Toggle light and dark theme"
+					>
+						<svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M21 14.3A9.1 9.1 0 0 1 9.7 3 7.8 7.8 0 1 0 21 14.3Z"
+							></path>
+						</svg>
+						<svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16v2m0 16v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M2 12h2m16 0h2M4.2 19.8l1.4-1.4m12.8-12.8 1.4-1.4"
+								stroke="currentColor"
+								stroke-width="1.8"
+								stroke-linecap="round"
+								fill="none"
+							></path>
+						</svg>
+					</button>
+					<button
+						type="button"
+						class="lp-menu-btn"
+						id="menu-toggle"
+						aria-expanded="false"
+						aria-controls="mobile-menu"
+						aria-label="Open menu"
+					>
+						<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M4 7h16v2H4V7Zm0 4h16v2H4v-2Zm0 4h16v2H4v-2Z"
+							></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+			<div class="lp-shell lp-menu-panel" id="mobile-menu">
+				<a href="/docs/">Docs</a>
+				<a href="/spec/">Flow Format</a>
+				<a href="/web/" aria-current="page">Fanny Web</a>
+				<a href="/demo/web/">Live Demo</a>
+				<a
+					href="https://github.com/fannyflows/fanny-web"
+					target="_blank"
+					rel="noopener noreferrer">GitHub</a
+				>
+			</div>
+		</header>
+
+		<main>
+			<section class="lp-shell lp-hero">
+				<div class="lp-hero__copy">
+					<span class="lp-pill">
+						<span class="lp-pill__dot" aria-hidden="true"></span>
+						TypeScript · MIT · Flow Format 1.0 · Early stage
+					</span>
+					<h1>Fanny Web</h1>
+					<p class="lp-hero__sub">
+						Deterministic JSON UI flows inside your web app — on the real DOM.
+						Same result every run. No LLM deciding each step, no API keys, no
+						per-step cost.
+					</p>
+					<p class="lp-hero__motto">Write flows once. Replay them for free.</p>
+					<div class="lp-cta-row">
+						<a class="lp-btn lp-btn--primary" href="/demo/web/">Try the live demo</a>
+						<a
+							class="lp-btn lp-btn--ghost"
+							href="https://github.com/fannyflows/fanny-web"
+							target="_blank"
+							rel="noopener noreferrer">GitHub repo</a
+						>
+					</div>
+					<p class="lp-hero__note">
+						Looking for Flutter? Use the
+						<a href="/">Fanny Flutter package</a>. Flutter Web apps should use
+						that library, not Fanny Web.
+					</p>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section" id="what">
+				<div class="lp-section__head">
+					<h2>Runs in your app — not beside it</h2>
+					<p>
+						Fanny Web is a TypeScript/JavaScript library for regular web apps
+						that are <em>not</em> built with Flutter. It shares Flow Format 1.0
+						with the Flutter package — and nothing else.
+					</p>
+				</div>
+				<ul class="lp-define">
+					<li>
+						<strong>Real DOM, no extra process.</strong> Flows drive the page
+						you already ship. No external runner, browser extension, or driven
+						browser.
+					</li>
+					<li>
+						<strong>Deterministic JSON.</strong> Same flow, same result, every
+						run. AI can help you write flows; running them does not need a
+						model, keys, or per-step spend.
+					</li>
+					<li>
+						<strong>Not an in-page AI agent.</strong> Agents that ask a model
+						what to do next are a different idea. Fanny Web executes the steps
+						you saved.
+					</li>
+				</ul>
+			</section>
+
+			<section class="lp-shell lp-section" id="format">
+				<div class="lp-format">
+					<div>
+						<h2>Same Flow Format 1.0 as Fanny for Flutter</h2>
+						<p>
+							Catalogs use the published schema at
+							<a href="/schema/1.0.json">https://fannyflows.dev/schema/1.0.json</a>
+							{' '}and the open <a href="/spec/">Flow Format 1.0</a> spec. Full
+							test semantics live in the flow:
+							<code>require</code>, <code>expect</code>, <code>when</code>,
+							<code>repeat</code>, <code>retry</code>,
+							<code>continueOnFail</code>, and <code>alwaysRun</code>. Step
+							statuses: <code>success</code>, <code>failed</code>,
+							<code>blocked</code>, <code>skipped</code>, <code>flaky</code>.
+						</p>
+					</div>
+					<div class="lp-format__links">
+						<a class="lp-btn lp-btn--ghost" href="/schema/1.0.json">Schema 1.0</a>
+						<a class="lp-btn lp-btn--primary" href="/spec/">Read the spec</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section" id="safety">
+				<div class="lp-section__head">
+					<h2>Safe by design</h2>
+					<p>
+						Built so QA tools stay out of production users&apos; way — and so
+						mutating steps stay intentional.
+					</p>
+				</div>
+				<ul class="lp-define">
+					<li>
+						<strong>Dev flag only.</strong> Enable the runner and HUD behind a
+						development or feature flag so end users never see Fanny chrome.
+					</li>
+					<li>
+						<strong>Confirm mutations.</strong> Actions registered with{' '}
+						<code>mutates</code> can ask before they run.
+					</li>
+					<li>
+						<strong>Passwords stay masked.</strong> Password field values show
+						as <code>***</code> in results and hooks.
+					</li>
+					<li>
+						<strong>Your actions.</strong> Apps add custom steps with{' '}
+						<code>registerAction</code>.
+					</li>
+					<li>
+						<strong>Minimal HUD.</strong> A Shadow DOM overlay lets you watch,
+						pause, and step through a run.
+					</li>
+				</ul>
+			</section>
+
+			<section class="lp-shell lp-section" id="early">
+				<div class="lp-web-card">
+					<p>
+						<strong>Honest status:</strong> Fanny Web is early stage. It is MIT
+						licensed and not on npm yet — install from git as the
+						<a
+							href="https://github.com/fannyflows/fanny-web"
+							target="_blank"
+							rel="noopener noreferrer"> README</a
+						>{' '}
+						describes.
+					</p>
+					<div class="lp-cta-row">
+						<a class="lp-btn lp-btn--primary" href="/demo/web/">Open live demo</a>
+						<a
+							class="lp-btn lp-btn--ghost"
+							href="https://github.com/fannyflows/fanny-web"
+							target="_blank"
+							rel="noopener noreferrer">View on GitHub</a
+						>
+					</div>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section" id="flutter">
+				<div class="lp-format lp-format--cta">
+					<div>
+						<h2>Building with Flutter instead?</h2>
+						<p>
+							Fanny for Flutter is a different library. Flutter Web apps should
+							use the Flutter package <code>fanny</code>, not Fanny Web.
+						</p>
+					</div>
+					<div class="lp-format__links">
+						<a class="lp-btn lp-btn--primary" href="/">Fanny for Flutter</a>
+						<a class="lp-btn lp-btn--ghost" href="/demo/">Flutter live demo</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="lp-footer">
+			<div class="lp-shell lp-footer__inner">
+				<a class="lp-brand" href="/">
+					<img src="/images/fanny-mark.png" alt="" width="28" height="28" />
+					<span>Fanny</span>
+				</a>
+				<ul class="lp-footer__links">
+					<li><a href="/">Flutter</a></li>
+					<li><a href="/web/">Fanny Web</a></li>
+					<li><a href="/docs/">Docs</a></li>
+					<li><a href="/spec/">Flow Format</a></li>
+					<li><a href="/demo/web/">Web demo</a></li>
+					<li>
+						<a
+							href="https://github.com/fannyflows/fanny-web"
+							target="_blank"
+							rel="noopener noreferrer">GitHub</a
+						>
+					</li>
+				</ul>
+				<a href="mailto:hello@fannyflows.dev">hello@fannyflows.dev</a>
+			</div>
+		</footer>
+
+		<script is:inline>
+			(() => {
+				const storageKey = 'starlight-theme';
+
+				const readTheme = () => {
+					try {
+						return typeof localStorage !== 'undefined'
+							? localStorage.getItem(storageKey)
+							: null;
+					} catch {
+						return null;
+					}
+				};
+
+				const applyTheme = (theme) => {
+					document.documentElement.dataset.theme = theme;
+					try {
+						localStorage.setItem(storageKey, theme);
+					} catch {
+						/* private mode / blocked storage */
+					}
+				};
+
+				const toggle = document.getElementById('theme-toggle');
+				toggle?.addEventListener('click', () => {
+					const current =
+						document.documentElement.dataset.theme ||
+						(readTheme() === 'light' ? 'light' : 'dark');
+					applyTheme(current === 'light' ? 'dark' : 'light');
+				});
+
+				const menuBtn = document.getElementById('menu-toggle');
+				const menu = document.getElementById('mobile-menu');
+				menuBtn?.addEventListener('click', () => {
+					const open = menu?.classList.toggle('is-open');
+					menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+					menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+				});
+			})();
+		</script>
+	</body>
+</html>
+
+<style>
+	.lp-hero {
+		grid-template-columns: 1fr;
+		max-width: 44rem;
+	}
+
+	.lp-hero__note {
+		margin: 1.1rem 0 0;
+		color: var(--lp-muted);
+		font-size: 0.92rem;
+		max-width: 36rem;
+	}
+
+	.lp-hero__note a {
+		color: var(--lp-accent-strong);
+		font-weight: 600;
+	}
+
+	.lp-hero__note a:hover {
+		text-decoration: underline;
+	}
+
+	.lp-format a {
+		color: var(--lp-accent-strong);
+		font-weight: 600;
+	}
+
+	.lp-format a:hover {
+		text-decoration: underline;
+	}
+
+	.lp-format .lp-btn {
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.lp-web-card > p a {
+		color: var(--lp-accent-strong);
+		font-weight: 600;
+	}
+
+	#what .lp-define,
+	#safety .lp-define {
+		margin: 0;
+		padding: 1.2rem 1.25rem;
+		border-radius: calc(var(--lp-radius) + 2px);
+		border: 1px solid var(--lp-border);
+		background: var(--lp-surface);
+	}
+</style>

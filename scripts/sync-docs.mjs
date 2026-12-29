@@ -86,6 +86,37 @@ function truncateAtWord(text, max) {
 	return sliced.trimEnd();
 }
 
+/**
+ * Prefer a complete sentence for meta descriptions (ideally ≤ max chars).
+ * Falls back to the first sentence even if slightly over max, then word trim.
+ */
+function truncateAtSentence(text, max = 160) {
+	const cleaned = text.replace(/\s+/g, ' ').trim();
+	if (!cleaned) return cleaned;
+	if (cleaned.length <= max && /[.!?]$/.test(cleaned)) return cleaned;
+
+	const ends = [];
+	const re = /[.!?](?=\s|$)/g;
+	let match;
+	while ((match = re.exec(cleaned)) !== null) {
+		ends.push(match.index + 1);
+	}
+
+	if (ends.length) {
+		let best = -1;
+		for (const end of ends) {
+			if (end <= max) best = end;
+			else break;
+		}
+		if (best > 0) return cleaned.slice(0, best).trimEnd();
+		// First sentence is longer than max — keep the full sentence.
+		return cleaned.slice(0, ends[0]).trimEnd();
+	}
+
+	const trimmed = truncateAtWord(cleaned, max);
+	return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
 /** Skip blank lines and full HTML comment blocks (including multi-line). */
 function skipLeadingNoise(lines, start = 0) {
 	let i = start;
@@ -148,7 +179,7 @@ function extractFrontmatter(body) {
 		descParts.push(stripMd(line));
 		if (descParts.join(' ').length > 140) break;
 	}
-	description = truncateAtWord(descParts.join(' '), 160);
+	description = truncateAtSentence(descParts.join(' '), 160);
 	if (!title) title = 'Untitled';
 	if (!description) description = title;
 
@@ -413,7 +444,7 @@ Fanny is released under Apache 2.0 and requires Flutter 3.32 or later. Flows fol
 
 Fanny drives Flutter widgets (including Flutter Web). It does not control OS permission prompts, notifications, platform views, or other apps, and it does not provide a device farm. Use it alongside Appium, Maestro, or Patrol for those cases.
 
-Fanny Web (https://github.com/fannyflows/fanny-web) is a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not required for Flutter Web. Live demo: https://fannyflows.dev/demo/web/
+Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not required for Flutter Web. Overview: https://fannyflows.dev/web/. Live demo: https://fannyflows.dev/demo/web/
 
 ## Getting started
 
@@ -441,7 +472,8 @@ Fanny Web (https://github.com/fannyflows/fanny-web) is a separate TypeScript lib
 - [fanny on pub.dev](https://pub.dev/packages/fanny)
 - [fanny_mcp on pub.dev](https://pub.dev/packages/fanny_mcp)
 - [Source code](https://github.com/fannyflows/fanny)
-- [fanny-web](https://github.com/fannyflows/fanny-web): Separate web SDK for non-Flutter web apps; MIT; early development; not on npm.
+- [Fanny Web](${SITE}/web/): Separate web SDK for non-Flutter web apps; MIT; early development; not on npm.
+- [fanny-web on GitHub](https://github.com/fannyflows/fanny-web): Source for the non-Flutter web SDK.
 - [Fanny Web demo](${SITE}/demo/web/): Live demo for the non-Flutter web SDK.
 
 ## Optional

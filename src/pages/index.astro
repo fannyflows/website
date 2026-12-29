@@ -109,9 +109,9 @@ const faqItems: FaqItem[] = [
 	{
 		question: 'What is Fanny Web, and is it the same as Fanny?',
 		answerHtml:
-			'<p><strong>No.</strong> <a href="https://github.com/fannyflows/fanny-web" target="_blank" rel="noopener noreferrer">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It shares Flow Format 1.0 with Fanny, and nothing else. It is early stage, MIT licensed, and not published on npm yet (install from git). It is not required for Flutter Web — use the Flutter package <code>fanny</code> there. Try the <a href="/demo/web/">Fanny Web demo</a>.</p>',
+			'<p><strong>No.</strong> <a href="/web/">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It shares Flow Format 1.0 with Fanny, and nothing else. It is early stage, MIT licensed, and not published on npm yet (install from git). It is not required for Flutter Web — use the Flutter package <code>fanny</code> there. Overview: <a href="/web/">/web/</a>. Try the <a href="/demo/web/">Fanny Web demo</a>.</p>',
 		answerText:
-			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It shares Flow Format 1.0 with Fanny, and nothing else. It is early stage, MIT licensed, and not published on npm yet (install from git). It is not required for Flutter Web — use the Flutter package fanny there. Try the Fanny Web demo at /demo/web/.',
+			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It shares Flow Format 1.0 with Fanny, and nothing else. It is early stage, MIT licensed, and not published on npm yet (install from git). It is not required for Flutter Web — use the Flutter package fanny there. Overview: /web/. Try the Fanny Web demo at /demo/web/.',
 	},
 	{
 		question: 'How do Fanny tests run in CI?',
@@ -217,7 +217,7 @@ const jsonLd = {
 			'@id': `${site}/#fanny-web`,
 			name: 'Fanny Web',
 			alternateName: 'fanny-web',
-			url: 'https://github.com/fannyflows/fanny-web',
+			url: `${site}/web/`,
 			description:
 				'Early-stage TypeScript library that runs Flow Format 1.0 UI flows inside regular (non-Flutter) web apps on the real DOM. MIT licensed; not yet published on npm.',
 			applicationCategory: 'DeveloperApplication',
@@ -322,6 +322,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<a href="/docs/">Docs</a>
 					<a href="/docs/why-fanny/">Why Fanny</a>
 					<a href="/spec/">Flow Format</a>
+					<a href="/web/">Fanny Web</a>
 					<a href="/demo/">Live Demo</a>
 				</nav>
 
@@ -392,6 +393,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<a href="/docs/">Docs</a>
 				<a href="/docs/why-fanny/">Why Fanny</a>
 				<a href="/spec/">Flow Format</a>
+				<a href="/web/">Fanny Web</a>
 				<a href="/demo/">Live Demo</a>
 				<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
 					>pub.dev</a
@@ -811,17 +813,19 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<p>
 						<strong>Fanny Web</strong> is a separate project. It is not the Flutter
 						package, and you do not need it for Flutter Web. The Flutter live demo
-						is at <a href="/demo/">/demo/</a>; Fanny Web has its own demo.
+						is at <a href="/demo/">/demo/</a>; Fanny Web has its own demo. Full
+						overview: <a href="/web/">/web/</a>.
 					</p>
 				</div>
 				<div class="lp-web-card">
 					<p>
-						<a
+						<a href="/web/">Fanny Web</a>
+						{' '}
+						(<a
 							href="https://github.com/fannyflows/fanny-web"
 							target="_blank"
 							rel="noopener noreferrer">fanny-web</a
-						>{' '}
-						is an early-stage TypeScript library (MIT) for regular web apps that
+						>) is an early-stage TypeScript library (MIT) for regular web apps that
 						are <em>not</em> built with Flutter. It runs Flow Format 1.0 flows
 						inside the web app on the real DOM — no external process, browser
 						extension, or driven browser. Install from git; it is not published
@@ -848,7 +852,8 @@ const jsonLdString = JSON.stringify(jsonLd);
 						</li>
 					</ul>
 					<div class="lp-cta-row">
-						<a class="lp-btn lp-btn--primary" href="/demo/web/">Try Fanny Web demo</a>
+						<a class="lp-btn lp-btn--primary" href="/web/">Fanny Web overview</a>
+						<a class="lp-btn lp-btn--ghost" href="/demo/web/">Try Fanny Web demo</a>
 						<a
 							class="lp-btn lp-btn--ghost"
 							href="https://github.com/fannyflows/fanny-web"
@@ -920,6 +925,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 							rel="noopener noreferrer">fanny_mcp</a
 						>
 					</li>
+					<li><a href="/web/">Fanny Web</a></li>
 					<li>
 						<a
 							href="https://github.com/fannyflows/fanny-web"
