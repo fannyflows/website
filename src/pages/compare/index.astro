@@ -4,15 +4,15 @@ import LandingLayout from '../../components/LandingLayout.astro';
 import { breadcrumbList, webPage, type FaqItem } from '../../lib/seo';
 
 const pathname = '/compare/';
-const title = 'Compare Fanny Flows — Flutter testing alternatives';
+const title = 'Compare Fanny Flows — testing and demo alternatives';
 const description =
-	'Honest comparisons of Fanny Flows vs Maestro, Appium, and other Flutter end-to-end testing options. Find when each tool fits.';
+	'Honest comparisons of Fanny Flows vs Maestro, Appium, interactive demo tools, and other options. Live demos, guided QA, and CI — when each tool fits.';
 
 const faqs: FaqItem[] = [
 	{
 		question: 'What is Fanny Flows?',
 		answer:
-			'Fanny Flows is an open-source Flutter library (package fanny on pub.dev) that runs UI tests as JSON flows inside the live Flutter widget tree. AI can help create flows; replay needs no model, API keys, or per-step cost. Apache 2.0 and free.',
+			'Fanny Flows is an open-source Flutter library (package fanny on pub.dev) that runs UI tests as JSON flows inside the live Flutter widget tree. Demo, Follow, and Fast paces support live product demos and guided QA. AI can help create flows; replay needs no model, API keys, or per-step cost. Apache 2.0 and free.',
 	},
 	{
 		question: 'Is Fanny Flows a Maestro or Appium replacement?',
@@ -20,14 +20,19 @@ const faqs: FaqItem[] = [
 			'For many journeys inside a Flutter app, yes. Fanny Flows does not drive OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep Maestro or Appium when you need black-box, multi-app, or non-Flutter coverage.',
 	},
 	{
+		question: 'Is Fanny a replacement for Arcade, Storylane, or Intro.js?',
+		answer:
+			'No. Those tools make click-through captures or overlay tours — great for marketing embeds and tip-style onboarding. Fanny runs real flows in the live app, and the same flows double as tests. Use capture or overlay tools when you need no-code marketing demos, analytics, or lead capture without a demo build.',
+	},
+	{
 		question: 'Does Fanny Flows work on Flutter Web?',
 		answer:
-			'Yes. Fanny Flows for Flutter (package fanny) runs on every Flutter platform listed on pub.dev, including Flutter Web, because it drives the Flutter widget tree. Fanny Web (fannyflows/fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter — do not use it for Flutter Web. For those apps, Fanny Web is Playwright’s companion: Fanny writes and shows your flows inside the app; Playwright runs them in CI.',
+			'Yes. Fanny Flows for Flutter (package fanny) runs on every Flutter platform listed on pub.dev, including Flutter Web, because it drives the Flutter widget tree. Fanny Web (fannyflows/fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter — do not use it for Flutter Web. For those apps, lead with live demos inside the app; Playwright runs the same flows in CI.',
 	},
 	{
 		question: 'Where should I start?',
 		answer:
-			'Read the side-by-side pages for Maestro and Appium, or the Flutter end-to-end testing guide. Then try the live demo or install with flutter pub add fanny.',
+			'Read the side-by-side pages for Maestro, Appium, and interactive demo tools, or the Flutter end-to-end testing guide. Then try the live demo or install with flutter pub add fanny.',
 	},
 ];
 
@@ -51,6 +56,11 @@ const cards = [
 		body: 'Multi-language WebDriver automation vs Flutter-only JSON flows. When you need native breadth — and when a lighter Flutter suite fits.',
 	},
 	{
+		href: '/compare/demo-tools/',
+		title: 'Fanny Flows vs interactive demo tools',
+		body: 'Arcade, Storylane, Supademo, Intro.js, Shepherd.js: click-through captures and overlay tours vs real flows in the live app that also run as tests.',
+	},
+	{
 		href: '/guides/flutter-e2e-testing/',
 		title: 'Flutter end-to-end testing guide',
 		body: 'A practical map of integration_test, Patrol, Maestro, Appium, and Fanny Flows — plus a short hands-on start with fanny.',
@@ -63,7 +73,7 @@ const cards = [
 	description={description}
 	pathname={pathname}
 	jsonLd={jsonLd}
-	ogImageAlt="Compare Fanny Flows with Maestro, Appium, and other Flutter testing tools"
+	ogImageAlt="Compare Fanny Flows with testing and interactive demo tools"
 >
 	<article class="lp-shell lp-article">
 		<nav aria-label="Breadcrumb">
@@ -77,15 +87,16 @@ const cards = [
 		<header class="lp-article__hero">
 			<h1>Compare Fanny Flows</h1>
 			<p class="lp-article__lede">
-				Looking for a Flutter testing alternative? These pages spell out where
-				Fanny Flows fits — and where Maestro, Appium, or another tool is the
-				better choice. No marketing fog: pick the right tool for the job.
+				Looking for a Flutter testing alternative — or a better way to demo the
+				live app? These pages spell out where Fanny Flows fits, and where Maestro,
+				Appium, interactive demo tools, or another option is the better choice. No
+				marketing fog: pick the right tool for the job.
 			</p>
 		</header>
 
 		<section aria-labelledby="compare-cards-heading">
 			<h2 id="compare-cards-heading" class="visually-hidden">Comparisons and guides</h2>
-			<div class="lp-compare-grid lp-compare-grid--3">
+			<div class="lp-compare-grid">
 				{
 					cards.map((card) => (
 						<a class="lp-compare-card" href={card.href}>
@@ -101,6 +112,12 @@ const cards = [
 		<section class="lp-prose" style="margin-top: 2.5rem;">
 			<h2>What Fanny Flows is built for</h2>
 			<ul>
+				<li>
+					<strong>Live demos of the real app.</strong> Demo pace (with Follow and
+					Fast) turns the same JSON into a guided product walkthrough — not a
+					screenshot deck. See{' '}
+					<a href="/compare/demo-tools/">vs interactive demo tools</a>.
+				</li>
 				<li>
 					<strong>AI creates flows; replay does not.</strong> Draft with an
 					assistant (for example through <code>fanny_mcp</code>). Saved flows run
@@ -130,10 +147,10 @@ const cards = [
 					<strong>Non-Flutter web app?</strong>{' '}
 					<a href="/web/">Fanny Web</a> (<code>fannyflows/fanny-web</code>) is a
 					separate TypeScript library for regular web apps that are{' '}
-					<em>not</em> built with Flutter. It is Playwright’s companion — Fanny
-					writes and shows your flows inside the app; Playwright runs them in
-					CI. The <a href="/demo/web/">Fanny Web demo</a> is Field desk, that
-					example ported to the web.
+					<em>not</em> built with Flutter. Live demos and guided QA inside the
+					app; Playwright runs the same flows in CI. The{' '}
+					<a href="/demo/web/">Fanny Web demo</a> is Field desk, that example
+					ported to the web.
 				</p>
 			</div>
 		</section>

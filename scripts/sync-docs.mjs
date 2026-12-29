@@ -454,7 +454,7 @@ Fanny Flows drives Flutter widgets (including Flutter Web). It does not control 
 
 Which one do you need? If the app is built with Flutter (mobile, desktop, or Flutter Web), use Fanny Flows for Flutter: \`flutter pub add fanny\`. If the web app is not built with Flutter (plain JavaScript, React, Vue, and similar), use Fanny Web. Do not use Fanny Web for a Flutter Web app.
 
-Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. It is Playwright’s companion, not its competitor: Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression — Playwright does that. Use runFannyFlow from fanny-web/playwright inside a Playwright test. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not for Flutter Web apps. The web and Flutter demos use the same flow files (fannyflows/demo-flows v1.0.0, served at https://fannyflows.dev/flows/field-desk/v1/index.json). Flutter live demo, a Flutter app running on Flutter Web: https://fannyflows.dev/demo/ ; Fanny Web demo (Field desk, the Flutter example ported to the web; same amber theme, navigation, and screens; dark mode, Follow pace, same 22 flow catalogs; Host catalog switch; ui.screenshot works so guided_tour passes): https://fannyflows.dev/demo/web/ ; Overview: https://fannyflows.dev/web/
+Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. Lead with live demos: Fanny runs real UI flows inside the app with a HUD and Follow / Fast / Demo paces — for product demos, guided tours, and guided manual QA on the real app, not screenshots or recordings. Playwright is the CI layer: Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression — Playwright does that. Use runFannyFlow from fanny-web/playwright inside a Playwright test. AI agents can drive the app via fanny-web-mcp (stdio MCP server; same tool names as Flutter fanny_mcp) and fanny-web/mcp-bridge behind a development flag. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not for Flutter Web apps. The web and Flutter demos use the same flow files (fannyflows/demo-flows v1.0.0, served at https://fannyflows.dev/flows/field-desk/v1/index.json). Flutter live demo, a Flutter app running on Flutter Web: https://fannyflows.dev/demo/ ; Fanny Web demo (Field desk, the Flutter example ported to the web; same amber theme, navigation, and screens; dark mode, Follow pace, same 22 flow catalogs; Host catalog switch; ui.screenshot works so guided_tour passes): https://fannyflows.dev/demo/web/ ; Overview: https://fannyflows.dev/web/
 
 ## Getting started
 
@@ -464,12 +464,13 @@ Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for reg
 
 ## Compare & guides
 
-- [Compare hub](${SITE}/compare/): Fanny Flows vs other Flutter testing tools.
+- [Compare hub](${SITE}/compare/): Fanny Flows vs other testing and demo tools.
 - [Fanny Flows vs Maestro](${SITE}/compare/maestro/): In-app JSON for Flutter vs YAML black-box flows.
 - [Fanny Flows vs Appium](${SITE}/compare/appium/): Flutter-only JSON vs multi-language WebDriver automation.
+- [Fanny Flows vs interactive demo tools](${SITE}/compare/demo-tools/): Live in-app flows vs click-through captures (Arcade, Storylane, Supademo) and overlay tours (Intro.js, Shepherd.js).
 - [Flutter end-to-end testing guide](${SITE}/guides/flutter-e2e-testing/): integration_test, Patrol, Maestro, Appium, and Fanny Flows — when to use each. Flutter Web apps use the Flutter package \`fanny\`, not Fanny Web.
 
-Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Flutter Web. Fanny Web (${SITE}/web/) is a separate TypeScript library for web apps that are not built with Flutter. It is Playwright’s companion: Fanny writes and shows your flows inside the app; Playwright runs them in CI.
+Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Flutter Web. Demo mode (with Follow and Fast) shows the real app live; the same flows gate CI. Fanny Web (${SITE}/web/) is a separate TypeScript library for web apps that are not built with Flutter: live demos first, Playwright for CI.
 
 ## Guides
 
@@ -491,9 +492,10 @@ Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Fl
 - [fanny on pub.dev](https://pub.dev/packages/fanny)
 - [fanny_mcp on pub.dev](https://pub.dev/packages/fanny_mcp)
 - [Source code](https://github.com/fannyflows/fanny)
-- [Fanny Web](${SITE}/web/): Separate web SDK for non-Flutter web apps; Playwright’s companion (Fanny writes and shows your flows inside the app; Playwright runs them in CI); MIT; early development; install from GitHub (npm coming soon).
+- [Fanny Web](${SITE}/web/): Separate web SDK for non-Flutter web apps; live demos (Follow / Fast / Demo) inside the real app; Playwright companion for CI; fanny-web-mcp for agents; MIT; early development; install from GitHub (npm coming soon).
 - [fanny-web on GitHub](https://github.com/fannyflows/fanny-web): Source for the non-Flutter web SDK.
 - [Fanny Web demo](${SITE}/demo/web/): Field desk live demo of Fanny Web (web apps not built with Flutter). Same amber theme, navigation, and screens as Flutter; dark mode, Follow pace, same 22 flow catalogs; Host catalog switch; ui.screenshot works so guided_tour passes. Shared flows with the Flutter demo via fannyflows/demo-flows v1.0.0.
+- [Demo mode](${SITE}/docs/demo-mode/): Polished live walkthroughs with narration (Flutter).
 
 ## Optional
 
@@ -509,11 +511,11 @@ Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Fl
 		`> Fanny Flows is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI. The Flutter package installs as fanny; the optional MCP server is fanny_mcp.\n`,
 	);
 	sections.push(
-		`Fanny Flows drives Flutter widgets on every Flutter platform, including Flutter Web. Fanny Web is a separate TypeScript library for non-Flutter web apps (plain JavaScript, React, Vue, and similar); they share Flow Format 1.0 only. Fanny Web is Playwright’s companion: Fanny writes and shows your flows inside the app; Playwright runs them in CI. Do not use Fanny Web for a Flutter Web app. The Fanny Web live demo at ${SITE}/demo/web/ is Field desk.\n`,
+		`Fanny Flows drives Flutter widgets on every Flutter platform, including Flutter Web. Demo, Follow, and Fast paces support live product demos and guided QA inside the real app. Fanny Web is a separate TypeScript library for non-Flutter web apps (plain JavaScript, React, Vue, and similar); they share Flow Format 1.0 only. Fanny Web leads with live demos; Playwright runs the same flows in CI. Do not use Fanny Web for a Flutter Web app. The Fanny Web live demo at ${SITE}/demo/web/ is Field desk.\n`,
 	);
 	sections.push(`\n## Compare & guides\n`);
 	sections.push(
-		`- Compare hub: ${SITE}/compare/\n- vs Maestro: ${SITE}/compare/maestro/\n- vs Appium: ${SITE}/compare/appium/\n- Flutter E2E guide: ${SITE}/guides/flutter-e2e-testing/\n`,
+		`- Compare hub: ${SITE}/compare/\n- vs Maestro: ${SITE}/compare/maestro/\n- vs Appium: ${SITE}/compare/appium/\n- vs interactive demo tools: ${SITE}/compare/demo-tools/\n- Flutter E2E guide: ${SITE}/guides/flutter-e2e-testing/\n`,
 	);
 
 	const docFiles = fs

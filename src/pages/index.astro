@@ -116,9 +116,16 @@ const faqItems: FaqItem[] = [
 	{
 		question: 'What is Fanny Web, and is it the same as Fanny Flows?',
 		answerHtml:
-			'<p><strong>No.</strong> <a href="/web/">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It is Playwright’s companion — Fanny writes and shows your flows inside the app; Playwright runs them in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web — use the Flutter package <code>fanny</code> there. Overview: <a href="/web/">/web/</a>. Try the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
+			'<p><strong>No.</strong> <a href="/web/">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It leads with live demos (Follow / Fast / Demo) inside the real app; Playwright runs the same flows in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web — use the Flutter package <code>fanny</code> there. Overview: <a href="/web/">/web/</a>. Try the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
 		answerText:
-			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It is Playwright’s companion — Fanny writes and shows your flows inside the app; Playwright runs them in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web — use the Flutter package fanny there. Overview: /web/. Try the Fanny Web Field desk demo at /demo/web/.',
+			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It leads with live demos (Follow / Fast / Demo) inside the real app; Playwright runs the same flows in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web — use the Flutter package fanny there. Overview: /web/. Try the Fanny Web Field desk demo at /demo/web/.',
+	},
+	{
+		question: 'Can I use Fanny for live product demos?',
+		answerHtml:
+			'<p><strong>Yes.</strong> Demo is a run pace beside Follow and Fast. It plays the same JSON flows as a polished live walkthrough — human typing, visible taps, smooth scrolling, short pauses, and lower-third narration — inside your real app, not a screenshot or recording. Turn it on in the HUD (Tools → Pace → Demo). Docs: <a href="/docs/demo-mode/">Demo mode</a>. Try the <a href="/demo/">Flutter live demo</a> or the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
+		answerText:
+			'Yes. Demo is a run pace beside Follow and Fast. It plays the same JSON flows as a polished live walkthrough — human typing, visible taps, smooth scrolling, short pauses, and lower-third narration — inside your real app, not a screenshot or recording. Turn it on in the HUD (Tools → Pace → Demo). Docs: /docs/demo-mode/. Try the Flutter live demo or the Fanny Web Field desk demo.',
 	},
 	{
 		question: 'Does Fanny Web replace Playwright?',
@@ -236,7 +243,7 @@ const jsonLd = {
 			alternateName: ['fanny-web', 'Fanny Flows for the web'],
 			url: `${site}/web/`,
 			description:
-				'Early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. Playwright’s companion: Fanny writes and shows your flows inside the app; Playwright runs them in CI. MIT licensed; not yet published on npm.',
+				'Early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. Runs real UI flows inside the app for live demos and guided QA (Follow / Fast / Demo paces); Playwright runs the same flows in CI. MIT licensed; not yet published on npm.',
 			applicationCategory: 'DeveloperApplication',
 			programmingLanguage: 'TypeScript',
 			license: 'https://opensource.org/licenses/MIT',
@@ -471,6 +478,42 @@ const jsonLdString = JSON.stringify(jsonLd);
 				</aside>
 			</section>
 
+			<section class="lp-shell lp-section" id="demo-mode">
+				<div class="lp-section__head">
+					<h2>Demo mode: show your app, live</h2>
+					<p>
+						The same JSON flows that power tests can run as a polished product
+						demo inside your real Flutter app — not a screenshot deck, not a
+						click-through capture.
+					</p>
+				</div>
+				<ul class="lp-define">
+					<li>
+						<strong>Demo pace.</strong> Human typing, visible taps, smooth
+						scrolling, short pauses, and lower-third narration. HUD chrome
+						hides while Demo runs so the screen stays clean.
+					</li>
+					<li>
+						<strong>Follow and Fast.</strong> Watch every step highlight for
+						guided QA, or run at full speed when you just need the result. All
+						three paces live in the HUD Tools panel.
+					</li>
+					<li>
+						<strong>One flow, many jobs.</strong> Write once. Use it for demos,
+						walkthroughs, and CI — including{' '}
+						<a href="/docs/demo-mode/">Demo mode</a> docs and the{' '}
+						<a href="/demo/">Flutter live demo</a>.
+					</li>
+				</ul>
+				<div class="lp-cta-row">
+					<a class="lp-btn lp-btn--primary" href="/demo/">Watch the Flutter demo</a>
+					<a class="lp-btn lp-btn--ghost" href="/docs/demo-mode/">Demo mode docs</a>
+					<a class="lp-btn lp-btn--ghost" href="/compare/demo-tools/"
+						>Vs interactive demo tools</a
+					>
+				</div>
+			</section>
+
 			<section class="lp-shell lp-section lp-which" id="which">
 				<div class="lp-section__head">
 					<h2>Which one do I need?</h2>
@@ -501,9 +544,9 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<p class="lp-which__a">Fanny Web</p>
 						<p>
 							Plain JavaScript, React, Vue, and similar. TypeScript library
-							<code>fanny-web</code> — Playwright’s companion, not for Flutter
-							Web apps. Fanny writes and shows your flows inside the app;
-							Playwright runs them in CI. The live demo is Field desk: same
+							<code>fanny-web</code> — not for Flutter Web apps. Live demos and
+							guided QA inside the real app (Follow / Fast / Demo); Playwright
+							runs the same flows in CI. The live demo is Field desk: same
 							amber theme, navigation, and screens as Flutter; dark mode,
 							Follow pace, same 22 flow catalogs; Host catalog switch;{' '}
 							<code>ui.screenshot</code> works so <code>guided_tour</code>{' '}
@@ -886,16 +929,13 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<p>
 						<strong>Fanny Web</strong> is Fanny Flows for the web — a separate
 						project. It is not the Flutter package, and you do not need it for
-						Flutter Web. It is Playwright’s companion, not its competitor:
-						Fanny writes and shows your flows inside the app; Playwright runs
-						them in CI. The <a href="/demo/">Flutter live demo</a> is a Flutter
-						app running on Flutter Web. The
-						<a href="/demo/web/">Fanny Web demo</a> is Field desk, the
-						Flutter example ported to the web for that TypeScript library
-						(same amber theme, navigation, and screens; dark mode, Follow
-						pace, same 22 flow catalogs; Host catalog;
-						<code>ui.screenshot</code> / <code>guided_tour</code>). Full
-						overview:
+						Flutter Web. Lead with live demos: Fanny runs real UI flows inside
+						your app with Follow / Fast / Demo paces. Playwright is the CI
+						layer — Fanny writes and shows your flows inside the app; Playwright
+						runs them in CI. The <a href="/demo/">Flutter live demo</a> is a
+						Flutter app running on Flutter Web. The
+						<a href="/demo/web/">Fanny Web demo</a> is Field desk, the Flutter
+						example ported to the web. Full overview:
 						<a href="/web/">/web/</a>.
 					</p>
 				</div>
@@ -908,29 +948,27 @@ const jsonLdString = JSON.stringify(jsonLd);
 							target="_blank"
 							rel="noopener noreferrer">fanny-web</a
 						>) is an early-stage TypeScript library (MIT) for regular web apps that
-						are <em>not</em> built with Flutter. It runs Flow Format 1.0 flows
-						inside the web app on the real DOM — and hands the same JSON to
-						Playwright for CI via <code>fanny-web/playwright</code>. Install from
-						the GitHub repo for now; the npm package is coming soon.
+						are <em>not</em> built with Flutter. Install from the GitHub repo for
+						now; the npm package is coming soon.
 					</p>
 					<ul class="lp-define">
 						<li>
+							<strong>Demo mode first.</strong> Show the real app live — product
+							demos, guided tours, guided manual QA — with the same HUD paces as
+							Flutter.
+						</li>
+						<li>
 							<strong>Playwright’s companion.</strong> Fanny shows flows live in
-							the app; Playwright runs them in CI. Fanny Web has no CI runner of
+							the app; Playwright runs them in CI via{' '}
+							<code>fanny-web/playwright</code>. Fanny Web has no CI runner of
 							its own, no browser grid, and no visual regression — Playwright
 							does that.
 						</li>
 						<li>
 							<strong>Same format, different runtime.</strong> Shares Flow Format
 							1.0 with Fanny Flows for Flutter. Features such as{' '}
-							<code>fanny_mcp</code>, <code>flutter test</code> gates, and
-							Cucumber reports belong to the Flutter package, not Fanny Web.
-						</li>
-						<li>
-							<strong>DOM runner.</strong> Pass <code>dom: true</code> (or{' '}
-							<code>createDomDriver</code>) to run portable <code>ui.*</code>{' '}
-							actions on the page. Register app actions with{' '}
-							<code>registerAction</code>.
+							<code>flutter test</code> gates and Cucumber reports belong to the
+							Flutter package; web agents use <code>fanny-web-mcp</code>.
 						</li>
 					</ul>
 					<div class="lp-cta-row">

@@ -32,6 +32,7 @@ const requiredFiles = [
 	'compare/index.html',
 	'compare/maestro/index.html',
 	'compare/appium/index.html',
+	'compare/demo-tools/index.html',
 	'guides/flutter-e2e-testing/index.html',
 	'robots.txt',
 	'llms.txt',
@@ -155,6 +156,12 @@ if (fs.existsSync(landingPath)) {
 			)
 		) {
 			errors.push('/web/ missing Playwright companion line');
+		}
+		if (
+			!web.includes('Show your app, live.') ||
+			!web.includes('Live demos of your real app')
+		) {
+			errors.push('/web/ missing Demo mode lead (Show your app, live)');
 		}
 		if (
 			!web.includes('runFannyFlow') ||
@@ -324,6 +331,7 @@ for (const rel of [
 	'compare/index.html',
 	'compare/maestro/index.html',
 	'compare/appium/index.html',
+	'compare/demo-tools/index.html',
 	'guides/flutter-e2e-testing/index.html',
 ]) {
 	const full = path.join(dist, rel);
@@ -386,6 +394,11 @@ assertSeoPage('compare/appium/index.html', {
 	titleIncludes: 'Appium',
 	canonical: 'https://fannyflows.dev/compare/appium/',
 });
+assertSeoPage('compare/demo-tools/index.html', {
+	route: '/compare/demo-tools/',
+	titleIncludes: 'demo tools',
+	canonical: 'https://fannyflows.dev/compare/demo-tools/',
+});
 assertSeoPage('guides/flutter-e2e-testing/index.html', {
 	route: '/guides/flutter-e2e-testing/',
 	titleIncludes: 'Flutter end-to-end testing',
@@ -417,6 +430,7 @@ if (sitemapFiles.length) {
 		'https://fannyflows.dev/compare',
 		'https://fannyflows.dev/compare/maestro',
 		'https://fannyflows.dev/compare/appium',
+		'https://fannyflows.dev/compare/demo-tools',
 		'https://fannyflows.dev/guides/flutter-e2e-testing',
 	]) {
 		if (!locs.some((loc) => loc === route)) {
@@ -570,10 +584,10 @@ console.log(
 	'  demo/web SEO: title, description, canonical, OG/Twitter, lang, noscript (no intro)',
 );
 console.log(
-	'  compare/guide SEO: /compare/, /compare/maestro/, /compare/appium/, /guides/flutter-e2e-testing/',
+	'  compare/guide SEO: /compare/, /compare/maestro/, /compare/appium/, /compare/demo-tools/, /guides/flutter-e2e-testing/',
 );
 console.log(
-	'  sitemap: /web/, /demo/, /demo/web/, /compare/, /compare/maestro/, /compare/appium/, /guides/flutter-e2e-testing/',
+	'  sitemap: /web/, /demo/, /demo/web/, /compare/, /compare/maestro/, /compare/appium/, /compare/demo-tools/, /guides/flutter-e2e-testing/',
 );
 console.log(
 	'  flows: field-desk/v1/index.json + referenced catalogs (sha256), _headers CORS',

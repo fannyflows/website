@@ -3,15 +3,15 @@ import '../styles/landing.css';
 
 const site = 'https://fannyflows.dev';
 const pageUrl = `${site}/web/`;
-const title = 'Fanny Web — Fanny Flows for the Web';
+const title = 'Fanny Web — Show your app, live';
 const description =
-	'Fanny Web is Playwright’s companion for non-Flutter web apps: write and show JSON UI flows inside the app; Playwright runs them in CI. MIT, early stage.';
+	'Fanny Web runs real UI flows inside your non-Flutter web app — as a guided demo, a QA walkthrough, or a CI test with Playwright. MIT, early stage.';
 const ogImage = `${site}/images/fanny-og.png`;
 const ogImageAlt =
-	'Fanny Web — Fanny Flows for non-Flutter web apps';
+	'Fanny Web — live demos and JSON UI flows for non-Flutter web apps';
 
 const entityDefinition =
-	'Fanny Web is an early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. It is Playwright’s companion: Fanny writes and shows your flows inside the app; Playwright runs them in CI. MIT licensed; not yet published on npm.';
+	'Fanny Web is an early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. It runs real UI flows inside the app with a HUD and Follow / Fast / Demo paces for live product demos and guided QA; Playwright runs the same flows in CI. MIT licensed; not yet published on npm.';
 
 const playwrightExample = `import { test, expect } from '@playwright/test';
 import { runFannyFlow } from 'fanny-web/playwright';
@@ -199,19 +199,19 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<div class="lp-hero__copy">
 					<span class="lp-pill">
 						<span class="lp-pill__dot" aria-hidden="true"></span>
-						TypeScript · MIT · Flow Format 1.0 · Playwright companion
+						TypeScript · MIT · Flow Format 1.0 · Live demos
 					</span>
 					<h1>Fanny Web</h1>
+					<p class="lp-hero__motto">Show your app, live.</p>
 					<p class="lp-hero__sub">
-						Deterministic JSON UI flows inside web apps that are not built with
-						Flutter — on the real DOM. Fanny Web is Playwright’s companion, not
-						its competitor.
-					</p>
-					<p class="lp-hero__motto">
-						Fanny writes and shows your flows inside the app; Playwright runs them in CI.
+						Fanny runs real UI flows inside your app — as a guided demo, a QA
+						walkthrough, or a CI test with Playwright. For web apps that are{' '}
+						<em>not</em> built with Flutter.
 					</p>
 					<div class="lp-cta-row">
-						<a class="lp-btn lp-btn--primary" href="/demo/web/">Try the Field desk demo</a>
+						<a class="lp-btn lp-btn--primary" href="/demo/web/"
+							>Try the live Field desk demo</a
+						>
 						<a
 							class="lp-btn lp-btn--ghost"
 							href="https://github.com/fannyflows/fanny-web"
@@ -219,21 +219,6 @@ const jsonLdString = JSON.stringify(jsonLd);
 							rel="noopener noreferrer">GitHub repo</a
 						>
 					</div>
-					<p class="lp-hero__note">
-						The <a href="/demo/web/">Fanny Web demo</a> is Field desk, the
-						Flutter example ported to the web. It matches the Flutter demo’s
-						amber theme, Roboto, icons, bottom bar and rail, and screens; opens
-						in dark mode and Follow pace; uses the same 22 flow catalogs; and
-						turns Fanny on in the demo build. Watch Fanny work runs the batch;
-						All flows and Automations open the runner (Flutter layout, amber
-						Break). The Host catalog switch loads
-						<a href="/flows/field-desk/v1/index.json"
-							>https://fannyflows.dev/flows/field-desk/v1/index.json</a
-						>
-						with a local fallback. <code>ui.screenshot</code> works on web, so
-						<code>guided_tour</code> passes. Add <code>?fanny=0</code> to view
-						the page with Fanny off.
-					</p>
 					<p class="lp-hero__note">
 						Building with Flutter, even for web? Use the Flutter package
 						<code>fanny</code> instead —
@@ -243,38 +228,89 @@ const jsonLdString = JSON.stringify(jsonLd);
 				</div>
 			</section>
 
-			<section class="lp-shell lp-section" id="what">
+			<section class="lp-shell lp-section" id="live-demos">
 				<div class="lp-section__head">
-					<h2>Runs in your app — not beside it</h2>
+					<h2>Live demos of your real app</h2>
 					<p>
-						Fanny Web is a TypeScript/JavaScript library for regular web apps
-						that are <em>not</em> built with Flutter. It shares Flow Format 1.0
-						with Fanny Flows for Flutter — and nothing else.
+						Fanny runs your flows inside the app with a HUD and the Follow /
+						Fast / Demo paces — for product demos, guided tours, and guided
+						manual QA. On your real app. Not screenshots. Not recordings.
 					</p>
 				</div>
 				<ul class="lp-define">
 					<li>
-						<strong>Real DOM, no extra process.</strong> Flows drive the page
-						you already ship. No external runner, browser extension, or driven
-						browser.
+						<strong>Demo pace.</strong> Human typing, visible taps, smooth
+						scrolling, short pauses, and lower-third narration — the same JSON
+						flows you use for QA.
 					</li>
 					<li>
-						<strong>Deterministic JSON.</strong> Same flow, same result, every
-						run. AI can help you write flows; running them does not need a
-						model, keys, or per-step spend.
+						<strong>Follow and Fast.</strong> Watch every step highlight, or
+						run at full speed when you just need the result.
 					</li>
 					<li>
-						<strong>Playwright’s companion.</strong> Fanny shows the flow live
-						in the app. Playwright runs the same JSON in CI. Fanny Web has no CI
-						runner of its own, no browser grid, and no visual regression —
-						Playwright does that.
+						<strong>Real DOM.</strong> Flows drive the page you already ship.
+						No external runner, browser extension, or driven browser.
 					</li>
 				</ul>
+				<p class="lp-hero__note">
+					See it on Field desk — the Flutter example ported to the web, with the
+					same amber theme, dark mode, Follow pace, and 22 flow catalogs.{' '}
+					<a href="/demo/web/">Open the Fanny Web demo</a>.
+				</p>
+			</section>
+
+			<section class="lp-shell lp-section" id="see-flows">
+				<div class="lp-section__head">
+					<h2>Flows you can see inside the app</h2>
+					<p>
+						Anyone on the team can watch a run, pause it, and step through it —
+						QA, product, and engineering sharing the same HUD.
+					</p>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section" id="shared-flows">
+				<div class="lp-section__head">
+					<h2>One format for Flutter and web</h2>
+					<p>
+						The Fanny Web Field desk demo and the Flutter Field desk demo use
+						the same flow files from{' '}
+						<a
+							href="https://github.com/fannyflows/demo-flows"
+							target="_blank"
+							rel="noopener noreferrer">fannyflows/demo-flows</a
+						>{' '}
+						<code>v1.0.0</code>, served at{' '}
+						<a href="/flows/field-desk/v1/index.json"
+							>https://fannyflows.dev/flows/field-desk/v1/index.json</a
+						>. One catalog, two runtimes.
+					</p>
+				</div>
+			</section>
+
+			<section class="lp-shell lp-section" id="mcp">
+				<div class="lp-section__head">
+					<h2>AI agents can drive the app via MCP</h2>
+					<p>
+						Coding agents call the same tool names as Flutter{' '}
+						<code>fanny_mcp</code> through <code>fanny-web-mcp</code> (stdio
+						server in the repo) and the in-page <code>fanny-web/mcp-bridge</code
+						>. They can list the flow catalog, run flows, and inspect the live
+						DOM — behind a development flag. The MCP server is not on npm yet;
+						run it from a clone.
+					</p>
+				</div>
 			</section>
 
 			<section class="lp-shell lp-section" id="playwright">
 				<div class="lp-section__head">
 					<h2>Fanny writes. Playwright runs.</h2>
+					<p>
+						Fanny Web is Playwright’s companion, not its competitor. Fanny
+						writes and shows your flows inside the app; Playwright runs them in
+						CI. Fanny Web has no CI runner of its own, no browser grid, and no
+						visual regression — Playwright does that.
+					</p>
 					<p>
 						Import <code>fanny-web/playwright</code> in your Playwright tests.
 						Call <code>runFannyFlow(page, flow)</code> (or{' '}
@@ -293,25 +329,6 @@ const jsonLdString = JSON.stringify(jsonLd);
 					for now — the npm package is coming soon. Playwright stays an optional
 					peer dependency (<code>npm install -D playwright</code>).
 				</p>
-			</section>
-
-			<section class="lp-shell lp-section" id="shared-flows">
-				<div class="lp-section__head">
-					<h2>Same flows as the Flutter demo</h2>
-					<p>
-						The Fanny Web Field desk demo and the Flutter Field desk demo use
-						the same flow files from{' '}
-						<a
-							href="https://github.com/fannyflows/demo-flows"
-							target="_blank"
-							rel="noopener noreferrer">fannyflows/demo-flows</a
-						>{' '}
-						<code>v1.0.0</code>, served at{' '}
-						<a href="/flows/field-desk/v1/index.json"
-							>https://fannyflows.dev/flows/field-desk/v1/index.json</a
-						>. One catalog, two runtimes.
-					</p>
-				</div>
 			</section>
 
 			<section class="lp-shell lp-section" id="format">
@@ -523,7 +540,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 		font-weight: 600;
 	}
 
-	#what .lp-define,
+	#live-demos .lp-define,
 	#safety .lp-define {
 		margin: 0;
 		padding: 1.2rem 1.25rem;
