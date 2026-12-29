@@ -2,12 +2,12 @@
 import '../styles/landing.css';
 
 const site = 'https://fannyflows.dev';
-const title = 'Fanny Flows — Open-Source Flutter Test Automation in JSON';
+const title = 'Fanny Flows: Open-Source Flutter Test Automation in JSON';
 const description =
-	'Create Flutter UI tests with AI, then replay them as deterministic JSON — no model, no API keys, no per-step cost. Open source, Apache 2.0, free.';
+	'Create Flutter UI tests with AI, then replay them as deterministic JSON: no model, no API keys, no per-step cost. Open source, Apache 2.0, free.';
 const ogImage = `${site}/images/fanny-og.png`;
 const ogImageAlt =
-	'Fanny Flows — open-source Flutter test automation with JSON flows';
+	'Fanny Flows: open-source Flutter test automation with JSON flows';
 
 const entityDefinition =
 	'Fanny Flows is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI.';
@@ -109,30 +109,30 @@ const faqItems: FaqItem[] = [
 	{
 		question: 'Do I use Fanny Web for my Flutter Web app?',
 		answerHtml:
-			'<p><strong>No.</strong> The Flutter package <code>fanny</code> already supports Flutter Web. Fanny Web is for web apps not built with Flutter — plain JavaScript, React, Vue, and similar. See the <a href="/demo/">Flutter live demo</a> (a Flutter app running on Flutter Web) or the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
+			'<p><strong>No.</strong> The Flutter package <code>fanny</code> already supports Flutter Web. Fanny Web is for web apps not built with Flutter (plain JavaScript, React, Vue, and similar). See the <a href="/demo/">Flutter live demo</a> (a Flutter app running on Flutter Web) or the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
 		answerText:
-			'No. The Flutter package fanny already supports Flutter Web. Fanny Web is for web apps not built with Flutter — plain JavaScript, React, Vue, and similar. See the Flutter live demo (a Flutter app running on Flutter Web) at /demo/, or the Fanny Web Field desk demo at /demo/web/.',
+			'No. The Flutter package fanny already supports Flutter Web. Fanny Web is for web apps not built with Flutter (plain JavaScript, React, Vue, and similar). See the Flutter live demo (a Flutter app running on Flutter Web) at /demo/, or the Fanny Web Field desk demo at /demo/web/.',
 	},
 	{
 		question: 'What is Fanny Web, and is it the same as Fanny Flows?',
 		answerHtml:
-			'<p><strong>No.</strong> <a href="/web/">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It leads with live demos (Follow / Fast / Demo) inside the real app; Playwright runs the same flows in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web — use the Flutter package <code>fanny</code> there. Overview: <a href="/web/">/web/</a>. Try the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
+			'<p><strong>No.</strong> <a href="/web/">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It leads with live demos (Follow / Fast / Demo) inside the real app; Playwright runs the same flows in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web. Use the Flutter package <code>fanny</code> there. Overview: <a href="/web/">/web/</a>. Try the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
 		answerText:
-			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It leads with live demos (Follow / Fast / Demo) inside the real app; Playwright runs the same flows in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web — use the Flutter package fanny there. Overview: /web/. Try the Fanny Web Field desk demo at /demo/web/.',
+			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It leads with live demos (Follow / Fast / Demo) inside the real app; Playwright runs the same flows in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web. Use the Flutter package fanny there. Overview: /web/. Try the Fanny Web Field desk demo at /demo/web/.',
 	},
 	{
 		question: 'Can I use Fanny for live product demos?',
 		answerHtml:
-			'<p><strong>Yes.</strong> Demo is a run pace beside Follow and Fast. It plays the same JSON flows as a polished live walkthrough — human typing, visible taps, smooth scrolling, short pauses, and lower-third narration — inside your real app, not a screenshot or recording. Turn it on in the HUD (Tools → Pace → Demo). Docs: <a href="/docs/demo-mode/">Demo mode</a>. Try the <a href="/demo/">Flutter live demo</a> or the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
+			'<p><strong>Yes.</strong> Demo is a run pace beside Follow and Fast. It plays the same JSON flows as a polished live walkthrough (human typing, visible taps, smooth scrolling, short pauses, and lower-third narration) inside your real app, not a screenshot or recording. Turn it on in the HUD (Tools → Pace → Demo). Docs: <a href="/docs/demo-mode/">Demo mode</a>. Try the <a href="/demo/">Flutter live demo</a> or the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
 		answerText:
-			'Yes. Demo is a run pace beside Follow and Fast. It plays the same JSON flows as a polished live walkthrough — human typing, visible taps, smooth scrolling, short pauses, and lower-third narration — inside your real app, not a screenshot or recording. Turn it on in the HUD (Tools → Pace → Demo). Docs: /docs/demo-mode/. Try the Flutter live demo or the Fanny Web Field desk demo.',
+			'Yes. Demo is a run pace beside Follow and Fast. It plays the same JSON flows as a polished live walkthrough (human typing, visible taps, smooth scrolling, short pauses, and lower-third narration) inside your real app, not a screenshot or recording. Turn it on in the HUD (Tools → Pace → Demo). Docs: /docs/demo-mode/. Try the Flutter live demo or the Fanny Web Field desk demo.',
 	},
 	{
 		question: 'Does Fanny Web replace Playwright?',
 		answerHtml:
-			'<p><strong>No.</strong> Fanny Web is Playwright’s companion, not a competitor. Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression — Playwright does that. Use <code>runFannyFlow</code> from <code>fanny-web/playwright</code> inside a Playwright test. See <a href="/web/#playwright">/web/</a>.</p>',
+			'<p><strong>No.</strong> Fanny Web is Playwright’s companion, not a competitor. Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression. Playwright does that. Use <code>runFannyFlow</code> from <code>fanny-web/playwright</code> inside a Playwright test. See <a href="/web/#playwright">/web/</a>.</p>',
 		answerText:
-			'No. Fanny Web is Playwright’s companion, not a competitor. Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression — Playwright does that. Use runFannyFlow from fanny-web/playwright inside a Playwright test. See /web/#playwright.',
+			'No. Fanny Web is Playwright’s companion, not a competitor. Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression. Playwright does that. Use runFannyFlow from fanny-web/playwright inside a Playwright test. See /web/#playwright.',
 	},
 	{
 		question: 'How do Fanny Flows tests run in CI?',
@@ -370,7 +370,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
 							<path
 								fill="currentColor"
-								d="M12 2C6.477 2 2 6.586 2 12.253c0 4.527 2.865 8.363 6.839 9.722.5.094.683-.222.683-.486 0-.24-.009-.875-.014-1.717-2.782.617-3.369-1.37-3.369-1.37-.455-1.177-1.11-1.49-1.11-1.49-.908-.635.069-.622.069-.622 1.003.072 1.532 1.053 1.532 1.053.892 1.561 2.341 1.11 2.91.849.091-.661.35-1.11.636-1.365-2.22-.258-4.555-1.135-4.555-5.051 0-1.116.39-2.028 1.03-2.743-.103-.258-.447-1.296.098-2.701 0 0 .84-.274 2.75 1.047A9.35 9.35 0 0 1 12 6.844c.85.004 1.705.117 2.504.343 1.909-1.321 2.747-1.047 2.747-1.047.547 1.405.203 2.443.1 2.701.64.715 1.028 1.627 1.028 2.743 0 3.926-2.339 4.79-4.566 5.043.359.316.679.94.679 1.895 0 1.368-.012 2.47-.012 2.807 0 .267.18.586.688.486A10.27 10.27 0 0 0 22 12.253C22 6.586 17.523 2 12 2Z"
+								d="M12 2C6.477 2 2 6.586 2 12.253c0 4.527 2.865 8.363 6.839 9.722.5.094.683-.222.683-.486 0-.24-.009-.875-.014-1.717-2.782.617-3.369-1.37-3.369-1.37-.455-1.177-1.11-1.49-1.11-1.49-.908-.635.069-.622.069-.622 1.003.072 1.532 1.053 1.532 1.053.892 1.561 2.341 1.11 2.91.849.091-.661.35-1.11.636-1.365-2.22-.258-4.555-1.135-4.555-5.051 0-1.116.39-2.028 1.03-2.743-.103-.258-.447-1.296.098-2.701 0 0.84-.274 2.75 1.047A9.35 9.35 0 0 1 12 6.844c.85.004 1.705.117 2.504.343 1.909-1.321 2.747-1.047 2.747-1.047.547 1.405.203 2.443.1 2.701.64.715 1.028 1.627 1.028 2.743 0 3.926-2.339 4.79-4.566 5.043.359.316.679.94.679 1.895 0 1.368-.012 2.47-.012 2.807 0.267.18.586.688.486A10.27 10.27 0 0 0 22 12.253C22 6.586 17.523 2 12 2Z"
 							></path>
 						</svg>
 					</a>
@@ -441,9 +441,9 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</span>
 					<h1>Open-source Flutter test automation for QA teams</h1>
 					<p class="lp-hero__sub">
-						AI helps you <strong>create</strong> flows. Running them is
-						<strong> deterministic</strong>: same JSON flow, same result, every
-						run — no LLM deciding each step, no API keys, no per-step cost.
+						AI helps you <strong>create</strong> flows. Running them is{' '}
+						<strong>deterministic</strong>: same JSON flow, same result, every
+						run. No LLM deciding each step, no API keys, no per-step cost.
 						Fast, simple, and free.
 					</p>
 					<p class="lp-hero__motto">Explore with AI. Replay without it.</p>
@@ -461,7 +461,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</div>
 					<p class="lp-install-note">
 						The Flutter package installs as <code>fanny</code>
-						(<code>flutter pub add fanny</code>). The optional MCP server is
+						(<code>flutter pub add fanny</code>). The optional MCP server is{' '}
 						<code>fanny_mcp</code>.
 					</p>
 				</div>
@@ -483,7 +483,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<h2>Demo mode: show your app, live</h2>
 					<p>
 						The same JSON flows that power tests can run as a polished product
-						demo inside your real Flutter app — not a screenshot deck, not a
+						demo inside your real Flutter app, not a screenshot deck, not a
 						click-through capture.
 					</p>
 				</div>
@@ -500,7 +500,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</li>
 					<li>
 						<strong>One flow, many jobs.</strong> Write once. Use it for demos,
-						walkthroughs, and CI — including{' '}
+						walkthroughs, and CI, including{' '}
 						<a href="/docs/demo-mode/">Demo mode</a> docs and the{' '}
 						<a href="/demo/">Flutter live demo</a>.
 					</li>
@@ -527,7 +527,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 							Your app is built with Flutter (mobile, desktop or Flutter Web)
 						</p>
 						<p class="lp-which__a">
-							Fanny Flows for Flutter — <code>flutter pub add fanny</code>
+							Fanny Flows for Flutter: <code>flutter pub add fanny</code>
 						</p>
 						<p>
 							Works on every Flutter platform, including Flutter Web. Install
@@ -543,8 +543,8 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<p class="lp-which__q">Your web app is not built with Flutter</p>
 						<p class="lp-which__a">Fanny Web</p>
 						<p>
-							Plain JavaScript, React, Vue, and similar. TypeScript library
-							<code>fanny-web</code> — not for Flutter Web apps. Live demos and
+							Plain JavaScript, React, Vue, and similar. TypeScript library{' '}
+							<code>fanny-web</code>: not for Flutter Web apps. Live demos and
 							guided QA inside the real app (Follow / Fast / Demo); Playwright
 							runs the same flows in CI. The live demo is Field desk: same
 							amber theme, navigation, and screens as Flutter; dark mode,
@@ -753,7 +753,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<div class="lp-section__head">
 					<h2>Flutter UI testing shared by QA and developers</h2>
 					<p>
-						One JSON format for QA, product, MCP authoring, and release gates —
+						One JSON format for QA, product, MCP authoring, and release gates: 
 						replayed inside the build you already ship.
 					</p>
 				</div>
@@ -913,7 +913,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 							a JSON Schema and conformance tests. Your editor can use the schema
 							to validate flows and autocomplete actions. The same format is
 							shared by Fanny Flows for Flutter and by Fanny Web for non-Flutter web
-							apps — two different libraries, one format.
+							apps: two different libraries, one format.
 						</p>
 					</div>
 					<div class="lp-format__links">
@@ -927,15 +927,15 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<div class="lp-section__head">
 					<h2>Fanny Web for non-Flutter web apps</h2>
 					<p>
-						<strong>Fanny Web</strong> is Fanny Flows for the web — a separate
+						<strong>Fanny Web</strong> is Fanny Flows for the web, a separate
 						project. It is not the Flutter package, and you do not need it for
 						Flutter Web. Lead with live demos: Fanny runs real UI flows inside
 						your app with Follow / Fast / Demo paces. Playwright is the CI
-						layer — Fanny writes and shows your flows inside the app; Playwright
+						layer. Fanny writes and shows your flows inside the app; Playwright
 						runs them in CI. The <a href="/demo/">Flutter live demo</a> is a
-						Flutter app running on Flutter Web. The
+						Flutter app running on Flutter Web. The{' '}
 						<a href="/demo/web/">Fanny Web demo</a> is Field desk, the Flutter
-						example ported to the web. Full overview:
+						example ported to the web. Full overview:{' '}
 						<a href="/web/">/web/</a>.
 					</p>
 				</div>
@@ -953,15 +953,15 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</p>
 					<ul class="lp-define">
 						<li>
-							<strong>Demo mode first.</strong> Show the real app live — product
-							demos, guided tours, guided manual QA — with the same HUD paces as
+							<strong>Demo mode first.</strong> Show the real app live (product
+							demos, guided tours, guided manual QA) with the same HUD paces as
 							Flutter.
 						</li>
 						<li>
 							<strong>Playwright’s companion.</strong> Fanny shows flows live in
 							the app; Playwright runs them in CI via{' '}
 							<code>fanny-web/playwright</code>. Fanny Web has no CI runner of
-							its own, no browser grid, and no visual regression — Playwright
+							its own, no browser grid, and no visual regression. Playwright
 							does that.
 						</li>
 						<li>
@@ -1007,7 +1007,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<h2>Start automating your Flutter app</h2>
 						<p>
 							Add Fanny Flows to your Flutter app with <code>flutter pub add fanny</code>
-							and turn a user journey into a repeatable, deterministic test —
+							and turn a user journey into a repeatable, deterministic test. 
 							open source and free.
 						</p>
 					</div>

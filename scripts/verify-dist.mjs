@@ -565,6 +565,33 @@ if (sitemapFiles.length) {
 	}
 }
 
+// Marketing pages: no em dashes; no letter glued to http(s)
+const marketingHtmlRels = [
+	'index.html',
+	'web/index.html',
+	'compare/index.html',
+	'compare/maestro/index.html',
+	'compare/appium/index.html',
+	'compare/demo-tools/index.html',
+	'guides/flutter-e2e-testing/index.html',
+	'llms.txt',
+	'llms-full.txt',
+];
+for (const rel of marketingHtmlRels) {
+	const full = path.join(dist, rel);
+	if (!fs.existsSync(full)) {
+		errors.push(`missing marketing output ${rel}`);
+		continue;
+	}
+	const html = fs.readFileSync(full, 'utf8');
+	if (html.includes('\u2014')) {
+		errors.push(`${rel} contains an em dash (U+2014)`);
+	}
+	if (/[A-Za-z]https?:\/\//.test(html)) {
+		errors.push(`${rel} has a letter immediately before http(s) (e.g. athttps)`);
+	}
+}
+
 if (errors.length) {
 	console.error('verify-dist: FAILED');
 	for (const e of errors) console.error(`  - ${e}`);
@@ -591,4 +618,7 @@ console.log(
 );
 console.log(
 	'  flows: field-desk/v1/index.json + referenced catalogs (sha256), _headers CORS',
+);
+console.log(
+	'  marketing copy: no em dash; no letter glued to http(s) on landing/web/compare/guides/llms',
 );

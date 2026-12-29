@@ -4,9 +4,9 @@ import LandingLayout from '../../components/LandingLayout.astro';
 import { breadcrumbList, webPage, type FaqItem } from '../../lib/seo';
 
 const pathname = '/compare/appium/';
-const title = 'Fanny Flows vs Appium — Flutter UI testing compared';
+const title = 'Fanny Flows vs Appium: Flutter UI testing compared';
 const description =
-	'Side-by-side: Fanny Flows (Flutter-only JSON in-app — live demos, guided QA, CI) vs Appium (multi-language WebDriver). When to choose each.';
+	'Side-by-side: Fanny Flows (Flutter-only JSON in-app, live demos, guided QA, CI) vs Appium (multi-language WebDriver). When to choose each.';
 
 const faqs: FaqItem[] = [
 	{
@@ -22,7 +22,7 @@ const faqs: FaqItem[] = [
 	{
 		question: 'Do I need to modify the app for Appium or Fanny Flows?',
 		answer:
-			'Appium’s design goal is to automate without embedding an Appium SDK in the app. Fanny Flows adds the fanny package and runs inside the Flutter widget tree — a deliberate trade for in-app speed and QA access.',
+			'Appium’s design goal is to automate without embedding an Appium SDK in the app. Fanny Flows adds the fanny package and runs inside the Flutter widget tree: a deliberate trade for in-app speed and QA access.',
 	},
 	{
 		question: 'Does replaying Fanny Flows cost API tokens?',
@@ -70,7 +70,7 @@ const jsonLd = [
 				Appium is a long-standing open-source automation framework for native,
 				hybrid, and mobile web apps, driven through a server and client in the
 				language you prefer. Fanny Flows is a Flutter library that runs JSON UI
-				flows inside the app. Different jobs — clear trade-offs.
+				flows inside the app. Different jobs, clear trade-offs.
 			</p>
 		</header>
 
@@ -138,7 +138,7 @@ const jsonLd = [
 						</tr>
 						<tr>
 							<th scope="row">License</th>
-							<td>Apache 2.0 — free</td>
+							<td>Apache 2.0, free</td>
 							<td>Open source</td>
 						</tr>
 					</tbody>
@@ -151,7 +151,7 @@ const jsonLd = [
 			<ul>
 				<li>
 					<strong>Flutter-first and fast.</strong> Flows run on the live widget
-					tree — no Appium server process for ordinary Flutter UI steps.
+					tree, no Appium server process for ordinary Flutter UI steps.
 				</li>
 				<li>
 					<strong>Readable JSON, optional AI.</strong> Draft with{' '}
@@ -189,8 +189,8 @@ const jsonLd = [
 				</li>
 				<li>
 					<strong>No library inside the app.</strong> Appium’s philosophy is to
-					automate without recompiling or embedding an Appium SDK — useful when
-					you only have a binary under test.
+					automate without recompiling or embedding an Appium SDK (useful when
+					you only have a binary under test).
 				</li>
 				<li>
 					<strong>Device farms and WebDriver ecosystems.</strong> Many cloud
@@ -207,7 +207,7 @@ const jsonLd = [
 				</p>
 				<p>
 					<strong>Flutter Web:</strong> use Fanny Flows for Flutter (
-					<code>fanny</code>) — including Flutter Web apps.{' '}
+					<code>fanny</code>), including Flutter Web apps.{' '}
 					<a href="/web/">Fanny Web</a> (<code>fannyflows/fanny-web</code>) is a
 					separate library for web apps <em>not</em> built with Flutter, and
 					pairs with Playwright for CI (Fanny writes and shows your flows inside

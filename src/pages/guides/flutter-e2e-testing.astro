@@ -27,7 +27,7 @@ const faqs: FaqItem[] = [
 	{
 		question: 'Can AI write Fanny Flows tests?',
 		answer:
-			'Yes. An assistant can draft flows through fanny_mcp. Replay does not call a model — no API keys and no per-step cost.',
+			'Yes. An assistant can draft flows through fanny_mcp. Replay does not call a model: no API keys and no per-step cost.',
 	},
 ];
 
@@ -93,8 +93,8 @@ const sampleFlow = `{
 			<h1>Flutter end-to-end testing: a practical guide</h1>
 			<p class="lp-article__lede">
 				You do not need one tool for every journey. This guide maps the common
-				options — Flutter’s own <code>integration_test</code>, Patrol, Maestro,
-				Appium, and Fanny Flows — so you can pick (or combine) them with clear
+				options (Flutter’s own <code>integration_test</code>, Patrol, Maestro,
+				Appium, and Fanny Flows) so you can pick (or combine) them with clear
 				eyes.
 			</p>
 		</header>
@@ -151,9 +151,9 @@ const sampleFlow = `{
 			<h3>Fanny Flows</h3>
 			<p>
 				Open-source Flutter library (package <code>fanny</code>). JSON flows run
-				inside the live widget tree on every Flutter platform — Android, iOS,
-				desktop, and <strong>Flutter Web</strong>. AI can help create flows;
-				replay is deterministic — no model, no API keys, no per-step cost.
+				inside the live widget tree on every Flutter platform (Android, iOS,
+				desktop, and <strong>Flutter Web</strong>). AI can help create flows;
+				replay is deterministic: no model, no API keys, no per-step cost.
 				Apache 2.0 and free.
 			</p>
 
@@ -163,11 +163,11 @@ const sampleFlow = `{
 					Fanny Flows for Flutter (<code>fanny</code>) drives the Flutter widget
 					tree, so Flutter Web is included. Do not install{' '}
 					<a href="/web/">Fanny Web</a> (<code>fannyflows/fanny-web</code>) for
-					Flutter Web — that TypeScript library is only for regular web apps that
+					Flutter Web: that TypeScript library is only for regular web apps that
 					are <em>not</em> built with Flutter. For those apps, Fanny Web leads
 					with live demos (Follow / Fast / Demo) inside the real app; Playwright
-					runs the same flows in CI. The Fanny Web live demo is
-					<a href="/demo/web/">Field desk</a>, not the Flutter demo at
+					runs the same flows in CI. The Fanny Web live demo is{' '}
+					<a href="/demo/web/">Field desk</a>, not the Flutter demo at{' '}
 					<a href="/demo/">/demo/</a>. See also{' '}
 					<a href="/compare/demo-tools/">vs interactive demo tools</a>.
 				</p>
@@ -221,7 +221,7 @@ const sampleFlow = `{
 						</tr>
 						<tr>
 							<th scope="row">Flutter Web</th>
-							<td>Yes — same <code>fanny</code> package</td>
+							<td>Yes: same <code>fanny</code> package</td>
 							<td>Yes (Flutter test / Patrol)</td>
 							<td>Yes (black-box)</td>
 							<td>Yes (via drivers / browser)</td>
@@ -229,7 +229,7 @@ const sampleFlow = `{
 						<tr>
 							<th scope="row">Non-Flutter web apps</th>
 							<td>
-								No — use <a href="/web/">Fanny Web</a> separately
+								No: use <a href="/web/">Fanny Web</a> separately
 							</td>
 							<td>No</td>
 							<td>Yes</td>
@@ -242,23 +242,23 @@ const sampleFlow = `{
 			<h2>When to use each</h2>
 			<ul>
 				<li>
-					<strong>integration_test</strong> — developer-owned Dart regression on
+					<strong>integration_test</strong>: developer-owned Dart regression on
 					Flutter UI.
 				</li>
 				<li>
-					<strong>Patrol</strong> — same as above, plus native dialogs and
+					<strong>Patrol</strong>: same as above, plus native dialogs and
 					Patrol’s tooling.
 				</li>
 				<li>
-					<strong>Maestro</strong> — black-box E2E, multi-app, or multi-framework
+					<strong>Maestro</strong>: black-box E2E, multi-app, or multi-framework
 					coverage; optional cloud devices.
 				</li>
 				<li>
-					<strong>Appium</strong> — multi-language automation, native/hybrid
+					<strong>Appium</strong>: multi-language automation, native/hybrid
 					breadth, existing WebDriver or device-farm workflows.
 				</li>
 				<li>
-					<strong>Fanny Flows</strong> — shared Flutter UI flows for QA and
+					<strong>Fanny Flows</strong>: shared Flutter UI flows for QA and
 					devs (including Flutter Web), fast in-app replay, optional AI
 					authoring, same JSON in CI.
 				</li>
@@ -276,7 +276,7 @@ const sampleFlow = `{
 			<h2>Hands-on: first Fanny Flows test</h2>
 			<p>
 				Real steps from the{' '}
-				<a href="/docs/quickstart/">quick start</a> — not invented APIs.
+				<a href="/docs/quickstart/">quick start</a>, not invented APIs.
 			</p>
 
 			<h3>1. Install</h3>
@@ -347,7 +347,7 @@ void main() {
 		<section class="lp-article-cta" aria-labelledby="guide-cta">
 			<h2 id="guide-cta">Ship a Flutter flow this afternoon</h2>
 			<p>
-				Docs, demo, and source — all free under Apache 2.0.
+				Docs, demo, and source, all free under Apache 2.0.
 			</p>
 			<div class="lp-cta-row">
 				<a class="lp-btn lp-btn--primary" href="/docs/quickstart/">Quick start</a>

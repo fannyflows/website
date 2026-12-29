@@ -3,12 +3,12 @@ import '../styles/landing.css';
 
 const site = 'https://fannyflows.dev';
 const pageUrl = `${site}/web/`;
-const title = 'Fanny Web — Show your app, live';
+const title = 'Fanny Web: Show your app, live';
 const description =
-	'Fanny Web runs real UI flows inside your non-Flutter web app — as a guided demo, a QA walkthrough, or a CI test with Playwright. MIT, early stage.';
+	'Fanny Web runs real UI flows inside your non-Flutter web app as a guided demo, a QA walkthrough, or a CI test with Playwright. MIT, early stage.';
 const ogImage = `${site}/images/fanny-og.png`;
 const ogImageAlt =
-	'Fanny Web — live demos and JSON UI flows for non-Flutter web apps';
+	'Fanny Web: live demos and JSON UI flows for non-Flutter web apps';
 
 const entityDefinition =
 	'Fanny Web is an early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. It runs real UI flows inside the app with a HUD and Follow / Fast / Demo paces for live product demos and guided QA; Playwright runs the same flows in CI. MIT licensed; not yet published on npm.';
@@ -204,7 +204,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<h1>Fanny Web</h1>
 					<p class="lp-hero__motto">Show your app, live.</p>
 					<p class="lp-hero__sub">
-						Fanny runs real UI flows inside your app — as a guided demo, a QA
+						Fanny runs real UI flows inside your app as a guided demo, a QA
 						walkthrough, or a CI test with Playwright. For web apps that are{' '}
 						<em>not</em> built with Flutter.
 					</p>
@@ -220,9 +220,9 @@ const jsonLdString = JSON.stringify(jsonLd);
 						>
 					</div>
 					<p class="lp-hero__note">
-						Building with Flutter, even for web? Use the Flutter package
-						<code>fanny</code> instead —
-						<a href="/">Fanny Flows for Flutter</a>
+						Building with Flutter, even for web? Use the Flutter package{' '}
+						<code>fanny</code> instead:{' '}
+						<a href="/">Fanny Flows for Flutter</a>{' '}
 						(works on every Flutter platform, including Flutter Web).
 					</p>
 				</div>
@@ -233,14 +233,14 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<h2>Live demos of your real app</h2>
 					<p>
 						Fanny runs your flows inside the app with a HUD and the Follow /
-						Fast / Demo paces — for product demos, guided tours, and guided
+						Fast / Demo paces for product demos, guided tours, and guided
 						manual QA. On your real app. Not screenshots. Not recordings.
 					</p>
 				</div>
 				<ul class="lp-define">
 					<li>
 						<strong>Demo pace.</strong> Human typing, visible taps, smooth
-						scrolling, short pauses, and lower-third narration — the same JSON
+						scrolling, short pauses, and lower-third narration, the same JSON
 						flows you use for QA.
 					</li>
 					<li>
@@ -253,7 +253,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</li>
 				</ul>
 				<p class="lp-hero__note">
-					See it on Field desk — the Flutter example ported to the web, with the
+					See it on Field desk, the Flutter example ported to the web, with the
 					same amber theme, dark mode, Follow pace, and 22 flow catalogs.{' '}
 					<a href="/demo/web/">Open the Fanny Web demo</a>.
 				</p>
@@ -263,8 +263,8 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<div class="lp-section__head">
 					<h2>Flows you can see inside the app</h2>
 					<p>
-						Anyone on the team can watch a run, pause it, and step through it —
-						QA, product, and engineering sharing the same HUD.
+						Anyone on the team can watch a run, pause it, and step through it.
+						QA, product, and engineering share the same HUD.
 					</p>
 				</div>
 			</section>
@@ -296,7 +296,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<code>fanny_mcp</code> through <code>fanny-web-mcp</code> (stdio
 						server in the repo) and the in-page <code>fanny-web/mcp-bridge</code
 						>. They can list the flow catalog, run flows, and inspect the live
-						DOM — behind a development flag. The MCP server is not on npm yet;
+						DOM, behind a development flag. The MCP server is not on npm yet;
 						run it from a clone.
 					</p>
 				</div>
@@ -309,7 +309,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 						Fanny Web is Playwright’s companion, not its competitor. Fanny
 						writes and shows your flows inside the app; Playwright runs them in
 						CI. Fanny Web has no CI runner of its own, no browser grid, and no
-						visual regression — Playwright does that.
+						visual regression. Playwright does that.
 					</p>
 					<p>
 						Import <code>fanny-web/playwright</code> in your Playwright tests.
@@ -320,13 +320,13 @@ const jsonLdString = JSON.stringify(jsonLd);
 				</div>
 				<pre class="lp-code-sample"><code>{playwrightExample}</code></pre>
 				<p class="lp-hero__note">
-					Install Fanny Web from the
+					Install Fanny Web from the{' '}
 					<a
 						href="https://github.com/fannyflows/fanny-web"
 						target="_blank"
-						rel="noopener noreferrer"> GitHub repo</a
+						rel="noopener noreferrer">GitHub repo</a
 					>{' '}
-					for now — the npm package is coming soon. Playwright stays an optional
+					for now. The npm package is coming soon. Playwright stays an optional
 					peer dependency (<code>npm install -D playwright</code>).
 				</p>
 			</section>
@@ -336,14 +336,16 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<div>
 						<h2>Same Flow Format 1.0 as Fanny Flows for Flutter</h2>
 						<p>
-							Catalogs use the published schema at
-							<a href="/schema/1.0.json">https://fannyflows.dev/schema/1.0.json</a>
-							{' '}and the open <a href="/spec/">Flow Format 1.0</a> spec. Full
-							test semantics live in the flow:
-							<code>require</code>, <code>expect</code>, <code>when</code>,
-							<code>repeat</code>, <code>retry</code>,
+							Catalogs use the published schema at{' '}
+							<a href="/schema/1.0.json"
+								>https://fannyflows.dev/schema/1.0.json</a
+							>{' '}
+							and the open <a href="/spec/">Flow Format 1.0</a> spec. Full test
+							semantics live in the flow:{' '}
+							<code>require</code>, <code>expect</code>, <code>when</code>,{' '}
+							<code>repeat</code>, <code>retry</code>,{' '}
 							<code>continueOnFail</code>, and <code>alwaysRun</code>. Step
-							statuses: <code>success</code>, <code>failed</code>,
+							statuses: <code>success</code>, <code>failed</code>,{' '}
 							<code>blocked</code>, <code>skipped</code>, <code>flaky</code>.
 						</p>
 					</div>
@@ -358,7 +360,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<div class="lp-section__head">
 					<h2>Safe by design</h2>
 					<p>
-						Built so QA tools stay out of production users&apos; way — and so
+						Built so QA tools stay out of production users&apos; way, and so
 						mutating steps stay intentional.
 					</p>
 				</div>
@@ -385,7 +387,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</li>
 					<li>
 						<strong>Run paces.</strong> Flows can run at a watchable pace (Demo,
-						Follow) or full speed (Fast) — the same names as Fanny Flows for Flutter.
+						Follow) or full speed (Fast), the same names as Fanny Flows for Flutter.
 					</li>
 				</ul>
 			</section>
@@ -394,13 +396,13 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<div class="lp-web-card">
 					<p>
 						<strong>Honest status:</strong> Fanny Web is early stage. It is MIT
-						licensed and not on npm yet — install from the
+						licensed and not on npm yet. Install from the{' '}
 						<a
 							href="https://github.com/fannyflows/fanny-web"
 							target="_blank"
-							rel="noopener noreferrer"> GitHub repo</a
+							rel="noopener noreferrer">GitHub repo</a
 						>; the npm package is coming soon. It does not replace Playwright’s
-						grid, reporters, or visual tools — it feeds them Format 1.0 flows.
+						grid, reporters, or visual tools; it feeds them Format 1.0 flows.
 					</p>
 					<div class="lp-cta-row">
 						<a class="lp-btn lp-btn--primary" href="/demo/web/">Open Field desk demo</a>
@@ -521,18 +523,26 @@ const jsonLdString = JSON.stringify(jsonLd);
 		text-decoration: underline;
 	}
 
-	.lp-format a {
+	.lp-format a:not(.lp-btn) {
 		color: var(--lp-accent-strong);
 		font-weight: 600;
 	}
 
-	.lp-format a:hover {
+	.lp-format a:not(.lp-btn):hover {
 		text-decoration: underline;
 	}
 
-	.lp-format .lp-btn {
+	.lp-format a.lp-btn {
 		text-decoration: none;
 		font-weight: 600;
+	}
+
+	.lp-format a.lp-btn--primary {
+		color: #042f2e;
+	}
+
+	:global(html[data-theme='light']) .lp-format a.lp-btn--primary {
+		color: #f8fafc;
 	}
 
 	.lp-web-card > p a {
@@ -540,8 +550,8 @@ const jsonLdString = JSON.stringify(jsonLd);
 		font-weight: 600;
 	}
 
-	#live-demos .lp-define,
-	#safety .lp-define {
+	#live-demos.lp-define,
+	#safety.lp-define {
 		margin: 0;
 		padding: 1.2rem 1.25rem;
 		border-radius: calc(var(--lp-radius) + 2px);
@@ -567,18 +577,18 @@ const jsonLdString = JSON.stringify(jsonLd);
 		white-space: pre;
 	}
 
-	#playwright .lp-hero__note,
+	#playwright.lp-hero__note,
 	#shared-flows a {
 		color: var(--lp-accent-strong);
 		font-weight: 600;
 	}
 
-	#playwright .lp-hero__note {
+	#playwright.lp-hero__note {
 		font-weight: 400;
 		color: var(--lp-muted);
 	}
 
-	#playwright .lp-hero__note a,
+	#playwright.lp-hero__note a,
 	#shared-flows a:hover {
 		text-decoration: underline;
 	}
