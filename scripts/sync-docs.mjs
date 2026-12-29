@@ -467,6 +467,7 @@ Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for reg
 
 - [Quick start](${SITE}/docs/quickstart/): Install Fanny Flows (\`flutter pub add fanny\`) and run a first flow.
 - [Why Fanny Flows](${SITE}/docs/why-fanny/): How Fanny Flows differs from other Flutter testing tools.
+- [Problems Fanny solves](${SITE}/docs/problems-fanny-solves/): Common UI testing problems and how Fanny handles each one (Flutter and web).
 - [Documentation](${SITE}/docs/): All Fanny Flows documentation.
 
 ## Compare & guides

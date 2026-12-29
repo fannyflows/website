@@ -1,0 +1,52 @@
+/**
+ * Shared Fanny Flows design tokens.
+ * Matches Field desk (amber accent, warm neutrals) for landing + Starlight.
+ */
+:root {
+	/* Dark (default) — Field desk */
+	--fanny-bg: #111412;
+	--fanny-surface: #191d1a;
+	--fanny-surface-2: #222723;
+	--fanny-ink: #ecede8;
+	--fanny-muted: #a3a9a1;
+	--fanny-accent: #e0a458;
+	--fanny-accent-strong: #e0a458;
+	--fanny-accent-ink: #1a1408;
+	--fanny-border: #2c322e;
+	--fanny-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+	--fanny-radius: 8px;
+	--fanny-max: 1120px;
+	--fanny-font: 'IBM Plex Sans', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+	--fanny-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas,
+		monospace;
+
+	/* Landing aliases */
+	--lp-bg: var(--fanny-bg);
+	--lp-surface: var(--fanny-surface);
+	--lp-surface-2: var(--fanny-surface-2);
+	--lp-ink: var(--fanny-ink);
+	--lp-muted: var(--fanny-muted);
+	--lp-accent: var(--fanny-accent);
+	--lp-accent-strong: var(--fanny-accent-strong);
+	--lp-accent-ink: var(--fanny-accent-ink);
+	--lp-border: var(--fanny-border);
+	--lp-shadow: var(--fanny-shadow);
+	--lp-radius: var(--fanny-radius);
+	--lp-max: var(--fanny-max);
+	--lp-font: var(--fanny-font);
+	--lp-mono: var(--fanny-mono);
+}
+
+html[data-theme='light'],
+:root[data-theme='light'] {
+	--fanny-bg: #f6f5f1;
+	--fanny-surface: #ffffff;
+	--fanny-surface-2: #eeede7;
+	--fanny-ink: #1b1f1c;
+	--fanny-muted: #5c635c;
+	--fanny-accent: #b5701f;
+	--fanny-accent-strong: #b5701f;
+	--fanny-accent-ink: #ffffff;
+	--fanny-border: #dddad2;
+	--fanny-shadow: 0 1px 2px rgba(27, 31, 28, 0.06);
+}

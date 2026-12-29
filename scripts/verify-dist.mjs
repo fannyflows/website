@@ -14,6 +14,7 @@ const requiredFiles = [
 	'index.html',
 	'docs/quickstart/index.html',
 	'docs/why-fanny/index.html',
+	'docs/problems-fanny-solves/index.html',
 	'docs/hud/index.html',
 	'docs/mcp/index.html',
 	'docs/ci-gate/index.html',

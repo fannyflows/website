@@ -88,6 +88,10 @@ export default defineConfig({
 					items: [
 						{ label: 'Overview', slug: 'docs' },
 						{ label: 'Why Fanny Flows', slug: 'docs/why-fanny' },
+						{
+							label: 'Problems Fanny solves',
+							slug: 'docs/problems-fanny-solves',
+						},
 						{ label: 'Quickstart', slug: 'docs/quickstart' },
 						{ label: 'Field Desk Demo', slug: 'docs/field-desk-demo' },
 					],

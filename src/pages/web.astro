@@ -26,6 +26,66 @@ test('checkout', async ({ page }) => {
   expect(run.result.status).toBe('pass');
 });`;
 
+/** Field desk sign_in steps as a Flow Format 1.0 catalog (hero). */
+const signInFlowJson = `{
+  "$schema": "https://fannyflows.dev/schema/1.0.json",
+  "fannyFlow": "1.0",
+  "flows": [
+    {
+      "id": "sign_in",
+      "name": "Sign in",
+      "steps": [
+        {
+          "id": "enter_email",
+          "action": "ui.enterText",
+          "params": {
+            "key": "emailField",
+            "text": "ada@field.test"
+          }
+        },
+        {
+          "id": "tap_sign_in",
+          "action": "ui.tap",
+          "params": { "key": "signInButton" }
+        },
+        {
+          "id": "wait_shell",
+          "action": "ui.waitFor",
+          "params": {
+            "key": "flowsButton",
+            "visible": true
+          }
+        }
+      ]
+    }
+  ]
+}`;
+
+const k = (text: string) => `<span class="tok-key">${text}</span>`;
+const strTok = (text: string) => `<span class="tok-str">${text}</span>`;
+const punct = (text: string) => `<span class="tok-punct">${text}</span>`;
+const num = (text: string) => `<span class="tok-num">${text}</span>`;
+
+function highlightJson(raw: string): string {
+	return raw.replace(
+		/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[{}\[\],]/g,
+		(match, stringLiteral: string | undefined, isKey: string | undefined, literal: string | undefined) => {
+			if (stringLiteral !== undefined) {
+				return isKey ? `${k(stringLiteral)}${isKey}` : strTok(stringLiteral);
+			}
+			if (literal !== undefined) {
+				return literal === 'true' || literal === 'false' || literal === 'null'
+					? num(literal)
+					: match;
+			}
+			if (/^-?\d/.test(match)) return num(match);
+			return punct(match === '{' || match === '}' ? `&#${match === '{' ? 123 : 125};` : match);
+		},
+	);
+}
+
+const signInHighlight = highlightJson(signInFlowJson);
+
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'SoftwareSourceCode',
@@ -81,7 +141,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
 			rel="stylesheet"
 		/>
 		<script type="application/ld+json" set:html={jsonLdString} />
@@ -195,36 +255,68 @@ const jsonLdString = JSON.stringify(jsonLd);
 		</header>
 
 		<main>
-			<section class="lp-shell lp-hero">
-				<div class="lp-hero__copy">
-					<span class="lp-pill">
-						<span class="lp-pill__dot" aria-hidden="true"></span>
-						TypeScript · MIT · Flow Format 1.0 · Live demos
-					</span>
-					<h1>Fanny Web</h1>
-					<p class="lp-hero__motto">Show your app, live.</p>
-					<p class="lp-hero__sub">
-						Fanny runs real UI flows inside your app as a guided demo, a QA
-						walkthrough, or a CI test with Playwright. For web apps that are{' '}
-						<em>not</em> built with Flutter.
-					</p>
-					<div class="lp-cta-row">
-						<a class="lp-btn lp-btn--primary" href="/demo/web/"
-							>Try the live Field desk demo</a
-						>
-						<a
-							class="lp-btn lp-btn--ghost"
-							href="https://github.com/fannyflows/fanny-web"
-							target="_blank"
-							rel="noopener noreferrer">GitHub repo</a
-						>
+			<section class="lp-shell lp-hero lp-hero--web">
+				<div class="lp-hero__left">
+					<div class="lp-hero__copy">
+						<span class="lp-pill">
+							<span class="lp-pill__dot" aria-hidden="true"></span>
+							TypeScript · MIT · Flow Format 1.0 · Live demos
+						</span>
+						<h1>Fanny Web</h1>
+						<p class="lp-hero__motto">Show your app, live.</p>
+						<p class="lp-hero__sub">
+							Run the same JSON flows as a guided demo, a QA walkthrough, or a
+							Playwright CI test, inside your real non-Flutter web app.
+						</p>
 					</div>
-					<p class="lp-hero__note">
-						Building with Flutter, even for web? Use the Flutter package{' '}
-						<code>fanny</code> instead:{' '}
-						<a href="/">Fanny Flows for Flutter</a>{' '}
-						(works on every Flutter platform, including Flutter Web).
-					</p>
+
+					<div class="lp-hero__actions">
+						<div class="lp-cta-row">
+							<a class="lp-btn lp-btn--primary" href="/demo/web/"
+								>Try the live Field desk demo</a
+							>
+							<a
+								class="lp-btn lp-btn--ghost"
+								href="https://github.com/fannyflows/fanny-web"
+								target="_blank"
+								rel="noopener noreferrer">GitHub repo</a
+							>
+						</div>
+						<p class="lp-hero__note">
+							Building with Flutter, even for web? Use the Flutter package{' '}
+							<code>fanny</code> instead:{' '}
+							<a href="/">Fanny Flows for Flutter</a>{' '}
+							(works on every Flutter platform, including Flutter Web).
+						</p>
+					</div>
+				</div>
+
+				<div class="lp-hero__product">
+					<a class="lp-hero__preview" href="/demo/web/">
+						<figure class="lp-device lp-device--hero">
+							<div class="lp-device__screen">
+								<img
+									src="/images/fanny_demo_still.png"
+									alt="Field desk web demo with Fanny HUD"
+									width="360"
+									height="779"
+									decoding="async"
+									fetchpriority="high"
+								/>
+							</div>
+						</figure>
+						<span class="lp-hero__preview-label"
+							>Field desk · Follow / Fast / Demo</span
+						>
+					</a>
+					<aside class="lp-code-card" aria-label="Field desk sign_in flow">
+						<div class="lp-code-card__tabs">
+							<span class="lp-code-card__file"
+								>flows/field-desk/v1/sign_in.json</span
+							>
+						</div>
+						<pre><code set:html={signInHighlight}></code></pre>
+					</aside>
 				</div>
 			</section>
 
@@ -256,6 +348,106 @@ const jsonLdString = JSON.stringify(jsonLd);
 					See it on Field desk, the Flutter example ported to the web, with the
 					same amber theme, dark mode, Follow pace, and 22 flow catalogs.{' '}
 					<a href="/demo/web/">Open the Fanny Web demo</a>.
+				</p>
+			</section>
+
+			<section class="lp-shell lp-section" id="problems">
+				<div class="lp-section__head">
+					<h2>Problems Fanny Web addresses</h2>
+					<p>
+						The same community pain as Flutter testing, focused on non-Flutter
+						web and the Playwright pairing. Full map:{' '}
+						<a href="/docs/problems-fanny-solves/"
+							>Common UI testing problems</a
+						>.
+					</p>
+				</div>
+				<ul class="lp-problems">
+					<li>
+						<p class="lp-problems__problem">
+							Brittle selectors and silent self-healing
+						</p>
+						<p class="lp-problems__how">
+							Stable keys and finders in Flow Format JSON. Repair suggestions
+							you review, not automatic rewrites that hide real bugs.
+						</p>
+						<div class="lp-problems__meta">
+							<span class="lp-problems__scope">Web · Flutter</span>
+							<ul class="lp-problems__links">
+								<li><a href="/docs/selector-repair/">Selector repair</a></li>
+								<li><a href="/spec/">Flow Format</a></li>
+							</ul>
+						</div>
+					</li>
+					<li>
+						<p class="lp-problems__problem">
+							Playwright alone is hard for live demos and guided QA
+						</p>
+						<p class="lp-problems__how">
+							Fanny runs the flow inside the real page with a HUD (Follow /
+							Fast / Demo). Playwright still owns CI via{' '}
+							<code>runFannyFlow</code>.
+						</p>
+						<div class="lp-problems__meta">
+							<span class="lp-problems__scope">Web</span>
+							<ul class="lp-problems__links">
+								<li><a href="#playwright">Playwright companion</a></li>
+								<li><a href="/docs/demo-mode/">Demo mode</a></li>
+							</ul>
+						</div>
+					</li>
+					<li>
+						<p class="lp-problems__problem">
+							AI-at-runtime agents cost tokens and drift
+						</p>
+						<p class="lp-problems__how">
+							Agents can draft flows through MCP. Replay is deterministic JSON
+							with no model on the path.
+						</p>
+						<div class="lp-problems__meta">
+							<span class="lp-problems__scope">Web · Flutter</span>
+							<ul class="lp-problems__links">
+								<li><a href="#mcp">MCP</a></li>
+								<li><a href="/docs/mcp/">Flutter MCP docs</a></li>
+							</ul>
+						</div>
+					</li>
+					<li>
+						<p class="lp-problems__problem">
+							Demos rot when the UI ships
+						</p>
+						<p class="lp-problems__how">
+							Demo pace uses the same flows as QA on the live DOM. A broken
+							step fails the run instead of showing a stale capture.
+						</p>
+						<div class="lp-problems__meta">
+							<span class="lp-problems__scope">Web · Flutter</span>
+							<ul class="lp-problems__links">
+								<li><a href="#live-demos">Live demos</a></li>
+								<li>
+									<a href="/compare/demo-tools/">Vs demo tools</a>
+								</li>
+							</ul>
+						</div>
+					</li>
+					<li>
+						<p class="lp-problems__problem">Opaque failures in CI</p>
+						<p class="lp-problems__how">
+							JSON and JUnit from the Playwright adapter. Full Time Machine
+							and Cucumber screenshots are Flutter-first today.
+						</p>
+						<div class="lp-problems__meta">
+							<span class="lp-problems__scope">Web partial</span>
+							<ul class="lp-problems__links">
+								<li><a href="/docs/reports/">Reports</a></li>
+								<li><a href="#playwright">Playwright</a></li>
+							</ul>
+						</div>
+					</li>
+				</ul>
+				<p class="lp-problems__note">
+					Fanny Web is early stage and not on npm yet (install from GitHub). It
+					does not replace Playwright’s browser grid or visual regression.
 				</p>
 			</section>
 
@@ -502,9 +694,8 @@ const jsonLdString = JSON.stringify(jsonLd);
 </html>
 
 <style>
-	.lp-hero {
-		grid-template-columns: 1fr;
-		max-width: 44rem;
+	.lp-hero--web {
+		max-width: none;
 	}
 
 	.lp-hero__note {
@@ -538,11 +729,11 @@ const jsonLdString = JSON.stringify(jsonLd);
 	}
 
 	.lp-format a.lp-btn--primary {
-		color: #042f2e;
+		color: var(--lp-accent-ink);
 	}
 
 	:global(html[data-theme='light']) .lp-format a.lp-btn--primary {
-		color: #f8fafc;
+		color: var(--lp-accent-ink);
 	}
 
 	.lp-web-card > p a {
@@ -553,10 +744,11 @@ const jsonLdString = JSON.stringify(jsonLd);
 	#live-demos.lp-define,
 	#safety.lp-define {
 		margin: 0;
-		padding: 1.2rem 1.25rem;
-		border-radius: calc(var(--lp-radius) + 2px);
-		border: 1px solid var(--lp-border);
-		background: var(--lp-surface);
+		padding: 1.1rem 0 0;
+		border-radius: 0;
+		border: none;
+		border-top: 1px solid var(--lp-border);
+		background: transparent;
 	}
 
 	.lp-code-sample {
