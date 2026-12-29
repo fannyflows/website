@@ -7,13 +7,13 @@ export default defineConfig({
 	site: 'https://fannyflows.dev',
 	integrations: [
 		starlight({
-			title: 'Fanny',
+			title: 'Fanny Flows',
 			description:
 				'Create Flutter UI tests with AI, then replay them as deterministic JSON — no model, no API keys, no per-step cost. Open source, Apache 2.0, free.',
 			favicon: '/images/fanny-mark.png',
 			logo: {
 				src: './src/assets/fanny-mark.png',
-				alt: 'Fanny',
+				alt: 'Fanny Flows',
 				replacesTitle: true,
 			},
 			head: [
@@ -43,7 +43,7 @@ export default defineConfig({
 					attrs: {
 						property: 'og:image:alt',
 						content:
-							'Fanny — open-source Flutter test automation with JSON flows',
+							'Fanny Flows — open-source Flutter test automation with JSON flows',
 					},
 				},
 				{
@@ -65,7 +65,7 @@ export default defineConfig({
 					attrs: {
 						name: 'twitter:image:alt',
 						content:
-							'Fanny — open-source Flutter test automation with JSON flows',
+							'Fanny Flows — open-source Flutter test automation with JSON flows',
 					},
 				},
 			],
@@ -87,7 +87,7 @@ export default defineConfig({
 					label: 'Getting Started',
 					items: [
 						{ label: 'Overview', slug: 'docs' },
-						{ label: 'Why Fanny', slug: 'docs/why-fanny' },
+						{ label: 'Why Fanny Flows', slug: 'docs/why-fanny' },
 						{ label: 'Quickstart', slug: 'docs/quickstart' },
 						{ label: 'Field Desk Demo', slug: 'docs/field-desk-demo' },
 					],

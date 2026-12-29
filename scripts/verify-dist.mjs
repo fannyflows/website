@@ -90,6 +90,9 @@ if (fs.existsSync(landingPath)) {
 	if (h1Count !== 1) {
 		errors.push(`landing must have exactly one H1 (found ${h1Count})`);
 	}
+	if (!/<title>[^<]*Fanny Flows[^<]*<\/title>/i.test(landing)) {
+		errors.push('landing <title> must contain "Fanny Flows"');
+	}
 	if (!landing.includes('rel="canonical"') || !landing.includes('https://fannyflows.dev/')) {
 		errors.push('landing missing absolute canonical https://fannyflows.dev/');
 	}
@@ -214,7 +217,7 @@ if (fs.existsSync(demoWebPath)) {
 	}
 	if (
 		!demoWeb.includes('<title>Fanny Web demo') ||
-		!demoWeb.includes('run UI flows in the browser</title>')
+		!demoWeb.includes('Fanny Flows for the web</title>')
 	) {
 		errors.push('demo/web missing Fanny Web demo title');
 	}
@@ -335,7 +338,7 @@ console.log(
 	`  scanned ${walkHtml(dist).length} HTML files for /docs/, /spec/, and /demo/web/ links`,
 );
 console.log(
-	'  landing SEO: H1, canonical, JSON-LD, robots, llms, OG image, Fanny Web links',
+	'  landing SEO: title Fanny Flows, H1, canonical, JSON-LD, robots, llms, OG image, Fanny Web links',
 );
 console.log('  /web/ SEO: title, description, canonical, JSON-LD');
 console.log('  demo/web SEO: title, description, canonical, OG/Twitter, lang, intro HTML');

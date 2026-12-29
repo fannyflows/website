@@ -3,22 +3,22 @@ import '../styles/landing.css';
 
 const site = 'https://fannyflows.dev';
 const pageUrl = `${site}/web/`;
-const title = 'Fanny Web — Deterministic JSON UI Flows for Web Apps';
+const title = 'Fanny Web — Fanny Flows for the Web';
 const description =
-	'Fanny Web runs deterministic JSON UI flows inside your web app on the real DOM — no LLM, no API keys, no driven browser. MIT, early stage.';
+	'Fanny Web is Fanny Flows for the web: deterministic JSON UI flows inside your web app on the real DOM — no LLM, no API keys, no driven browser. MIT, early stage.';
 const ogImage = `${site}/images/fanny-og.png`;
 const ogImageAlt =
-	'Fanny Web — deterministic JSON UI flows for non-Flutter web apps';
+	'Fanny Web — Fanny Flows for non-Flutter web apps';
 
 const entityDefinition =
-	'Fanny Web is an early-stage TypeScript library that runs Flow Format 1.0 UI flows inside regular (non-Flutter) web apps on the real DOM.';
+	'Fanny Web is an early-stage TypeScript library in the Fanny Flows family that runs Flow Format 1.0 UI flows inside regular (non-Flutter) web apps on the real DOM.';
 
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'SoftwareSourceCode',
 	'@id': `${site}/web/#software`,
 	name: 'Fanny Web',
-	alternateName: 'fanny-web',
+	alternateName: ['fanny-web', 'Fanny Flows for the web'],
 	url: pageUrl,
 	description: entityDefinition,
 	image: ogImage,
@@ -28,6 +28,12 @@ const jsonLd = {
 	isAccessibleForFree: true,
 	applicationCategory: 'DeveloperApplication',
 	sameAs: ['https://github.com/fannyflows/fanny-web'],
+	isPartOf: {
+		'@type': 'SoftwareApplication',
+		name: 'Fanny Flows',
+		alternateName: 'fanny',
+		url: `${site}/`,
+	},
 };
 
 const jsonLdString = JSON.stringify(jsonLd);
@@ -46,7 +52,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={pageUrl} />
-		<meta property="og:site_name" content="Fanny" />
+		<meta property="og:site_name" content="Fanny Flows" />
 		<meta property="og:locale" content="en_US" />
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:type" content="image/png" />
@@ -101,9 +107,9 @@ const jsonLdString = JSON.stringify(jsonLd);
 	<body class="landing">
 		<header class="lp-nav">
 			<div class="lp-shell lp-nav__inner">
-				<a class="lp-brand" href="/" aria-label="Fanny home">
+				<a class="lp-brand" href="/" aria-label="Fanny Flows home">
 					<img src="/images/fanny-mark.png" alt="" width="28" height="28" />
-					<span>Fanny</span>
+					<span>Fanny Flows</span>
 				</a>
 
 				<nav class="lp-nav__links" aria-label="Primary">
@@ -184,9 +190,9 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</span>
 					<h1>Fanny Web</h1>
 					<p class="lp-hero__sub">
-						Deterministic JSON UI flows inside your web app — on the real DOM.
-						Same result every run. No LLM deciding each step, no API keys, no
-						per-step cost.
+						Fanny Flows for the web: deterministic JSON UI flows inside your web
+						app — on the real DOM. Same result every run. No LLM deciding each
+						step, no API keys, no per-step cost.
 					</p>
 					<p class="lp-hero__motto">Write flows once. Replay them for free.</p>
 					<div class="lp-cta-row">
@@ -199,9 +205,9 @@ const jsonLdString = JSON.stringify(jsonLd);
 						>
 					</div>
 					<p class="lp-hero__note">
-						Looking for Flutter? Use the
-						<a href="/">Fanny Flutter package</a>. Flutter Web apps should use
-						that library, not Fanny Web.
+						Looking for Flutter? Use
+						<a href="/">Fanny Flows</a> (package <code>fanny</code>). Flutter Web
+						apps should use that library, not Fanny Web.
 					</p>
 				</div>
 			</section>
@@ -212,7 +218,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<p>
 						Fanny Web is a TypeScript/JavaScript library for regular web apps
 						that are <em>not</em> built with Flutter. It shares Flow Format 1.0
-						with the Flutter package — and nothing else.
+						with Fanny Flows for Flutter — and nothing else.
 					</p>
 				</div>
 				<ul class="lp-define">
@@ -237,7 +243,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 			<section class="lp-shell lp-section" id="format">
 				<div class="lp-format">
 					<div>
-						<h2>Same Flow Format 1.0 as Fanny for Flutter</h2>
+						<h2>Same Flow Format 1.0 as Fanny Flows for Flutter</h2>
 						<p>
 							Catalogs use the published schema at
 							<a href="/schema/1.0.json">https://fannyflows.dev/schema/1.0.json</a>
@@ -268,7 +274,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<ul class="lp-define">
 					<li>
 						<strong>Dev flag only.</strong> Enable the runner and HUD behind a
-						development or feature flag so end users never see Fanny chrome.
+						development or feature flag so end users never see Fanny Web chrome.
 					</li>
 					<li>
 						<strong>Confirm mutations.</strong> Actions registered with{' '}
@@ -288,7 +294,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					</li>
 					<li>
 						<strong>Run paces.</strong> Flows can run at a watchable pace (Demo,
-						Follow) or full speed (Fast) — the same names as Fanny for Flutter.
+						Follow) or full speed (Fast) — the same names as Fanny Flows for Flutter.
 					</li>
 				</ul>
 			</section>
@@ -322,12 +328,12 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<div>
 						<h2>Building with Flutter instead?</h2>
 						<p>
-							Fanny for Flutter is a different library. Flutter Web apps should
+							Fanny Flows for Flutter is a different library. Flutter Web apps should
 							use the Flutter package <code>fanny</code>, not Fanny Web.
 						</p>
 					</div>
 					<div class="lp-format__links">
-						<a class="lp-btn lp-btn--primary" href="/">Fanny for Flutter</a>
+						<a class="lp-btn lp-btn--primary" href="/">Fanny Flows for Flutter</a>
 						<a class="lp-btn lp-btn--ghost" href="/demo/">Flutter live demo</a>
 					</div>
 				</div>
@@ -338,7 +344,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 			<div class="lp-shell lp-footer__inner">
 				<a class="lp-brand" href="/">
 					<img src="/images/fanny-mark.png" alt="" width="28" height="28" />
-					<span>Fanny</span>
+					<span>Fanny Flows</span>
 				</a>
 				<ul class="lp-footer__links">
 					<li><a href="/">Flutter</a></li>

@@ -370,13 +370,21 @@ function rewriteMarkdown(body, kind, sourceFile) {
 	return out;
 }
 
+/** Public site titles for brand consistency (source docs keep their H1s). */
+const SITE_TITLE_OVERRIDES = {
+	'Why Fanny': 'Why Fanny Flows',
+	'Fanny flows written with AI: worked examples':
+		'Fanny Flows written with AI: worked examples',
+};
+
 function writeSyncedMarkdown(srcPath, destPath, kind, sourceFile) {
 	const raw = fs.readFileSync(srcPath, 'utf8');
 	const { title, description, bodyWithoutH1 } = extractFrontmatter(raw);
+	const siteTitle = SITE_TITLE_OVERRIDES[title] ?? title;
 	const rewritten = rewriteMarkdown(bodyWithoutH1, kind, sourceFile);
 	const fm = [
 		'---',
-		`title: ${yamlQuote(title)}`,
+		`title: ${yamlQuote(siteTitle)}`,
 		`description: ${yamlQuote(description)}`,
 		'---',
 		'',
@@ -436,21 +444,21 @@ function writeLlmsFiles() {
 	const publicDir = path.join(websiteRoot, 'public');
 	ensureDir(publicDir);
 
-	const llmsTxt = `# Fanny
+	const llmsTxt = `# Fanny Flows
 
-> Fanny is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI.
+> Fanny Flows is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI. The Flutter package installs as \`fanny\` on pub.dev; the optional MCP server is \`fanny_mcp\`.
 
-Fanny is released under Apache 2.0 and requires Flutter 3.32 or later. Flows follow Flow Format 1.0 and can be written by hand, recorded in the app, or created by an AI assistant through the optional fanny_mcp server. Saved flows run without calling a model.
+Fanny Flows is released under Apache 2.0 and requires Flutter 3.32 or later. Flows follow Flow Format 1.0 and can be written by hand, recorded in the app, or created by an AI assistant through the optional fanny_mcp server. Saved flows run without calling a model.
 
-Fanny drives Flutter widgets (including Flutter Web). It does not control OS permission prompts, notifications, platform views, or other apps, and it does not provide a device farm. Use it alongside Appium, Maestro, or Patrol for those cases.
+Fanny Flows drives Flutter widgets (including Flutter Web). It does not control OS permission prompts, notifications, platform views, or other apps, and it does not provide a device farm. Use it alongside Appium, Maestro, or Patrol for those cases.
 
-Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not required for Flutter Web. Overview: https://fannyflows.dev/web/. Live demo: https://fannyflows.dev/demo/web/
+Fanny Web (https://fannyflows.dev/web/) is Fanny Flows for the web: a separate TypeScript library for regular non-Flutter web apps. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet. It is not required for Flutter Web. Overview: https://fannyflows.dev/web/. Live demo: https://fannyflows.dev/demo/web/
 
 ## Getting started
 
-- [Quick start](${SITE}/docs/quickstart/): Install Fanny and run a first flow.
-- [Why Fanny](${SITE}/docs/why-fanny/): How Fanny differs from other Flutter testing tools.
-- [Documentation](${SITE}/docs/): All Fanny documentation.
+- [Quick start](${SITE}/docs/quickstart/): Install Fanny Flows (\`flutter pub add fanny\`) and run a first flow.
+- [Why Fanny Flows](${SITE}/docs/why-fanny/): How Fanny Flows differs from other Flutter testing tools.
+- [Documentation](${SITE}/docs/): All Fanny Flows documentation.
 
 ## Guides
 
@@ -485,12 +493,12 @@ Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for reg
 	fs.writeFileSync(path.join(publicDir, 'llms.txt'), llmsTxt);
 
 	const sections = [];
-	sections.push(`# Fanny — full documentation for AI systems\n`);
+	sections.push(`# Fanny Flows — full documentation for AI systems\n`);
 	sections.push(
-		`> Fanny is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI.\n`,
+		`> Fanny Flows is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI. The Flutter package installs as fanny; the optional MCP server is fanny_mcp.\n`,
 	);
 	sections.push(
-		`Fanny drives Flutter widgets. Fanny Web is a separate TypeScript library for non-Flutter web apps; they share Flow Format 1.0 only.\n`,
+		`Fanny Flows drives Flutter widgets. Fanny Web is a separate TypeScript library for non-Flutter web apps; they share Flow Format 1.0 only.\n`,
 	);
 
 	const docFiles = fs

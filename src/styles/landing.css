@@ -392,6 +392,20 @@ html[data-theme='light'] .lp-btn--primary {
 	border-color: color-mix(in srgb, var(--lp-accent) 45%, var(--lp-border));
 }
 
+.lp-install-note {
+	margin: 0.75rem 0 0;
+	max-width: 28rem;
+	color: var(--lp-muted);
+	font-size: 0.88rem;
+	line-height: 1.45;
+}
+
+.lp-install-note code {
+	font-family: var(--lp-mono);
+	font-size: 0.82em;
+	color: var(--lp-ink);
+}
+
 /* Code card */
 .lp-code-card {
 	position: relative;
