@@ -27,6 +27,11 @@ const requiredFiles = [
 	'web/index.html',
 	// Fanny Web static demo (from website/public/demo/web/)
 	'demo/web/index.html',
+	// Comparison hub + tool pages + Flutter E2E guide
+	'compare/index.html',
+	'compare/maestro/index.html',
+	'compare/appium/index.html',
+	'guides/flutter-e2e-testing/index.html',
 	'robots.txt',
 	'llms.txt',
 	'llms-full.txt',
@@ -273,7 +278,57 @@ if (fs.existsSync(demoWebPath)) {
 	}
 }
 
-// Prefer /web/, /demo/, and /demo/web/ in the generated sitemap when one exists.
+/** Assert a custom SEO page has title + absolute canonical. */
+function assertSeoPage(relHtml, opts) {
+	const full = path.join(dist, relHtml);
+	if (!fs.existsSync(full)) {
+		errors.push(`missing ${relHtml}`);
+		return;
+	}
+	const html = fs.readFileSync(full, 'utf8');
+	const titleRe = new RegExp(
+		`<title>[^<]*${opts.titleIncludes.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^<]*</title>`,
+		'i',
+	);
+	if (!titleRe.test(html)) {
+		errors.push(`${opts.route} missing <title> containing "${opts.titleIncludes}"`);
+	}
+	if (
+		!html.includes('rel="canonical"') ||
+		!html.includes(opts.canonical)
+	) {
+		errors.push(`${opts.route} missing absolute canonical ${opts.canonical}`);
+	}
+	if (
+		!html.includes('name="description"') ||
+		!/meta\s+name="description"\s+content="[^"]{40,}"/i.test(html)
+	) {
+		errors.push(`${opts.route} missing meta description`);
+	}
+}
+
+assertSeoPage('compare/index.html', {
+	route: '/compare/',
+	titleIncludes: 'Compare Fanny Flows',
+	canonical: 'https://fannyflows.dev/compare/',
+});
+assertSeoPage('compare/maestro/index.html', {
+	route: '/compare/maestro/',
+	titleIncludes: 'Maestro',
+	canonical: 'https://fannyflows.dev/compare/maestro/',
+});
+assertSeoPage('compare/appium/index.html', {
+	route: '/compare/appium/',
+	titleIncludes: 'Appium',
+	canonical: 'https://fannyflows.dev/compare/appium/',
+});
+assertSeoPage('guides/flutter-e2e-testing/index.html', {
+	route: '/guides/flutter-e2e-testing/',
+	titleIncludes: 'Flutter end-to-end testing',
+	canonical: 'https://fannyflows.dev/guides/flutter-e2e-testing/',
+});
+
+// Prefer /web/, /demo/, /demo/web/, and compare/guide routes in the sitemap.
 const sitemapFiles = fs
 	.readdirSync(dist)
 	.filter((name) => /^sitemap.*\.xml$/i.test(name))
@@ -293,6 +348,16 @@ if (sitemapFiles.length) {
 	}
 	if (!locs.some((loc) => loc === 'https://fannyflows.dev/demo/web')) {
 		errors.push('sitemap missing /demo/web/');
+	}
+	for (const route of [
+		'https://fannyflows.dev/compare',
+		'https://fannyflows.dev/compare/maestro',
+		'https://fannyflows.dev/compare/appium',
+		'https://fannyflows.dev/guides/flutter-e2e-testing',
+	]) {
+		if (!locs.some((loc) => loc === route)) {
+			errors.push(`sitemap missing ${route}/`);
+		}
 	}
 }
 
@@ -359,4 +424,9 @@ console.log(
 );
 console.log('  /web/ SEO: title, description, canonical, JSON-LD');
 console.log('  demo/web SEO: title, description, canonical, OG/Twitter, lang, intro HTML');
-console.log('  sitemap: /web/, /demo/, /demo/web/');
+console.log(
+	'  compare/guide SEO: /compare/, /compare/maestro/, /compare/appium/, /guides/flutter-e2e-testing/',
+);
+console.log(
+	'  sitemap: /web/, /demo/, /demo/web/, /compare/, /compare/maestro/, /compare/appium/, /guides/flutter-e2e-testing/',
+);

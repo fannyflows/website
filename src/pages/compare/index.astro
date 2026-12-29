@@ -1,0 +1,174 @@
+---
+import '../../styles/landing.css';
+import LandingLayout from '../../components/LandingLayout.astro';
+import { breadcrumbList, webPage, type FaqItem } from '../../lib/seo';
+
+const pathname = '/compare/';
+const title = 'Compare Fanny Flows — Flutter testing alternatives';
+const description =
+	'Honest comparisons of Fanny Flows vs Maestro, Appium, and other Flutter end-to-end testing options. Find when each tool fits.';
+
+const faqs: FaqItem[] = [
+	{
+		question: 'What is Fanny Flows?',
+		answer:
+			'Fanny Flows is an open-source Flutter library (package fanny on pub.dev) that runs UI tests as JSON flows inside the live Flutter widget tree. AI can help create flows; replay needs no model, API keys, or per-step cost. Apache 2.0 and free.',
+	},
+	{
+		question: 'Is Fanny Flows a Maestro or Appium replacement?',
+		answer:
+			'For many journeys inside a Flutter app, yes. Fanny Flows does not drive OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep Maestro or Appium when you need black-box, multi-app, or non-Flutter coverage.',
+	},
+	{
+		question: 'Does Fanny Flows work on Flutter Web?',
+		answer:
+			'Yes. Fanny Flows for Flutter (package fanny) runs on every Flutter platform listed on pub.dev, including Flutter Web, because it drives the Flutter widget tree. Fanny Web (fannyflows/fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter — do not use it for Flutter Web.',
+	},
+	{
+		question: 'Where should I start?',
+		answer:
+			'Read the side-by-side pages for Maestro and Appium, or the Flutter end-to-end testing guide. Then try the live demo or install with flutter pub add fanny.',
+	},
+];
+
+const jsonLd = [
+	...webPage({ pathname, name: title, description, faqs }),
+	breadcrumbList([
+		{ name: 'Home', path: '/' },
+		{ name: 'Compare', path: pathname },
+	]),
+];
+
+const cards = [
+	{
+		href: '/compare/maestro/',
+		title: 'Fanny Flows vs Maestro',
+		body: 'YAML flows outside the app vs JSON flows inside Flutter. When Maestro’s native coverage wins — and when in-app Flutter replay is enough.',
+	},
+	{
+		href: '/compare/appium/',
+		title: 'Fanny Flows vs Appium',
+		body: 'Multi-language WebDriver automation vs Flutter-only JSON flows. When you need native breadth — and when a lighter Flutter suite fits.',
+	},
+	{
+		href: '/guides/flutter-e2e-testing/',
+		title: 'Flutter end-to-end testing guide',
+		body: 'A practical map of integration_test, Patrol, Maestro, Appium, and Fanny Flows — plus a short hands-on start with fanny.',
+	},
+];
+---
+
+<LandingLayout
+	title={title}
+	description={description}
+	pathname={pathname}
+	jsonLd={jsonLd}
+	ogImageAlt="Compare Fanny Flows with Maestro, Appium, and other Flutter testing tools"
+>
+	<article class="lp-shell lp-article">
+		<nav aria-label="Breadcrumb">
+			<ol class="lp-crumbs">
+				<li><a href="/">Home</a></li>
+				<li class="lp-crumbs__sep" aria-hidden="true">/</li>
+				<li aria-current="page">Compare</li>
+			</ol>
+		</nav>
+
+		<header class="lp-article__hero">
+			<h1>Compare Fanny Flows</h1>
+			<p class="lp-article__lede">
+				Looking for a Flutter testing alternative? These pages spell out where
+				Fanny Flows fits — and where Maestro, Appium, or another tool is the
+				better choice. No marketing fog: pick the right tool for the job.
+			</p>
+		</header>
+
+		<section aria-labelledby="compare-cards-heading">
+			<h2 id="compare-cards-heading" class="visually-hidden">Comparisons and guides</h2>
+			<div class="lp-compare-grid lp-compare-grid--3">
+				{
+					cards.map((card) => (
+						<a class="lp-compare-card" href={card.href}>
+							<h2>{card.title}</h2>
+							<p>{card.body}</p>
+							<span class="lp-card-cta">Read more →</span>
+						</a>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="lp-prose" style="margin-top: 2.5rem;">
+			<h2>What Fanny Flows is built for</h2>
+			<ul>
+				<li>
+					<strong>AI creates flows; replay does not.</strong> Draft with an
+					assistant (for example through <code>fanny_mcp</code>). Saved flows run
+					as deterministic JSON — no model, no API keys, no per-step cost.
+				</li>
+				<li>
+					<strong>Fast and in-app.</strong> Flows drive the live Flutter widget
+					tree. No separate driver process for Flutter UI steps.
+				</li>
+				<li>
+					<strong>Easy for QA and developers.</strong> Record, edit JSON, or run
+					from the in-app panel. The same flows gate CI with{' '}
+					<code>flutter test</code> or <code>fanny_ci</code>.
+				</li>
+				<li>
+					<strong>Open source and free.</strong> Apache 2.0. Package installs as{' '}
+					<code>fanny</code> on pub.dev.
+				</li>
+			</ul>
+			<div class="lp-callout">
+				<p>
+					<strong>Flutter Web?</strong> Use Fanny Flows for Flutter (package{' '}
+					<code>fanny</code>) — it works on every Flutter platform, including
+					Flutter Web.
+				</p>
+				<p>
+					<strong>Non-Flutter web app?</strong>{' '}
+					<a href="/web/">Fanny Web</a> (<code>fannyflows/fanny-web</code>) is a
+					separate TypeScript library for regular web apps that are{' '}
+					<em>not</em> built with Flutter. It shares Flow Format 1.0 only.
+				</p>
+			</div>
+		</section>
+
+		<section class="lp-article-cta" aria-labelledby="compare-cta">
+			<h2 id="compare-cta">Try Fanny Flows</h2>
+			<p>
+				Install the package, open the docs, or watch flows run in the browser.
+			</p>
+			<div class="lp-cta-row">
+				<a class="lp-btn lp-btn--primary" href="/docs/quickstart/">Quick start</a>
+				<a class="lp-btn lp-btn--ghost" href="/demo/">Live demo</a>
+				<a
+					class="lp-btn lp-btn--ghost"
+					href="https://github.com/fannyflows/fanny"
+					target="_blank"
+					rel="noopener noreferrer">GitHub</a
+				>
+			</div>
+		</section>
+	</article>
+</LandingLayout>
+
+<style>
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.lp-compare-card {
+		text-decoration: none;
+		color: inherit;
+	}
+</style>

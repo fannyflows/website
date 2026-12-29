@@ -1,0 +1,248 @@
+---
+import '../../styles/landing.css';
+import LandingLayout from '../../components/LandingLayout.astro';
+import { breadcrumbList, webPage, type FaqItem } from '../../lib/seo';
+
+const pathname = '/compare/appium/';
+const title = 'Fanny Flows vs Appium — Flutter UI testing compared';
+const description =
+	'Side-by-side: Fanny Flows (Flutter-only JSON in-app) vs Appium (multi-language WebDriver for native, hybrid, and mobile web). When to choose each.';
+
+const faqs: FaqItem[] = [
+	{
+		question: 'Can Fanny Flows replace Appium for Flutter testing?',
+		answer:
+			'For many journeys inside Flutter widgets, yes. Fanny Flows does not control OS prompts, notifications, platform views, or other apps. Keep Appium when you need native breadth, multi-language clients, or device-farm workflows built around WebDriver.',
+	},
+	{
+		question: 'What languages does each tool use?',
+		answer:
+			'Fanny Flows flows are JSON; the library is Dart/Flutter. Appium clients exist for many languages (for example Java, Python, JavaScript, Ruby, and C#), so teams can automate in the language they already use.',
+	},
+	{
+		question: 'Do I need to modify the app for Appium or Fanny Flows?',
+		answer:
+			'Appium’s design goal is to automate without embedding an Appium SDK in the app. Fanny Flows adds the fanny package and runs inside the Flutter widget tree — a deliberate trade for in-app speed and QA access.',
+	},
+	{
+		question: 'Does replaying Fanny Flows cost API tokens?',
+		answer:
+			'No. Creating a flow with AI is optional. Replay is deterministic JSON with no model, no API keys, and no per-step cost.',
+	},
+	{
+		question: 'Is Fanny Flows free?',
+		answer:
+			'Yes. Fanny Flows is open source under Apache 2.0. The package installs as fanny on pub.dev. Appium is also open source.',
+	},
+];
+
+const jsonLd = [
+	...webPage({ pathname, name: title, description, faqs }),
+	breadcrumbList([
+		{ name: 'Home', path: '/' },
+		{ name: 'Compare', path: '/compare/' },
+		{ name: 'vs Appium', path: pathname },
+	]),
+];
+---
+
+<LandingLayout
+	title={title}
+	description={description}
+	pathname={pathname}
+	jsonLd={jsonLd}
+	ogImageAlt="Fanny Flows vs Appium comparison for Flutter UI testing"
+>
+	<article class="lp-shell lp-article">
+		<nav aria-label="Breadcrumb">
+			<ol class="lp-crumbs">
+				<li><a href="/">Home</a></li>
+				<li class="lp-crumbs__sep" aria-hidden="true">/</li>
+				<li><a href="/compare/">Compare</a></li>
+				<li class="lp-crumbs__sep" aria-hidden="true">/</li>
+				<li aria-current="page">vs Appium</li>
+			</ol>
+		</nav>
+
+		<header class="lp-article__hero">
+			<h1>Fanny Flows vs Appium</h1>
+			<p class="lp-article__lede">
+				Appium is a long-standing open-source automation framework for native,
+				hybrid, and mobile web apps, driven through a server and client in the
+				language you prefer. Fanny Flows is a Flutter library that runs JSON UI
+				flows inside the app. Different jobs — clear trade-offs.
+			</p>
+		</header>
+
+		<section class="lp-prose">
+			<h2>At a glance</h2>
+			<div
+				class="lp-table-wrap"
+				tabindex="0"
+				role="region"
+				aria-label="Fanny Flows versus Appium"
+			>
+				<table class="lp-table">
+					<thead>
+						<tr>
+							<th scope="col"></th>
+							<th scope="col">Fanny Flows</th>
+							<th scope="col">
+								<a href="https://appium.io/" target="_blank" rel="noopener noreferrer"
+									>Appium</a
+								>
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">Best fit</th>
+							<td>Shared Flutter UI flows for QA, demos, and CI</td>
+							<td>Native, hybrid, and multi-platform automation</td>
+						</tr>
+						<tr>
+							<th scope="row">Test format</th>
+							<td>JSON flows</td>
+							<td>Code in your Appium client language</td>
+						</tr>
+						<tr>
+							<th scope="row">Where tests run</th>
+							<td>Inside the Flutter app</td>
+							<td>Through an Appium server and platform driver</td>
+						</tr>
+						<tr>
+							<th scope="row">Languages</th>
+							<td>JSON + Dart/Flutter library</td>
+							<td>Many client languages (Java, Python, JS, and more)</td>
+						</tr>
+						<tr>
+							<th scope="row">App modification</th>
+							<td>Add the <code>fanny</code> package</td>
+							<td>Designed to automate without an Appium SDK in the app</td>
+						</tr>
+						<tr>
+							<th scope="row">Native / system UI</th>
+							<td>Not supported</td>
+							<td>Supported through platform drivers</td>
+						</tr>
+						<tr>
+							<th scope="row">Flutter coverage</th>
+							<td>
+								Flutter widget tree on every Flutter platform, including
+								Flutter Web
+							</td>
+							<td>
+								Community/Appium Flutter drivers; also UiAutomator2 / XCUITest
+								for black-box
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">License</th>
+							<td>Apache 2.0 — free</td>
+							<td>Open source</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="lp-prose">
+			<h2>What Fanny Flows does well</h2>
+			<ul>
+				<li>
+					<strong>Flutter-first and fast.</strong> Flows run on the live widget
+					tree — no Appium server process for ordinary Flutter UI steps.
+				</li>
+				<li>
+					<strong>Readable JSON, optional AI.</strong> Draft with{' '}
+					<code>fanny_mcp</code> or record in the app; replay needs no model, no
+					API keys, and no per-step cost.
+				</li>
+				<li>
+					<strong>Easy for mixed teams.</strong> QA can run and fix flows from
+					the build; developers gate the same catalog in CI.
+				</li>
+				<li>
+					<strong>Open source and free.</strong> Apache 2.0. Install with{' '}
+					<code>flutter pub add fanny</code>.
+				</li>
+			</ul>
+
+			<h2>When to choose Appium</h2>
+			<p>
+				Choose{' '}
+				<a href="https://appium.io/" target="_blank" rel="noopener noreferrer"
+					>Appium</a
+				>{' '}
+				when you need breadth Fanny Flows does not claim:
+			</p>
+			<ul>
+				<li>
+					<strong>Native apps beyond Flutter.</strong> Appium covers native,
+					hybrid, and mobile web across platforms with a shared WebDriver-style
+					API.
+				</li>
+				<li>
+					<strong>Your language and stack.</strong> Write automation in the
+					client language your team already uses, and plug into existing test
+					frameworks.
+				</li>
+				<li>
+					<strong>No library inside the app.</strong> Appium’s philosophy is to
+					automate without recompiling or embedding an Appium SDK — useful when
+					you only have a binary under test.
+				</li>
+				<li>
+					<strong>Device farms and WebDriver ecosystems.</strong> Many cloud
+					device providers and tooling assume an Appium session. Fanny Flows does
+					not provide a device farm.
+				</li>
+			</ul>
+			<div class="lp-callout">
+				<p>
+					If your suite mixes Flutter UI smoke with native or multi-app paths,
+					keep Appium (or Maestro / Patrol) for the edges and use Fanny Flows for
+					in-app Flutter journeys. See also{' '}
+					<a href="/compare/maestro/">Fanny Flows vs Maestro</a>.
+				</p>
+				<p>
+					<strong>Flutter Web:</strong> use Fanny Flows for Flutter (
+					<code>fanny</code>) — including Flutter Web apps.{' '}
+					<a href="/web/">Fanny Web</a> (<code>fannyflows/fanny-web</code>) is a
+					separate library for web apps <em>not</em> built with Flutter.
+				</p>
+			</div>
+
+			<h2>FAQ</h2>
+			<div class="lp-faq">
+				{
+					faqs.map((faq) => (
+						<details>
+							<summary>{faq.question}</summary>
+							<p>{faq.answer}</p>
+						</details>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="lp-article-cta" aria-labelledby="appium-cta">
+			<h2 id="appium-cta">Try Fanny Flows on Flutter</h2>
+			<p>
+				Start with the docs, the live demo, or{' '}
+				<code>flutter pub add fanny</code>.
+			</p>
+			<div class="lp-cta-row">
+				<a class="lp-btn lp-btn--primary" href="/docs/quickstart/">Docs</a>
+				<a class="lp-btn lp-btn--ghost" href="/demo/">Demo</a>
+				<a
+					class="lp-btn lp-btn--ghost"
+					href="https://github.com/fannyflows/fanny"
+					target="_blank"
+					rel="noopener noreferrer">GitHub</a
+				>
+				<a class="lp-btn lp-btn--ghost" href="/compare/">All comparisons</a>
+			</div>
+		</section>
+	</article>
+</LandingLayout>

@@ -1,0 +1,252 @@
+---
+import '../../styles/landing.css';
+import LandingLayout from '../../components/LandingLayout.astro';
+import { breadcrumbList, webPage, type FaqItem } from '../../lib/seo';
+
+const pathname = '/compare/maestro/';
+const title = 'Fanny Flows vs Maestro — Flutter UI testing compared';
+const description =
+	'Side-by-side: Fanny Flows (in-app JSON for Flutter) vs Maestro (YAML flows outside the app for native and cross-platform). When to choose each.';
+
+const faqs: FaqItem[] = [
+	{
+		question: 'Can Fanny Flows replace Maestro for Flutter apps?',
+		answer:
+			'For many journeys that stay inside Flutter widgets, yes. Fanny Flows cannot control OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep Maestro when you need black-box, multi-app, or system UI coverage.',
+	},
+	{
+		question: 'How do Fanny Flows and Maestro write tests?',
+		answer:
+			'Fanny Flows uses JSON flows (write by hand, record in the app, or draft with AI via fanny_mcp). Maestro uses human-readable YAML flows, Maestro Studio, or Maestro MCP. Both aim for readable, declarative journeys.',
+	},
+	{
+		question: 'Where do the tests run?',
+		answer:
+			'Fanny Flows runs inside the Flutter app on the live widget tree. Maestro drives the device from outside the app through the platform accessibility layer, so it works across native and cross-platform stacks.',
+	},
+	{
+		question: 'Does Fanny Flows need AI or API keys to replay tests?',
+		answer:
+			'No. AI is optional for creating or repairing flows. Replay is deterministic JSON with no model, no API keys, and no per-step cost.',
+	},
+	{
+		question: 'Is Fanny Flows open source?',
+		answer:
+			'Yes. Fanny Flows is Apache 2.0 and free. The Flutter package installs as fanny on pub.dev. Maestro’s core framework is also open source; Maestro Cloud is a separate hosted offering.',
+	},
+];
+
+const jsonLd = [
+	...webPage({ pathname, name: title, description, faqs }),
+	breadcrumbList([
+		{ name: 'Home', path: '/' },
+		{ name: 'Compare', path: '/compare/' },
+		{ name: 'vs Maestro', path: pathname },
+	]),
+];
+---
+
+<LandingLayout
+	title={title}
+	description={description}
+	pathname={pathname}
+	jsonLd={jsonLd}
+	ogImageAlt="Fanny Flows vs Maestro comparison for Flutter UI testing"
+>
+	<article class="lp-shell lp-article">
+		<nav aria-label="Breadcrumb">
+			<ol class="lp-crumbs">
+				<li><a href="/">Home</a></li>
+				<li class="lp-crumbs__sep" aria-hidden="true">/</li>
+				<li><a href="/compare/">Compare</a></li>
+				<li class="lp-crumbs__sep" aria-hidden="true">/</li>
+				<li aria-current="page">vs Maestro</li>
+			</ol>
+		</nav>
+
+		<header class="lp-article__hero">
+			<h1>Fanny Flows vs Maestro</h1>
+			<p class="lp-article__lede">
+				Both tools help teams automate mobile journeys without drowning in
+				boilerplate. Maestro is a black-box framework for native and
+				cross-platform apps with YAML flows. Fanny Flows is Flutter-only JSON
+				that runs inside your app. Here is how they differ — honestly.
+			</p>
+		</header>
+
+		<section class="lp-prose">
+			<h2>At a glance</h2>
+			<div
+				class="lp-table-wrap"
+				tabindex="0"
+				role="region"
+				aria-label="Fanny Flows versus Maestro"
+			>
+				<table class="lp-table">
+					<thead>
+						<tr>
+							<th scope="col"></th>
+							<th scope="col">Fanny Flows</th>
+							<th scope="col">
+								<a
+									href="https://maestro.mobile.dev/"
+									target="_blank"
+									rel="noopener noreferrer">Maestro</a
+								>
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">Best fit</th>
+							<td>Shared Flutter UI flows for QA, demos, and CI</td>
+							<td>Black-box end-to-end tests across apps and platforms</td>
+						</tr>
+						<tr>
+							<th scope="row">Test format</th>
+							<td>JSON (Flow Format 1.0)</td>
+							<td>YAML</td>
+						</tr>
+						<tr>
+							<th scope="row">Where tests run</th>
+							<td>Inside the Flutter app, live widget tree</td>
+							<td>Outside the app, driving the device</td>
+						</tr>
+						<tr>
+							<th scope="row">Platforms</th>
+							<td>
+								Flutter only — every Flutter platform, including Flutter Web
+								(package <code>fanny</code>)
+							</td>
+							<td>Native and cross-platform (including Flutter), plus web</td>
+						</tr>
+						<tr>
+							<th scope="row">Authoring</th>
+							<td>
+								Write JSON, record in-app, or use <code>fanny_mcp</code>
+							</td>
+							<td>Write YAML, Maestro Studio, or Maestro MCP</td>
+						</tr>
+						<tr>
+							<th scope="row">System UI / other apps</th>
+							<td>Not supported</td>
+							<td>Supported (permissions, notifications, multi-app)</td>
+						</tr>
+						<tr>
+							<th scope="row">Replay cost model</th>
+							<td>No model, no API keys, no per-step cost</td>
+							<td>Open-source CLI locally; optional Maestro Cloud for hosted runs</td>
+						</tr>
+						<tr>
+							<th scope="row">License (core)</th>
+							<td>Apache 2.0 — free</td>
+							<td>Open-source framework (see Maestro’s project license)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="lp-prose">
+			<h2>What Fanny Flows does well</h2>
+			<ul>
+				<li>
+					<strong>Deterministic JSON replay.</strong> AI can create or repair a
+					flow; every later run is plain JSON — same result, every time, with no
+					model in the loop.
+				</li>
+				<li>
+					<strong>Speed of in-app execution.</strong> Steps hit Flutter widgets
+					directly. There is no separate driver process for Flutter UI
+					automation.
+				</li>
+				<li>
+					<strong>QA-friendly ownership.</strong> Anyone with the build can open
+					the panel, run a flow, and edit a broken finder without a Dart rebuild
+					of a test target.
+				</li>
+				<li>
+					<strong>One format for app and CI.</strong> The same catalog gates{' '}
+					<code>flutter test</code> or <code>fanny_ci</code>, and can be bundled
+					or loaded from a URL.
+				</li>
+			</ul>
+
+			<h2>When to choose Maestro</h2>
+			<p>
+				Choose{' '}
+				<a
+					href="https://maestro.mobile.dev/"
+					target="_blank"
+					rel="noopener noreferrer">Maestro</a
+				>{' '}
+				when you need what Fanny Flows deliberately does not do:
+			</p>
+			<ul>
+				<li>
+					<strong>Native and multi-framework coverage.</strong> Maestro drives
+					through the accessibility layer, so the same approach works for native
+					iOS/Android, React Native, Flutter, and more.
+				</li>
+				<li>
+					<strong>System UI and multi-app journeys.</strong> Permission dialogs,
+					notifications, settings, and flows that leave your app are Maestro’s
+					territory.
+				</li>
+				<li>
+					<strong>Black-box testing without embedding a library.</strong> If you
+					cannot (or will not) add a dependency to the app, an external runner is
+					the right shape.
+				</li>
+				<li>
+					<strong>Hosted device infrastructure.</strong> Maestro Cloud runs flows
+					on managed virtual devices — Fanny Flows does not provide a device farm.
+				</li>
+			</ul>
+			<div class="lp-callout">
+				<p>
+					Many teams use both: Fanny Flows for fast Flutter UI smoke and QA
+					iteration, Maestro for native edges and cross-app paths. They are
+					complements more often than rivals.
+				</p>
+				<p>
+					<strong>Flutter Web:</strong> use Fanny Flows for Flutter (
+					<code>fanny</code>) — it runs on Flutter Web via the widget tree.{' '}
+					<a href="/web/">Fanny Web</a> (<code>fannyflows/fanny-web</code>) is
+					only for web apps <em>not</em> built with Flutter.
+				</p>
+			</div>
+
+			<h2>FAQ</h2>
+			<div class="lp-faq">
+				{
+					faqs.map((faq) => (
+						<details>
+							<summary>{faq.question}</summary>
+							<p>{faq.answer}</p>
+						</details>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="lp-article-cta" aria-labelledby="maestro-cta">
+			<h2 id="maestro-cta">Try Fanny Flows on Flutter</h2>
+			<p>
+				Install with <code>flutter pub add fanny</code>, read the quick start, or
+				watch the live demo.
+			</p>
+			<div class="lp-cta-row">
+				<a class="lp-btn lp-btn--primary" href="/docs/quickstart/">Docs</a>
+				<a class="lp-btn lp-btn--ghost" href="/demo/">Demo</a>
+				<a
+					class="lp-btn lp-btn--ghost"
+					href="https://github.com/fannyflows/fanny"
+					target="_blank"
+					rel="noopener noreferrer">GitHub</a
+				>
+				<a class="lp-btn lp-btn--ghost" href="/compare/">All comparisons</a>
+			</div>
+		</section>
+	</article>
+</LandingLayout>

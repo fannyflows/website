@@ -462,6 +462,15 @@ Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for reg
 - [Why Fanny Flows](${SITE}/docs/why-fanny/): How Fanny Flows differs from other Flutter testing tools.
 - [Documentation](${SITE}/docs/): All Fanny Flows documentation.
 
+## Compare & guides
+
+- [Compare hub](${SITE}/compare/): Fanny Flows vs other Flutter testing tools.
+- [Fanny Flows vs Maestro](${SITE}/compare/maestro/): In-app JSON for Flutter vs YAML black-box flows.
+- [Fanny Flows vs Appium](${SITE}/compare/appium/): Flutter-only JSON vs multi-language WebDriver automation.
+- [Flutter end-to-end testing guide](${SITE}/guides/flutter-e2e-testing/): integration_test, Patrol, Maestro, Appium, and Fanny Flows — when to use each. Flutter Web apps use the Flutter package \`fanny\`, not Fanny Web.
+
+Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Flutter Web. Fanny Web (${SITE}/web/) is a separate TypeScript library for web apps that are not built with Flutter.
+
 ## Guides
 
 - [Recording](${SITE}/docs/recording/): Record and export a flow.
@@ -501,6 +510,10 @@ Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for reg
 	);
 	sections.push(
 		`Fanny Flows drives Flutter widgets on every Flutter platform, including Flutter Web. Fanny Web is a separate TypeScript library for non-Flutter web apps (plain JavaScript, React, Vue, and similar); they share Flow Format 1.0 only. Do not use Fanny Web for a Flutter Web app.\n`,
+	);
+	sections.push(`\n## Compare & guides\n`);
+	sections.push(
+		`- Compare hub: ${SITE}/compare/\n- vs Maestro: ${SITE}/compare/maestro/\n- vs Appium: ${SITE}/compare/appium/\n- Flutter E2E guide: ${SITE}/guides/flutter-e2e-testing/\n`,
 	);
 
 	const docFiles = fs

@@ -1,0 +1,360 @@
+---
+import '../../styles/landing.css';
+import LandingLayout from '../../components/LandingLayout.astro';
+import { breadcrumbList, webPage, type FaqItem } from '../../lib/seo';
+
+const pathname = '/guides/flutter-e2e-testing/';
+const title = 'Flutter end-to-end testing: a practical guide';
+const description =
+	'Compare integration_test, Patrol, Maestro, Appium, and Fanny Flows for Flutter E2E. When to use each, plus a hands-on start with flutter pub add fanny.';
+
+const faqs: FaqItem[] = [
+	{
+		question: 'What is the best Flutter end-to-end testing tool?',
+		answer:
+			'It depends. integration_test and Patrol fit developer-written Dart suites; Maestro and Appium fit black-box and native coverage; Fanny Flows fits shared JSON Flutter UI flows for QA and CI inside the app. Many teams combine tools.',
+	},
+	{
+		question: 'How do I start with Fanny Flows?',
+		answer:
+			'Run flutter pub add fanny, register UI handlers, add a JSON flow under assets, and open FlowRunnerPage from a debug menu. Full steps are in the quick start docs.',
+	},
+	{
+		question: 'Does Fanny Flows replace integration_test?',
+		answer:
+			'It can cover many UI journeys that you would otherwise write as Dart tests, and the same JSON can run under flutter test. Keep integration_test or Patrol when you want code-first suites or native automation Patrol provides.',
+	},
+	{
+		question: 'Can AI write Fanny Flows tests?',
+		answer:
+			'Yes. An assistant can draft flows through fanny_mcp. Replay does not call a model — no API keys and no per-step cost.',
+	},
+];
+
+const jsonLd = [
+	...webPage({ pathname, name: title, description, faqs }),
+	breadcrumbList([
+		{ name: 'Home', path: '/' },
+		{ name: 'Guides', path: '/guides/flutter-e2e-testing/' },
+		{ name: 'Flutter E2E testing', path: pathname },
+	]),
+];
+
+const sampleFlow = `{
+  "$schema": "https://fannyflows.dev/schema/1.0.json",
+  "flows": [
+    {
+      "id": "sign_in",
+      "name": "Sign in",
+      "layer": "ui",
+      "steps": [
+        {
+          "id": "email",
+          "name": "Enter email",
+          "action": "ui.enterText",
+          "params": { "key": "emailField", "text": "ada@field.test" }
+        },
+        {
+          "id": "submit",
+          "name": "Tap sign in",
+          "action": "ui.tap",
+          "params": { "key": "signInButton" }
+        },
+        {
+          "id": "landed",
+          "name": "Home is visible",
+          "action": "ui.waitFor",
+          "params": { "key": "homeTitle", "visible": true }
+        }
+      ]
+    }
+  ]
+}`;
+---
+
+<LandingLayout
+	title={title}
+	description={description}
+	pathname={pathname}
+	currentNav="/guides/flutter-e2e-testing/"
+	jsonLd={jsonLd}
+	ogImageAlt="Practical guide to Flutter end-to-end testing options"
+>
+	<article class="lp-shell lp-article">
+		<nav aria-label="Breadcrumb">
+			<ol class="lp-crumbs">
+				<li><a href="/">Home</a></li>
+				<li class="lp-crumbs__sep" aria-hidden="true">/</li>
+				<li aria-current="page">Flutter E2E testing</li>
+			</ol>
+		</nav>
+
+		<header class="lp-article__hero">
+			<h1>Flutter end-to-end testing: a practical guide</h1>
+			<p class="lp-article__lede">
+				You do not need one tool for every journey. This guide maps the common
+				options — Flutter’s own <code>integration_test</code>, Patrol, Maestro,
+				Appium, and Fanny Flows — so you can pick (or combine) them with clear
+				eyes.
+			</p>
+		</header>
+
+		<section class="lp-prose">
+			<h2>The options, in plain terms</h2>
+
+			<h3>integration_test</h3>
+			<p>
+				Flutter’s official package for driving the app from a test target in
+				Dart. Strong when developers own the suite and want code, matchers, and
+				the usual <code>flutter test</code> workflow. Weaker when QA needs to
+				edit flows without Dart, or when you must automate system UI.
+			</p>
+
+			<h3>
+				<a href="https://patrol.leancode.co/" target="_blank" rel="noopener noreferrer"
+					>Patrol</a
+				>
+			</h3>
+			<p>
+				Builds on Flutter integration testing and adds native automation (for
+				example permission dialogs) plus tooling such as an MCP server. Choose
+				Patrol when you want Dart tests and need more native reach than plain{' '}
+				<code>integration_test</code>.
+			</p>
+
+			<h3>
+				<a
+					href="https://maestro.mobile.dev/"
+					target="_blank"
+					rel="noopener noreferrer">Maestro</a
+				>
+			</h3>
+			<p>
+				YAML flows that drive the device from outside the app. Framework-agnostic
+				(native, Flutter, React Native, and more), with Studio and optional cloud
+				execution. See{' '}
+				<a href="/compare/maestro/">Fanny Flows vs Maestro</a>.
+			</p>
+
+			<h3>
+				<a href="https://appium.io/" target="_blank" rel="noopener noreferrer"
+					>Appium</a
+				>
+			</h3>
+			<p>
+				WebDriver-style automation with clients in many languages, covering
+				native, hybrid, and mobile web. Fits teams with an existing Appium stack
+				or device-farm pipeline. See{' '}
+				<a href="/compare/appium/">Fanny Flows vs Appium</a>.
+			</p>
+
+			<h3>Fanny Flows</h3>
+			<p>
+				Open-source Flutter library (package <code>fanny</code>). JSON flows run
+				inside the live widget tree on every Flutter platform — Android, iOS,
+				desktop, and <strong>Flutter Web</strong>. AI can help create flows;
+				replay is deterministic — no model, no API keys, no per-step cost.
+				Apache 2.0 and free.
+			</p>
+
+			<div class="lp-callout">
+				<p>
+					<strong>Testing a Flutter Web app? Use the Flutter package.</strong>{' '}
+					Fanny Flows for Flutter (<code>fanny</code>) drives the Flutter widget
+					tree, so Flutter Web is included. Do not install{' '}
+					<a href="/web/">Fanny Web</a> (<code>fannyflows/fanny-web</code>) for
+					Flutter Web — that TypeScript library is only for regular web apps that
+					are <em>not</em> built with Flutter.
+				</p>
+			</div>
+
+			<h2>Comparison table</h2>
+			<div
+				class="lp-table-wrap"
+				tabindex="0"
+				role="region"
+				aria-label="Flutter E2E testing options"
+			>
+				<table class="lp-table">
+					<thead>
+						<tr>
+							<th scope="col"></th>
+							<th scope="col">Fanny Flows</th>
+							<th scope="col">integration_test / Patrol</th>
+							<th scope="col">Maestro</th>
+							<th scope="col">Appium</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">Format</th>
+							<td>JSON</td>
+							<td>Dart</td>
+							<td>YAML</td>
+							<td>Code (client language)</td>
+						</tr>
+						<tr>
+							<th scope="row">Runs</th>
+							<td>Inside Flutter app</td>
+							<td>Flutter test target</td>
+							<td>Outside the app</td>
+							<td>Appium server + driver</td>
+						</tr>
+						<tr>
+							<th scope="row">Who edits easily</th>
+							<td>QA and developers</td>
+							<td>Developers</td>
+							<td>Anyone comfortable with YAML</td>
+							<td>Automation engineers</td>
+						</tr>
+						<tr>
+							<th scope="row">Native / system UI</th>
+							<td>No</td>
+							<td>Patrol yes; integration_test limited</td>
+							<td>Yes</td>
+							<td>Yes</td>
+						</tr>
+						<tr>
+							<th scope="row">Flutter Web</th>
+							<td>Yes — same <code>fanny</code> package</td>
+							<td>Yes (Flutter test / Patrol)</td>
+							<td>Yes (black-box)</td>
+							<td>Yes (via drivers / browser)</td>
+						</tr>
+						<tr>
+							<th scope="row">Non-Flutter web apps</th>
+							<td>
+								No — use <a href="/web/">Fanny Web</a> separately
+							</td>
+							<td>No</td>
+							<td>Yes</td>
+							<td>Yes (mobile web / hybrid)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2>When to use each</h2>
+			<ul>
+				<li>
+					<strong>integration_test</strong> — developer-owned Dart regression on
+					Flutter UI.
+				</li>
+				<li>
+					<strong>Patrol</strong> — same as above, plus native dialogs and
+					Patrol’s tooling.
+				</li>
+				<li>
+					<strong>Maestro</strong> — black-box E2E, multi-app, or multi-framework
+					coverage; optional cloud devices.
+				</li>
+				<li>
+					<strong>Appium</strong> — multi-language automation, native/hybrid
+					breadth, existing WebDriver or device-farm workflows.
+				</li>
+				<li>
+					<strong>Fanny Flows</strong> — shared Flutter UI flows for QA and
+					devs (including Flutter Web), fast in-app replay, optional AI
+					authoring, same JSON in CI.
+				</li>
+			</ul>
+
+			<div class="lp-callout">
+				<p>
+					<strong>Be honest about limits.</strong> Fanny Flows only drives
+					Flutter widgets (on any Flutter platform, including Flutter Web). Keep
+					another tool for OS permissions, notifications, WebViews, and multi-app
+					journeys. Fanny Flows does not provide a device farm.
+				</p>
+			</div>
+
+			<h2>Hands-on: first Fanny Flows test</h2>
+			<p>
+				Real steps from the{' '}
+				<a href="/docs/quickstart/">quick start</a> — not invented APIs.
+			</p>
+
+			<h3>1. Install</h3>
+			<pre><code>flutter pub add fanny</code></pre>
+			<p>
+				Or in <code>pubspec.yaml</code>:
+			</p>
+			<pre><code>{`dependencies:
+  fanny: ^1.10.1`}</code></pre>
+
+			<h3>2. Register UI actions</h3>
+			<pre><code>{`import 'package:fanny/fanny.dart';
+
+void main() {
+  registerFannyUiHandlers(FlowHandlerRegistry.instance);
+  runApp(const MyApp());
+}`}</code></pre>
+
+			<h3>3. Open the runner from a debug menu</h3>
+			<pre><code>{`Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => const FlowRunnerPage(),
+  ),
+);`}</code></pre>
+
+			<h3>4. Add a tiny JSON flow</h3>
+			<p>
+				Save under <code>assets/dev_flows/</code> (list that folder in{' '}
+				<code>pubspec.yaml</code>). Example shaped like the documented sign-in
+				smoke flow:
+			</p>
+			<pre><code>{sampleFlow}</code></pre>
+			<p>
+				Key the widgets you drive (<code>emailField</code>,{' '}
+				<code>signInButton</code>, <code>homeTitle</code>), restart so assets
+				load, open the runner, and press <strong>Run</strong>.
+			</p>
+
+			<h3>5. Next steps</h3>
+			<ul>
+				<li>
+					<a href="/docs/recording/">Record a flow</a> in the app
+				</li>
+				<li>
+					<a href="/docs/mcp/">Create flows with fanny_mcp</a>
+				</li>
+				<li>
+					<a href="/docs/ci-gate/">Gate CI</a> with the same JSON
+				</li>
+				<li>
+					<a href="/demo/">Try the live demo</a>
+				</li>
+			</ul>
+
+			<h2>FAQ</h2>
+			<div class="lp-faq">
+				{
+					faqs.map((faq) => (
+						<details>
+							<summary>{faq.question}</summary>
+							<p>{faq.answer}</p>
+						</details>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="lp-article-cta" aria-labelledby="guide-cta">
+			<h2 id="guide-cta">Ship a Flutter flow this afternoon</h2>
+			<p>
+				Docs, demo, and source — all free under Apache 2.0.
+			</p>
+			<div class="lp-cta-row">
+				<a class="lp-btn lp-btn--primary" href="/docs/quickstart/">Quick start</a>
+				<a class="lp-btn lp-btn--ghost" href="/demo/">Demo</a>
+				<a
+					class="lp-btn lp-btn--ghost"
+					href="https://github.com/fannyflows/fanny"
+					target="_blank"
+					rel="noopener noreferrer">GitHub</a
+				>
+				<a class="lp-btn lp-btn--ghost" href="/compare/">Compare tools</a>
+			</div>
+		</section>
+	</article>
+</LandingLayout>
