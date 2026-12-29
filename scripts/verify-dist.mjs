@@ -149,6 +149,19 @@ if (fs.existsSync(landingPath)) {
 		) {
 			errors.push('/web/ missing Flutter Web vs Fanny Web guidance');
 		}
+		if (
+			!web.includes(
+				'Fanny writes and shows your flows inside the app; Playwright runs them in CI.',
+			)
+		) {
+			errors.push('/web/ missing Playwright companion line');
+		}
+		if (
+			!web.includes('runFannyFlow') ||
+			!web.includes('fanny-web/playwright')
+		) {
+			errors.push('/web/ missing runFannyFlow / fanny-web/playwright example');
+		}
 		if (!web.includes('Field desk') || !web.includes('/demo/web/')) {
 			errors.push('/web/ missing Field desk demo description');
 		}

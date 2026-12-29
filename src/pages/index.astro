@@ -116,16 +116,23 @@ const faqItems: FaqItem[] = [
 	{
 		question: 'What is Fanny Web, and is it the same as Fanny Flows?',
 		answerHtml:
-			'<p><strong>No.</strong> <a href="/web/">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet (install from git). It is not required for Flutter Web — use the Flutter package <code>fanny</code> there. Overview: <a href="/web/">/web/</a>. Try the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
+			'<p><strong>No.</strong> <a href="/web/">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It is Playwright’s companion — Fanny writes and shows your flows inside the app; Playwright runs them in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web — use the Flutter package <code>fanny</code> there. Overview: <a href="/web/">/web/</a>. Try the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
 		answerText:
-			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet (install from git). It is not required for Flutter Web — use the Flutter package fanny there. Overview: /web/. Try the Fanny Web Field desk demo at /demo/web/.',
+			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It is Playwright’s companion — Fanny writes and shows your flows inside the app; Playwright runs them in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web — use the Flutter package fanny there. Overview: /web/. Try the Fanny Web Field desk demo at /demo/web/.',
+	},
+	{
+		question: 'Does Fanny Web replace Playwright?',
+		answerHtml:
+			'<p><strong>No.</strong> Fanny Web is Playwright’s companion, not a competitor. Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression — Playwright does that. Use <code>runFannyFlow</code> from <code>fanny-web/playwright</code> inside a Playwright test. See <a href="/web/#playwright">/web/</a>.</p>',
+		answerText:
+			'No. Fanny Web is Playwright’s companion, not a competitor. Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression — Playwright does that. Use runFannyFlow from fanny-web/playwright inside a Playwright test. See /web/#playwright.',
 	},
 	{
 		question: 'How do Fanny Flows tests run in CI?',
 		answerHtml:
-			'<p>With the Flutter package, you can run flows as widget tests with <code>flutter test</code> (no device), or use <code>fanny_ci</code> on a running build. A failed step fails the run. Fanny Flows exports JSON, JUnit, and Cucumber reports.</p>',
+			'<p>With the Flutter package, you can run flows as widget tests with <code>flutter test</code> (no device), or use <code>fanny_ci</code> on a running build. A failed step fails the run. Fanny Flows exports JSON, JUnit, and Cucumber reports. For non-Flutter web apps, Fanny Web pairs with Playwright: call <code>runFannyFlow</code> from <code>fanny-web/playwright</code> in your Playwright tests.</p>',
 		answerText:
-			'With the Flutter package, you can run flows as widget tests with flutter test (no device), or use fanny_ci on a running build. A failed step fails the run. Fanny Flows exports JSON, JUnit, and Cucumber reports.',
+			'With the Flutter package, you can run flows as widget tests with flutter test (no device), or use fanny_ci on a running build. A failed step fails the run. Fanny Flows exports JSON, JUnit, and Cucumber reports. For non-Flutter web apps, Fanny Web pairs with Playwright: call runFannyFlow from fanny-web/playwright in your Playwright tests.',
 	},
 	{
 		question: 'Does Fanny Flows automatically fix broken tests?',
@@ -229,7 +236,7 @@ const jsonLd = {
 			alternateName: ['fanny-web', 'Fanny Flows for the web'],
 			url: `${site}/web/`,
 			description:
-				'Early-stage TypeScript library in the Fanny Flows family that runs Flow Format 1.0 UI flows inside regular (non-Flutter) web apps on the real DOM. MIT licensed; not yet published on npm.',
+				'Early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. Playwright’s companion: Fanny writes and shows your flows inside the app; Playwright runs them in CI. MIT licensed; not yet published on npm.',
 			applicationCategory: 'DeveloperApplication',
 			programmingLanguage: 'TypeScript',
 			license: 'https://opensource.org/licenses/MIT',
@@ -494,11 +501,13 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<p class="lp-which__a">Fanny Web</p>
 						<p>
 							Plain JavaScript, React, Vue, and similar. TypeScript library
-							<code>fanny-web</code> — not for Flutter Web apps. The live
-							demo is Field desk: same amber theme, navigation, and
-							screens as Flutter; dark mode, Follow pace, same 22
-							flow catalogs; Host catalog switch; <code>ui.screenshot</code>
-							works so <code>guided_tour</code> passes.
+							<code>fanny-web</code> — Playwright’s companion, not for Flutter
+							Web apps. Fanny writes and shows your flows inside the app;
+							Playwright runs them in CI. The live demo is Field desk: same
+							amber theme, navigation, and screens as Flutter; dark mode,
+							Follow pace, same 22 flow catalogs; Host catalog switch;{' '}
+							<code>ui.screenshot</code> works so <code>guided_tour</code>{' '}
+							passes.
 						</p>
 						<p class="lp-inline-links">
 							<a href="/web/">Fanny Web overview</a>
@@ -877,7 +886,9 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<p>
 						<strong>Fanny Web</strong> is Fanny Flows for the web — a separate
 						project. It is not the Flutter package, and you do not need it for
-						Flutter Web. The <a href="/demo/">Flutter live demo</a> is a Flutter
+						Flutter Web. It is Playwright’s companion, not its competitor:
+						Fanny writes and shows your flows inside the app; Playwright runs
+						them in CI. The <a href="/demo/">Flutter live demo</a> is a Flutter
 						app running on Flutter Web. The
 						<a href="/demo/web/">Fanny Web demo</a> is Field desk, the
 						Flutter example ported to the web for that TypeScript library
@@ -898,11 +909,17 @@ const jsonLdString = JSON.stringify(jsonLd);
 							rel="noopener noreferrer">fanny-web</a
 						>) is an early-stage TypeScript library (MIT) for regular web apps that
 						are <em>not</em> built with Flutter. It runs Flow Format 1.0 flows
-						inside the web app on the real DOM — no external process, browser
-						extension, or driven browser. Install from git; it is not published
-						on npm yet.
+						inside the web app on the real DOM — and hands the same JSON to
+						Playwright for CI via <code>fanny-web/playwright</code>. Install from
+						the GitHub repo for now; the npm package is coming soon.
 					</p>
 					<ul class="lp-define">
+						<li>
+							<strong>Playwright’s companion.</strong> Fanny shows flows live in
+							the app; Playwright runs them in CI. Fanny Web has no CI runner of
+							its own, no browser grid, and no visual regression — Playwright
+							does that.
+						</li>
 						<li>
 							<strong>Same format, different runtime.</strong> Shares Flow Format
 							1.0 with Fanny Flows for Flutter. Features such as{' '}
@@ -914,12 +931,6 @@ const jsonLdString = JSON.stringify(jsonLd);
 							<code>createDomDriver</code>) to run portable <code>ui.*</code>{' '}
 							actions on the page. Register app actions with{' '}
 							<code>registerAction</code>.
-						</li>
-						<li>
-							<strong>Safe by design.</strong> Enable it only behind a
-							development or feature flag. Actions marked <code>mutates</code>{' '}
-							can ask for confirmation. Password field values are masked in
-							results and hooks.
 						</li>
 					</ul>
 					<div class="lp-cta-row">

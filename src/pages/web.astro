@@ -5,13 +5,26 @@ const site = 'https://fannyflows.dev';
 const pageUrl = `${site}/web/`;
 const title = 'Fanny Web — Fanny Flows for the Web';
 const description =
-	'Fanny Web is Fanny Flows for the web: deterministic JSON UI flows inside your web app on the real DOM — no LLM, no API keys, no driven browser. MIT, early stage.';
+	'Fanny Web is Playwright’s companion for non-Flutter web apps: write and show JSON UI flows inside the app; Playwright runs them in CI. MIT, early stage.';
 const ogImage = `${site}/images/fanny-og.png`;
 const ogImageAlt =
 	'Fanny Web — Fanny Flows for non-Flutter web apps';
 
 const entityDefinition =
-	'Fanny Web is an early-stage TypeScript library in the Fanny Flows family that runs Flow Format 1.0 UI flows inside regular (non-Flutter) web apps on the real DOM.';
+	'Fanny Web is an early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. It is Playwright’s companion: Fanny writes and shows your flows inside the app; Playwright runs them in CI. MIT licensed; not yet published on npm.';
+
+const playwrightExample = `import { test, expect } from '@playwright/test';
+import { runFannyFlow } from 'fanny-web/playwright';
+import catalog from './flows.json';
+
+test('checkout', async ({ page }) => {
+  await page.goto('/login');
+  const run = await runFannyFlow(page, 'checkout', {
+    catalog,
+    pace: 'fast',
+  });
+  expect(run.result.status).toBe('pass');
+});`;
 
 const jsonLd = {
 	'@context': 'https://schema.org',
@@ -186,15 +199,17 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<div class="lp-hero__copy">
 					<span class="lp-pill">
 						<span class="lp-pill__dot" aria-hidden="true"></span>
-						TypeScript · MIT · Flow Format 1.0 · Early stage
+						TypeScript · MIT · Flow Format 1.0 · Playwright companion
 					</span>
 					<h1>Fanny Web</h1>
 					<p class="lp-hero__sub">
 						Deterministic JSON UI flows inside web apps that are not built with
-						Flutter — on the real DOM. Same result every run. No LLM deciding
-						each step, no API keys, no per-step cost.
+						Flutter — on the real DOM. Fanny Web is Playwright’s companion, not
+						its competitor.
 					</p>
-					<p class="lp-hero__motto">Write flows once. Replay them for free.</p>
+					<p class="lp-hero__motto">
+						Fanny writes and shows your flows inside the app; Playwright runs them in CI.
+					</p>
 					<div class="lp-cta-row">
 						<a class="lp-btn lp-btn--primary" href="/demo/web/">Try the Field desk demo</a>
 						<a
@@ -249,11 +264,54 @@ const jsonLdString = JSON.stringify(jsonLd);
 						model, keys, or per-step spend.
 					</li>
 					<li>
-						<strong>Not an in-page AI agent.</strong> Agents that ask a model
-						what to do next are a different idea. Fanny Web executes the steps
-						you saved.
+						<strong>Playwright’s companion.</strong> Fanny shows the flow live
+						in the app. Playwright runs the same JSON in CI. Fanny Web has no CI
+						runner of its own, no browser grid, and no visual regression —
+						Playwright does that.
 					</li>
 				</ul>
+			</section>
+
+			<section class="lp-shell lp-section" id="playwright">
+				<div class="lp-section__head">
+					<h2>Fanny writes. Playwright runs.</h2>
+					<p>
+						Import <code>fanny-web/playwright</code> in your Playwright tests.
+						Call <code>runFannyFlow(page, flow)</code> (or{' '}
+						<code>runFannyCatalog</code> / <code>loadFannyCatalog</code>) and get
+						the same JSON and JUnit reports as the in-app runner.
+					</p>
+				</div>
+				<pre class="lp-code-sample"><code>{playwrightExample}</code></pre>
+				<p class="lp-hero__note">
+					Install Fanny Web from the
+					<a
+						href="https://github.com/fannyflows/fanny-web"
+						target="_blank"
+						rel="noopener noreferrer"> GitHub repo</a
+					>{' '}
+					for now — the npm package is coming soon. Playwright stays an optional
+					peer dependency (<code>npm install -D playwright</code>).
+				</p>
+			</section>
+
+			<section class="lp-shell lp-section" id="shared-flows">
+				<div class="lp-section__head">
+					<h2>Same flows as the Flutter demo</h2>
+					<p>
+						The Fanny Web Field desk demo and the Flutter Field desk demo use
+						the same flow files from{' '}
+						<a
+							href="https://github.com/fannyflows/demo-flows"
+							target="_blank"
+							rel="noopener noreferrer">fannyflows/demo-flows</a
+						>{' '}
+						<code>v1.0.0</code>, served at{' '}
+						<a href="/flows/field-desk/v1/index.json"
+							>https://fannyflows.dev/flows/field-desk/v1/index.json</a
+						>. One catalog, two runtimes.
+					</p>
+				</div>
 			</section>
 
 			<section class="lp-shell lp-section" id="format">
@@ -319,13 +377,13 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<div class="lp-web-card">
 					<p>
 						<strong>Honest status:</strong> Fanny Web is early stage. It is MIT
-						licensed and not on npm yet — install from git as the
+						licensed and not on npm yet — install from the
 						<a
 							href="https://github.com/fannyflows/fanny-web"
 							target="_blank"
-							rel="noopener noreferrer"> README</a
-						>{' '}
-						describes.
+							rel="noopener noreferrer"> GitHub repo</a
+						>; the npm package is coming soon. It does not replace Playwright’s
+						grid, reporters, or visual tools — it feeds them Format 1.0 flows.
 					</p>
 					<div class="lp-cta-row">
 						<a class="lp-btn lp-btn--primary" href="/demo/web/">Open Field desk demo</a>
@@ -472,5 +530,39 @@ const jsonLdString = JSON.stringify(jsonLd);
 		border-radius: calc(var(--lp-radius) + 2px);
 		border: 1px solid var(--lp-border);
 		background: var(--lp-surface);
+	}
+
+	.lp-code-sample {
+		margin: 0;
+		padding: 1.1rem 1.2rem;
+		overflow-x: auto;
+		border-radius: calc(var(--lp-radius) + 2px);
+		border: 1px solid var(--lp-border);
+		background: var(--lp-surface);
+		font-family: var(--lp-mono);
+		font-size: 0.82rem;
+		line-height: 1.45;
+		color: var(--lp-text);
+	}
+
+	.lp-code-sample code {
+		font-family: inherit;
+		white-space: pre;
+	}
+
+	#playwright .lp-hero__note,
+	#shared-flows a {
+		color: var(--lp-accent-strong);
+		font-weight: 600;
+	}
+
+	#playwright .lp-hero__note {
+		font-weight: 400;
+		color: var(--lp-muted);
+	}
+
+	#playwright .lp-hero__note a,
+	#shared-flows a:hover {
+		text-decoration: underline;
 	}
 </style>
