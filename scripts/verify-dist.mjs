@@ -168,9 +168,18 @@ if (fs.existsSync(landingPath)) {
 		}
 		if (
 			!web.includes('runFannyFlow') ||
-			!web.includes('fanny-web/playwright')
+			!web.includes('@fannyflows/web/playwright')
 		) {
-			errors.push('/web/ missing runFannyFlow / fanny-web/playwright example');
+			errors.push(
+				'/web/ missing runFannyFlow / @fannyflows/web/playwright example',
+			);
+		}
+		if (
+			!web.includes(
+				'npm install git+https://github.com/fannyflows/fanny-web.git',
+			)
+		) {
+			errors.push('/web/ missing GitHub install command for @fannyflows/web');
 		}
 		if (!web.includes('Field desk') || !web.includes('/demo/web/')) {
 			errors.push('/web/ missing Field desk demo description');

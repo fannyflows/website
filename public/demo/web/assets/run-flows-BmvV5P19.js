@@ -1,4 +1,4 @@
-import{f as P,r as C,s as g,a as H,b as $,c as I,d as v,h,i as M}from"./index-m2vPNLRH.js";import{c as R}from"./screenshot-DhxiRDVw.js";import{c as q,a as T}from"./hud-BsC2hFFS.js";function x(e){const a=document.createElement("div");return a.className="fanny-prompt",a.dataset.testid="fannyPrompt",a.innerHTML=e,document.body.append(a),a}function A(e){return new Promise(a=>{var c,l,u;const s=((c=e.title)==null?void 0:c.trim())||"Fanny",n=x(`
+import{f as P,r as C,s as g,a as H,b as $,c as I,d as v,h,i as M}from"./index-DiLbwn33.js";import{c as R}from"./screenshot-DhxiRDVw.js";import{c as q,a as T}from"./hud-BsTmJTwJ.js";function x(e){const a=document.createElement("div");return a.className="fanny-prompt",a.dataset.testid="fannyPrompt",a.innerHTML=e,document.body.append(a),a}function A(e){return new Promise(a=>{var c,l,u;const s=((c=e.title)==null?void 0:c.trim())||"Fanny",n=x(`
       <div class="fanny-prompt-card" role="dialog" aria-modal="true">
         <h2>${p(s)}</h2>
         <p>${p(e.message)}</p>

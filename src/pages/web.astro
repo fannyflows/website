@@ -14,7 +14,7 @@ const entityDefinition =
 	'Fanny Web is an early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. It runs real UI flows inside the app with a HUD and Follow / Fast / Demo paces for live product demos and guided QA; Playwright runs the same flows in CI. MIT licensed; not yet published on npm.';
 
 const playwrightExample = `import { test, expect } from '@playwright/test';
-import { runFannyFlow } from 'fanny-web/playwright';
+import { runFannyFlow } from '@fannyflows/web/playwright';
 import catalog from './flows.json';
 
 test('checkout', async ({ page }) => {
@@ -91,7 +91,7 @@ const jsonLd = {
 	'@type': 'SoftwareSourceCode',
 	'@id': `${site}/web/#software`,
 	name: 'Fanny Web',
-	alternateName: ['fanny-web', 'Fanny Flows for the web'],
+	alternateName: ['@fannyflows/web', 'fanny-web', 'Fanny Flows for the web'],
 	url: pageUrl,
 	description: entityDefinition,
 	image: ogImage,
@@ -488,11 +488,12 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<h2>AI agents can drive the app via MCP</h2>
 					<p>
 						Coding agents call the same tool names as Flutter{' '}
-						<code>fanny_mcp</code> through <code>fanny-web-mcp</code> (stdio
-						server in the repo) and the in-page <code>fanny-web/mcp-bridge</code
-						>. They can list the flow catalog, run flows, and inspect the live
-						DOM, behind a development flag. The MCP server is not on npm yet;
-						run it from a clone.
+						<code>fanny_mcp</code> through <code>@fannyflows/mcp</code> (stdio
+						server; CLI <code>npx @fannyflows/mcp</code>) and the in-page{' '}
+						<code>@fannyflows/web/mcp-bridge</code>. They can list the flow
+						catalog, run flows, and inspect the live DOM, behind a development
+						flag. The MCP package is not on npm yet; install from GitHub or run
+						it from a clone.
 					</p>
 				</div>
 			</section>
@@ -507,8 +508,8 @@ const jsonLdString = JSON.stringify(jsonLd);
 						visual regression. Playwright does that.
 					</p>
 					<p>
-						Import <code>fanny-web/playwright</code> in your Playwright tests.
-						Call <code>runFannyFlow(page, flow)</code> (or{' '}
+						Import <code>@fannyflows/web/playwright</code> in your Playwright
+						tests. Call <code>runFannyFlow(page, flow)</code> (or{' '}
 						<code>runFannyCatalog</code> / <code>loadFannyCatalog</code>) and get
 						the same JSON and JUnit reports as the in-app runner. For Cucumber
 						Messages NDJSON, use <strong>Export Cucumber</strong> in the Run All
@@ -517,14 +518,10 @@ const jsonLdString = JSON.stringify(jsonLd);
 				</div>
 				<pre class="lp-code-sample"><code>{playwrightExample}</code></pre>
 				<p class="lp-hero__note">
-					Install Fanny Web from the{' '}
-					<a
-						href="https://github.com/fannyflows/fanny-web"
-						target="_blank"
-						rel="noopener noreferrer">GitHub repo</a
-					>{' '}
-					for now. The npm package is coming soon. Playwright stays an optional
-					peer dependency (<code>npm install -D playwright</code>).
+					<code>@fannyflows/web</code> is not on npm yet. Install from GitHub:{' '}
+					<code>npm install git+https://github.com/fannyflows/fanny-web.git</code
+					>. Playwright stays an optional peer dependency (
+					<code>npm install -D playwright</code>).
 				</p>
 			</section>
 
@@ -592,14 +589,13 @@ const jsonLdString = JSON.stringify(jsonLd);
 			<section class="lp-shell lp-section" id="early">
 				<div class="lp-web-card">
 					<p>
-						<strong>Honest status:</strong> Fanny Web is early stage. It is MIT
-						licensed and not on npm yet. Install from the{' '}
-						<a
-							href="https://github.com/fannyflows/fanny-web"
-							target="_blank"
-							rel="noopener noreferrer">GitHub repo</a
-						>; the npm package is coming soon. It does not replace Playwright’s
-						grid, reporters, or visual tools; it feeds them Format 1.0 flows.
+						<strong>Honest status:</strong> Fanny Web (<code>@fannyflows/web</code
+						>) is early stage. It is MIT licensed and not on npm yet. Install
+						from GitHub:{' '}
+						<code
+							>npm install git+https://github.com/fannyflows/fanny-web.git</code
+						>. It does not replace Playwright’s grid, reporters, or visual
+						tools; it feeds them Format 1.0 flows.
 					</p>
 					<div class="lp-cta-row">
 						<a class="lp-btn lp-btn--primary" href="/demo/web/">Open Field desk demo</a>

@@ -27,7 +27,7 @@ const faqs: FaqItem[] = [
 	{
 		question: 'Does Fanny Flows work on Flutter Web?',
 		answer:
-			'Yes. Fanny Flows for Flutter (package fanny) runs on every Flutter platform listed on pub.dev, including Flutter Web, because it drives the Flutter widget tree. Fanny Web (fannyflows/fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. Do not use it for Flutter Web. For those apps, lead with live demos inside the app; Playwright runs the same flows in CI.',
+			'Yes. Fanny Flows for Flutter (package fanny) runs on every Flutter platform listed on pub.dev, including Flutter Web, because it drives the Flutter widget tree. Fanny Web (@fannyflows/web) is a separate TypeScript library for regular web apps that are not built with Flutter. Do not use it for Flutter Web. For those apps, lead with live demos inside the app; Playwright runs the same flows in CI. Not on npm yet; install from GitHub.',
 	},
 	{
 		question: 'Where should I start?',
@@ -145,7 +145,7 @@ const cards = [
 				</p>
 				<p>
 					<strong>Non-Flutter web app?</strong>{' '}
-					<a href="/web/">Fanny Web</a> (<code>fannyflows/fanny-web</code>) is a
+					<a href="/web/">Fanny Web</a> (<code>@fannyflows/web</code>) is a
 					separate TypeScript library for regular web apps that are{' '}
 					<em>not</em> built with Flutter. Live demos and guided QA inside the
 					app; Playwright runs the same flows in CI. The{' '}

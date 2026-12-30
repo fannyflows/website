@@ -183,7 +183,7 @@ const jsonLd = {
 			'@type': 'SoftwareApplication',
 			'@id': `${site}/#fanny-web`,
 			name: 'Fanny Web',
-			alternateName: ['fanny-web', 'Fanny Flows for the web'],
+			alternateName: ['@fannyflows/web', 'fanny-web', 'Fanny Flows for the web'],
 			url: `${site}/web/`,
 			description:
 				'Early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. Runs real UI flows inside the app for live demos and guided QA; Playwright runs the same flows in CI. MIT licensed; not yet published on npm.',
@@ -532,7 +532,10 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<h3>Fanny Web</h3>
 						<p>
 							For non-Flutter web apps (plain JavaScript, React, Vue, and similar).
-							Live demos in the real app; Playwright for CI. Overview on{' '}
+							Package <code>@fannyflows/web</code> (not on npm yet;{' '}
+							<code
+								>npm install git+https://github.com/fannyflows/fanny-web.git</code
+							>). Live demos in the real app; Playwright for CI. Overview on{' '}
 							<a href="/web/">/web/</a>, try the{' '}
 							<a href="/demo/web/">Field desk</a> demo.
 						</p>

@@ -461,7 +461,7 @@ Fanny Flows drives Flutter widgets (including Flutter Web). It does not control 
 
 Flutter or web? If the app is built with Flutter (mobile, desktop, or Flutter Web), use Fanny Flows for Flutter: \`flutter pub add fanny\`. If the web app is not built with Flutter (plain JavaScript, React, Vue, and similar), use Fanny Web. Do not use Fanny Web for a Flutter Web app.
 
-Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library for regular non-Flutter web apps. It runs real UI flows inside the app for live demos and guided QA. Playwright runs the same flows in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression. Use runFannyFlow from fanny-web/playwright inside a Playwright test. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). Flutter live demo: https://fannyflows.dev/demo/ ; Fanny Web Field desk demo: https://fannyflows.dev/demo/web/ ; Overview: https://fannyflows.dev/web/
+Fanny Web (https://fannyflows.dev/web/) is a separate TypeScript library (@fannyflows/web) for regular non-Flutter web apps. It runs real UI flows inside the app for live demos and guided QA. Playwright runs the same flows in CI via @fannyflows/web/playwright. Fanny Web has no CI runner of its own, no browser grid, and no visual regression. It shares Flow Format 1.0 only. It is early stage, MIT licensed, and not published on npm yet (npm install git+https://github.com/fannyflows/fanny-web.git). MCP is @fannyflows/mcp (npx @fannyflows/mcp; not on npm yet). Flutter live demo: https://fannyflows.dev/demo/ ; Fanny Web Field desk demo: https://fannyflows.dev/demo/web/ ; Overview: https://fannyflows.dev/web/
 
 ## Getting started
 
@@ -501,7 +501,7 @@ Fanny Flows for Flutter (\`fanny\`) works on every Flutter platform including Fl
 - [fanny_mcp on pub.dev](https://pub.dev/packages/fanny_mcp)
 - [Source code](https://github.com/fannyflows/fanny)
 - [Fanny Web](${SITE}/web/): Separate web SDK for non-Flutter web apps; live demos inside the real app; Playwright companion for CI; MIT; early development; install from GitHub (npm coming soon).
-- [fanny-web on GitHub](https://github.com/fannyflows/fanny-web): Source for the non-Flutter web SDK.
+- [@fannyflows/web on GitHub](https://github.com/fannyflows/fanny-web): Source for the non-Flutter web SDK (not on npm yet; npm install git+https://github.com/fannyflows/fanny-web.git).
 - [Fanny Web demo](${SITE}/demo/web/): Field desk live demo of Fanny Web (web apps not built with Flutter).
 - [Demo mode](${SITE}/docs/demo-mode/): Polished live walkthroughs with narration (Flutter).
 
