@@ -1,0 +1,110 @@
+# Build fannyflows.dev and optionally deploy to Cloudflare Pages.
+#
+# Production deploy runs only when the repository variable
+# DEPLOY_PRODUCTION == 'true'. Until then the job builds, verifies, and
+# uploads the site as an artifact.
+#
+# Required repository secrets when DEPLOY_PRODUCTION is true:
+#   CLOUDFLARE_API_TOKEN   — Cloudflare API token with Pages edit permission
+#   CLOUDFLARE_ACCOUNT_ID  — Cloudflare account ID
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [docs-updated]
+  schedule:
+    # Refresh docs from fanny main once a day.
+    - cron: '17 6 * * *'
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_PRODUCTION: ${{ vars.DEPLOY_PRODUCTION }}
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Read pinned demo SHAs
+        id: pins
+        run: |
+          echo "fanny=$(node -p "require('./sources.json').fanny.sha")" >> "$GITHUB_OUTPUT"
+          echo "fanny_web=$(node -p "require('./sources.json')['fanny-web'].sha")" >> "$GITHUB_OUTPUT"
+          echo "node_major=$(node -p "process.versions.node.split('.')[0]")" >> "$GITHUB_OUTPUT"
+
+      - name: Flutter framework revision
+        id: flutter
+        run: |
+          echo "revision=$(flutter --version --machine | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).frameworkRevision.slice(0,12)")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache demo builds
+        uses: actions/cache@v4
+        with:
+          path: .vendor/cache
+          key: demos-${{ runner.os }}-web-${{ steps.pins.outputs.fanny_web }}-node${{ steps.pins.outputs.node_major }}-flutter-${{ steps.pins.outputs.fanny }}-${{ steps.flutter.outputs.revision }}
+          restore-keys: |
+            demos-${{ runner.os }}-web-${{ steps.pins.outputs.fanny_web }}-node${{ steps.pins.outputs.node_major }}-
+            demos-${{ runner.os }}-
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build Fanny Web demo into public/demo/web
+        run: node scripts/build-web-demo.mjs
+
+      - name: Build Astro Starlight site
+        run: npm run build
+
+      - name: Build Flutter Web demo into dist/demo
+        run: node scripts/build-flutter-demo.mjs
+
+      - name: Verify dist
+        run: npm run verify
+
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+          if-no-files-found: error
+
+      - name: Require Cloudflare credentials for production
+        if: ${{ env.DEPLOY_PRODUCTION == 'true' && (env.HAS_CF_TOKEN != 'true' || env.HAS_CF_ACCOUNT != 'true') }}
+        run: |
+          echo "DEPLOY_PRODUCTION is true but CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing."
+          exit 1
+
+      - name: Deploy to Cloudflare Pages
+        if: ${{ env.DEPLOY_PRODUCTION == 'true' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=fannyflows --branch=main
+
+      - name: Skip production deploy
+        if: ${{ env.DEPLOY_PRODUCTION != 'true' }}
+        run: |
+          echo "DEPLOY_PRODUCTION is not 'true'; built and verified the site; skipping Cloudflare Pages deploy."

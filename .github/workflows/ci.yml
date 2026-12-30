@@ -1,0 +1,66 @@
+# Build and verify the Astro site on every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Read pinned demo SHAs
+        id: pins
+        run: |
+          echo "fanny=$(node -p "require('./sources.json').fanny.sha")" >> "$GITHUB_OUTPUT"
+          echo "fanny_web=$(node -p "require('./sources.json')['fanny-web'].sha")" >> "$GITHUB_OUTPUT"
+          echo "node_major=$(node -p "process.versions.node.split('.')[0]")" >> "$GITHUB_OUTPUT"
+
+      - name: Flutter framework revision
+        id: flutter
+        run: |
+          echo "revision=$(flutter --version --machine | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).frameworkRevision.slice(0,12)")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Fanny Web demo build
+        uses: actions/cache@v4
+        with:
+          path: .vendor/cache
+          key: demos-${{ runner.os }}-web-${{ steps.pins.outputs.fanny_web }}-node${{ steps.pins.outputs.node_major }}-flutter-${{ steps.pins.outputs.fanny }}-${{ steps.flutter.outputs.revision }}
+          restore-keys: |
+            demos-${{ runner.os }}-web-${{ steps.pins.outputs.fanny_web }}-node${{ steps.pins.outputs.node_major }}-
+            demos-${{ runner.os }}-
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build Fanny Web demo into public/demo/web
+        run: node scripts/build-web-demo.mjs
+
+      - name: Build Astro Starlight site
+        run: npm run build
+
+      - name: Build Flutter Web demo into dist/demo
+        run: node scripts/build-flutter-demo.mjs
+
+      - name: Verify dist
+        run: npm run verify

@@ -6,13 +6,20 @@ dist/
 # dependencies
 node_modules/
 
-# synced from ../doc and ../spec (source of truth stays in the repo root)
+# fetched Fanny doc/spec, demo build cache, and build metadata
+.vendor/
+
+# Fanny Web demo built from the SHA in sources.json (not committed)
+public/demo/web/
+
+# synced from Fanny doc/ and spec/ at build time (not committed)
 src/content/docs/docs/
 src/content/docs/spec/
 public/images/
 public/schema/
 public/llms.txt
 public/llms-full.txt
+public/build-sources.json
 src/assets/fanny-mark.png
 
 # logs

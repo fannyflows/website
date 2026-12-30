@@ -1,0 +1,16 @@
+{
+  "fanny": {
+    "repo": "https://github.com/fannyflows/fanny",
+    "sha": "8bb921e1c2c4360ed3367f649729131066161895",
+    "path": "example",
+    "build": "flutter build web --release --base-href /demo/ --pwa-strategy=none"
+  },
+  "fanny-web": {
+    "repo": "https://github.com/fannyflows/fanny-web",
+    "sha": "78d0ed01367e51aae13296dcf02fa4ce4ddf92f7",
+    "path": "examples/vanilla",
+    "build": "npm run build:demo",
+    "output": "examples/vanilla/dist-demo",
+    "check": "node scripts/check-demo-build.mjs"
+  }
+}

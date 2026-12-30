@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 /**
- * Post-build checks for the Starlight output under website/dist.
+ * Post-build checks for the Starlight output under dist/.
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+	PUBLISHED_SCHEMA_ID,
+	vendorRoot,
+	websiteRoot,
+} from './lib/fanny-sources.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(__dirname, '../dist');
@@ -25,9 +30,12 @@ const requiredFiles = [
 	'spec/inventory/index.html',
 	'spec/changelog/index.html',
 	'schema/1.0.json',
+	'build-sources.json',
 	// Fanny Web overview page
 	'web/index.html',
-	// Fanny Web static demo (from website/public/demo/web/)
+	// Flutter Web demo (merged after flutter build)
+	'demo/index.html',
+	// Fanny Web static demo (from public/demo/web/)
 	'demo/web/index.html',
 	// Comparison hub + tool pages + Flutter E2E guide
 	'compare/index.html',
@@ -66,9 +74,9 @@ function walkHtml(dir, out = []) {
 	return out;
 }
 
-// /demo/ (Flutter) is only bundled in deploy; /demo/web/ ships with Astro.
+// Page links under docs/spec plus the Fanny Web demo shell.
 const hrefRe =
-	/(?:href|src)=["'](\/docs\/[^"'#?]+|\/spec\/[^"'#?]+|\/demo\/web\/[^"'#?]*)["']/gi;
+	/(?:href|src)=["'](\/docs\/[^"'#?]+|\/spec\/[^"'#?]+|\/demo\/web\/?|\/demo\/?)["']/gi;
 const broken = new Set();
 
 for (const htmlFile of walkHtml(dist)) {
@@ -488,8 +496,6 @@ function checkLlmsLinks(fileName) {
 		if (target.endsWith('/')) target = `${target}index.html`;
 		else if (!path.extname(target)) target = `${target}/index.html`;
 		const page = path.join(dist, target.replace(/^\//, ''));
-		// Flutter /demo/ is only bundled in deploy; Fanny Web /demo/web/ ships here.
-		if (match[1] === '/demo/' || match[1] === '/demo') continue;
 		if (!fs.existsSync(page)) {
 			errors.push(`${fileName} broken page link: ${match[0]}`);
 		}
@@ -604,6 +610,95 @@ for (const rel of marketingHtmlRels) {
 	}
 }
 
+// Published schema must match Fanny's spec/schema/1.0.json bytes and $id.
+{
+	const publishedPath = path.join(dist, 'schema/1.0.json');
+	const sourceCandidates = [
+		path.join(vendorRoot, 'spec/schema/1.0.json'),
+		process.env.FANNY_SPEC
+			? path.join(process.env.FANNY_SPEC, 'schema/1.0.json')
+			: null,
+		process.env.FANNY_CHECKOUT
+			? path.join(process.env.FANNY_CHECKOUT, 'spec/schema/1.0.json')
+			: null,
+	].filter(Boolean);
+
+	if (!fs.existsSync(publishedPath)) {
+		errors.push('missing schema/1.0.json');
+	} else {
+		const published = fs.readFileSync(publishedPath);
+		let parsed;
+		try {
+			parsed = JSON.parse(published.toString('utf8'));
+		} catch (err) {
+			errors.push(`schema/1.0.json is not parseable JSON: ${err.message}`);
+			parsed = null;
+		}
+		if (parsed && parsed.$id !== PUBLISHED_SCHEMA_ID) {
+			errors.push(
+				`schema/1.0.json $id must be ${PUBLISHED_SCHEMA_ID}, got ${JSON.stringify(parsed.$id)}`,
+			);
+		}
+		const sourcePath = sourceCandidates.find((p) => fs.existsSync(p));
+		if (!sourcePath) {
+			errors.push(
+				'cannot find Fanny spec/schema/1.0.json under .vendor/fanny or FANNY_* env paths',
+			);
+		} else {
+			const source = fs.readFileSync(sourcePath);
+			if (!published.equals(source)) {
+				errors.push(
+					`schema/1.0.json is not byte-identical to Fanny source at ${sourcePath}`,
+				);
+			}
+		}
+	}
+}
+
+// Landing hero JSON example must match Flow Format 1.0 (ported from fanny tests).
+{
+	const landingSrc = path.join(websiteRoot, 'src/pages/index.astro');
+	const schemaPath = path.join(dist, 'schema/1.0.json');
+	if (!fs.existsSync(landingSrc)) {
+		errors.push('missing src/pages/index.astro');
+	} else if (fs.existsSync(schemaPath)) {
+		const astro = fs.readFileSync(landingSrc, 'utf8');
+		const match = /const signInFlowJson = `([\s\S]*?)`;/.exec(astro);
+		if (!match) {
+			errors.push(
+				'landing src/pages/index.astro must define const signInFlowJson = `…`;',
+			);
+		} else {
+			try {
+				const catalog = JSON.parse(match[1]);
+				const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+				const catalogErrors = validateFlowCatalog(schema, catalog, 'signInFlowJson');
+				for (const e of catalogErrors) errors.push(e);
+			} catch (err) {
+				errors.push(`landing signInFlowJson invalid: ${err.message}`);
+			}
+		}
+	}
+}
+
+// build-sources.json must record resolved SHAs
+{
+	const buildSourcesPath = path.join(dist, 'build-sources.json');
+	if (fs.existsSync(buildSourcesPath)) {
+		try {
+			const meta = JSON.parse(fs.readFileSync(buildSourcesPath, 'utf8'));
+			if (!meta?.demos?.fanny?.sha || !meta?.demos?.['fanny-web']?.sha) {
+				errors.push('build-sources.json missing demo SHAs');
+			}
+			if (meta?.docs?.mode === 'fetch' && !meta?.docs?.sha) {
+				errors.push('build-sources.json missing docs SHA for fetch mode');
+			}
+		} catch (err) {
+			errors.push(`build-sources.json is not parseable: ${err.message}`);
+		}
+	}
+}
+
 if (errors.length) {
 	console.error('verify-dist: FAILED');
 	for (const e of errors) console.error(`  - ${e}`);
@@ -634,3 +729,62 @@ console.log(
 console.log(
 	'  marketing copy: no em dash; no letter glued to http(s) on landing/web/compare/guides/llms',
 );
+console.log(
+	'  schema: byte-identical to Fanny spec/schema/1.0.json; $id https://fannyflows.dev/schema/1.0.json',
+);
+console.log('  landing signInFlowJson matches Flow Format 1.0');
+console.log('  demos: demo/index.html and demo/web/index.html present');
+
+/**
+ * Minimal Flow Format catalog check (required fields + step shape).
+ * @param {Record<string, unknown>} schema
+ * @param {unknown} value
+ * @param {string} label
+ * @returns {string[]}
+ */
+function validateFlowCatalog(schema, value, label) {
+	const out = [];
+	if (!value || typeof value !== 'object' || Array.isArray(value)) {
+		out.push(`${label}: expected an object`);
+		return out;
+	}
+	const required = schema.required || [];
+	for (const key of required) {
+		if (!(key in value)) out.push(`${label}: missing required "${key}"`);
+	}
+	const flows = value.flows;
+	if (!Array.isArray(flows) || !flows.length) {
+		out.push(`${label}: missing non-empty flows[]`);
+		return out;
+	}
+	const flowDef = schema.$defs?.flow;
+	const stepDef = schema.$defs?.step;
+	for (let i = 0; i < flows.length; i += 1) {
+		const flow = flows[i];
+		const flowPath = `${label}.flows[${i}]`;
+		if (!flow || typeof flow !== 'object') {
+			out.push(`${flowPath}: expected an object`);
+			continue;
+		}
+		for (const key of flowDef?.required || []) {
+			if (!(key in flow)) out.push(`${flowPath}: missing required "${key}"`);
+		}
+		const steps = flow.steps;
+		if (!Array.isArray(steps) || !steps.length) {
+			out.push(`${flowPath}: missing non-empty steps[]`);
+			continue;
+		}
+		for (let j = 0; j < steps.length; j += 1) {
+			const step = steps[j];
+			const stepPath = `${flowPath}.steps[${j}]`;
+			if (!step || typeof step !== 'object') {
+				out.push(`${stepPath}: expected an object`);
+				continue;
+			}
+			for (const key of stepDef?.required || []) {
+				if (!(key in step)) out.push(`${stepPath}: missing required "${key}"`);
+			}
+		}
+	}
+	return out;
+}
