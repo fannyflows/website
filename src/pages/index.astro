@@ -392,12 +392,6 @@ const jsonLdString = JSON.stringify(jsonLd);
 								>Quick start</a
 							>
 						</div>
-						<div class="lp-install" role="group" aria-label="Install command">
-							<code id="install-cmd">flutter pub add fanny</code>
-							<button type="button" class="lp-install__copy" id="copy-install">
-								Copy
-							</button>
-						</div>
 					</div>
 				</div>
 
@@ -671,28 +665,6 @@ const jsonLdString = JSON.stringify(jsonLd);
 					const open = menu?.classList.toggle('is-open') ?? false;
 					menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
 					menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-				});
-
-				const copyBtn = document.getElementById('copy-install');
-				const cmd = document.getElementById('install-cmd');
-				copyBtn?.addEventListener('click', async () => {
-					const text = cmd?.textContent?.trim() || 'flutter pub add fanny';
-					try {
-						await navigator.clipboard.writeText(text);
-					} catch {
-						const ta = document.createElement('textarea');
-						ta.value = text;
-						document.body.appendChild(ta);
-						ta.select();
-						document.execCommand('copy');
-						ta.remove();
-					}
-					copyBtn.textContent = 'Copied';
-					copyBtn.classList.add('is-copied');
-					setTimeout(() => {
-						copyBtn.textContent = 'Copy';
-						copyBtn.classList.remove('is-copied');
-					}, 1600);
 				});
 			})();
 		</script>
