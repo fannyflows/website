@@ -1,1 +1,0 @@
-import{d as e,b as t,c as o}from"./index-DzaQ1Sj4.js";function r(){window.fannyPlaywrightHost={resolveL10n:t,reset:e,registerActions:s=>{o(s,{setPace:()=>{},resetToHome:e})}}}export{r as installPlaywrightHost};

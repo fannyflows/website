@@ -159,9 +159,9 @@ const faqItems: FaqItem[] = [
 	{
 		question: 'How do Fanny Flows tests run in CI?',
 		answerHtml:
-			'<p>With the Flutter package, you can run flows as widget tests with <code>flutter test</code> (no device), or use <code>fanny_ci</code> on a running build. A failed step fails the run. Fanny Flows exports JSON, JUnit, and Cucumber reports. For non-Flutter web apps, Fanny Web pairs with Playwright: call <code>runFannyFlow</code> from <code>fanny-web/playwright</code> in your Playwright tests.</p>',
+			'<p>With the Flutter package, you can run flows as widget tests with <code>flutter test</code> (no device), or use <code>fanny_ci</code> on a running build. A failed step fails the run. Both Fanny for Flutter and Fanny for web export JSON, JUnit, and Cucumber Messages NDJSON (on web: <strong>Export Cucumber</strong> in the Run All summary, or <code>toCucumberReport</code>). For non-Flutter web apps, Fanny Web pairs with Playwright: call <code>runFannyFlow</code> from <code>fanny-web/playwright</code> in your Playwright tests.</p>',
 		answerText:
-			'With the Flutter package, you can run flows as widget tests with flutter test (no device), or use fanny_ci on a running build. A failed step fails the run. Fanny Flows exports JSON, JUnit, and Cucumber reports. For non-Flutter web apps, Fanny Web pairs with Playwright: call runFannyFlow from fanny-web/playwright in your Playwright tests.',
+			'With the Flutter package, you can run flows as widget tests with flutter test (no device), or use fanny_ci on a running build. A failed step fails the run. Both Fanny for Flutter and Fanny for web export JSON, JUnit, and Cucumber Messages NDJSON (on web: Export Cucumber in the Run All summary, or toCucumberReport). For non-Flutter web apps, Fanny Web pairs with Playwright: call runFannyFlow from fanny-web/playwright in your Playwright tests.',
 	},
 	{
 		question: 'Does Fanny Flows automatically fix broken tests?',
@@ -618,8 +618,10 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<p class="lp-problems__problem">Slow feedback when a run fails</p>
 						<p class="lp-problems__how">
 							Reports with before/after screenshots and Time Machine on
-							Flutter. Web: JSON and JUnit from the runner and Playwright
-							adapter.
+							Flutter. Web: JSON and JUnit from the in-app runner and the
+							Playwright adapter, plus Cucumber Messages NDJSON from the in-app
+							runner (Export Cucumber in the Run All summary) or the
+							toCucumberReport SDK function. Time Machine stays Flutter-first.
 						</p>
 						<div class="lp-problems__meta">
 							<span class="lp-problems__scope">Flutter · Web partial</span>
@@ -1118,8 +1120,11 @@ const jsonLdString = JSON.stringify(jsonLd);
 						<li>
 							<strong>Same format, different runtime.</strong> Shares Flow Format
 							1.0 with Fanny Flows for Flutter. Features such as{' '}
-							<code>flutter test</code> gates and Cucumber reports belong to the
-							Flutter package; web agents use <code>fanny-web-mcp</code>.
+							<code>flutter test</code> gates belong to the Flutter package; web
+							agents use <code>fanny-web-mcp</code>. Both Fanny for Flutter and
+							Fanny for web export Cucumber Messages NDJSON (on web, use{' '}
+							<strong>Export Cucumber</strong> in the Run All summary, or the{' '}
+							<code>toCucumberReport</code> SDK function).
 						</li>
 					</ul>
 					<div class="lp-cta-row">

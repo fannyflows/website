@@ -433,8 +433,11 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<li>
 						<p class="lp-problems__problem">Opaque failures in CI</p>
 						<p class="lp-problems__how">
-							JSON and JUnit from the Playwright adapter. Full Time Machine
-							and Cucumber screenshots are Flutter-first today.
+							JSON and JUnit from the in-app runner and the Playwright
+							adapter, plus Cucumber Messages NDJSON from the in-app runner
+							(<strong>Export Cucumber</strong> in the Run All summary) or the
+							<code>toCucumberReport</code> SDK function. Full Time Machine
+							stays Flutter-first today.
 						</p>
 						<div class="lp-problems__meta">
 							<span class="lp-problems__scope">Web partial</span>
@@ -507,7 +510,9 @@ const jsonLdString = JSON.stringify(jsonLd);
 						Import <code>fanny-web/playwright</code> in your Playwright tests.
 						Call <code>runFannyFlow(page, flow)</code> (or{' '}
 						<code>runFannyCatalog</code> / <code>loadFannyCatalog</code>) and get
-						the same JSON and JUnit reports as the in-app runner.
+						the same JSON and JUnit reports as the in-app runner. For Cucumber
+						Messages NDJSON, use <strong>Export Cucumber</strong> in the Run All
+						summary or <code>toCucumberReport</code>.
 					</p>
 				</div>
 				<pre class="lp-code-sample"><code>{playwrightExample}</code></pre>
