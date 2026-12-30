@@ -14,9 +14,6 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pipeline } from 'node:stream/promises';
-import { createWriteStream } from 'node:fs';
-import { Readable } from 'node:stream';
 import {
 	cacheDir,
 	cacheHit,
@@ -24,6 +21,7 @@ import {
 	storeBuildInCache,
 } from './lib/demo-cache.mjs';
 import { readSourcesJson, websiteRoot } from './lib/fanny-sources.mjs';
+import { fetchRepoAtSha } from './lib/github-http.mjs';
 
 const distDemo = path.join(websiteRoot, 'dist/demo');
 
@@ -46,28 +44,11 @@ function flutterRevision() {
 }
 
 async function fetchExample(sha) {
-	const url = `https://codeload.github.com/fannyflows/fanny/tar.gz/${sha}`;
-	const res = await fetch(url, {
-		headers: { 'User-Agent': 'fannyflows-website-build' },
-		redirect: 'follow',
-	});
-	if (!res.ok || !res.body) {
-		throw new Error(`GET ${url} → ${res.status} ${res.statusText}`);
-	}
 	const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'fanny-example-'));
-	const archivePath = path.join(tmpRoot, 'fanny.tar.gz');
-	const extractRoot = path.join(tmpRoot, 'extract');
-	fs.mkdirSync(extractRoot);
-	await pipeline(Readable.fromWeb(res.body), createWriteStream(archivePath));
-	execFileSync('tar', ['-xzf', archivePath, '-C', extractRoot], {
-		stdio: ['ignore', 'pipe', 'pipe'],
-	});
-	const top = fs.readdirSync(extractRoot);
-	if (top.length !== 1) {
-		throw new Error(`unexpected archive layout: ${top.join(', ')}`);
-	}
-	const example = path.join(extractRoot, top[0], 'example');
+	await fetchRepoAtSha('fannyflows/fanny', sha, tmpRoot);
+	const example = path.join(tmpRoot, 'example');
 	if (!fs.existsSync(example)) {
+		fs.rmSync(tmpRoot, { recursive: true, force: true });
 		throw new Error(`example/ missing in fanny@${sha}`);
 	}
 	return {
