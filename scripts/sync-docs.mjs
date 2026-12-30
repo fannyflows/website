@@ -1,18 +1,29 @@
 #!/usr/bin/env node
 /**
- * Sync repo Markdown + assets into the Starlight site.
- * Source of truth stays in../doc and../spec, nothing is duplicated in git.
+ * Sync Fanny Markdown + assets into the Starlight site.
+ *
+ * Sources are fetched from public fannyflows/fanny @ tip of main (or a local
+ * checkout via FANNY_CHECKOUT / FANNY_DOC + FANNY_SPEC). Nothing from doc/ or
+ * spec/ is committed here.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+	assertSchemaPublished,
+	readSourcesJson,
+	resolveFannySources,
+	websiteRoot,
+} from './lib/fanny-sources.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const websiteRoot = path.resolve(__dirname, '..');
-const repoRoot = path.resolve(websiteRoot, '..');
 
-const DOC_SRC = path.join(repoRoot, 'doc');
-const SPEC_SRC = path.join(repoRoot, 'spec');
+/** Filled by main() after sources resolve. */
+let DOC_SRC = '';
+let SPEC_SRC = '';
+/** @type {Record<string, string>} */
+let DOC_SLUGS = {};
+
 const DOCS_OUT = path.join(websiteRoot, 'src/content/docs/docs');
 const SPEC_OUT = path.join(websiteRoot, 'src/content/docs/spec');
 const IMAGES_OUT = path.join(websiteRoot, 'public/images');
@@ -30,16 +41,18 @@ function stripEmDashes(text) {
 }
 
 /** Map source basenames → Starlight slug (no leading/trailing slash). */
-const DOC_SLUGS = Object.fromEntries(
-	fs
-		.readdirSync(DOC_SRC)
-		.filter((f) => f.endsWith('.md'))
-		.map((f) => {
-			const base = f.replace(/\.md$/, '');
-			const slug = base === 'README' ? 'docs' : `docs/${base}`;
-			return [f, slug];
-		}),
-);
+function buildDocSlugs(docSrc) {
+	return Object.fromEntries(
+		fs
+			.readdirSync(docSrc)
+			.filter((f) => f.endsWith('.md'))
+			.map((f) => {
+				const base = f.replace(/\.md$/, '');
+				const slug = base === 'README' ? 'docs' : `docs/${base}`;
+				return [f, slug];
+			}),
+	);
+}
 
 const SPEC_SLUGS = {
 	'README.md': 'spec',
@@ -405,27 +418,31 @@ function syncImages() {
 	rmrf(IMAGES_OUT);
 	ensureDir(IMAGES_OUT);
 
-	for (const name of [
+	const requiredRootImages = [
 		'fanny-mark.png',
 		'fanny-banner.jpg',
 		'fanny-og.png',
 		'fanny_demo.gif',
 		'fanny_demo_still.png',
-	]) {
+	];
+	for (const name of requiredRootImages) {
 		const src = path.join(DOC_SRC, name);
-		if (fs.existsSync(src)) copyFile(src, path.join(IMAGES_OUT, name));
+		if (!fs.existsSync(src)) {
+			throw new Error(`sync-docs: required image missing: ${src}`);
+		}
+		copyFile(src, path.join(IMAGES_OUT, name));
 	}
 
-	const markSrc = path.join(DOC_SRC, 'fanny-mark.png');
-	if (fs.existsSync(markSrc)) copyFile(markSrc, ASSETS_MARK);
+	copyFile(path.join(DOC_SRC, 'fanny-mark.png'), ASSETS_MARK);
 
 	const imagesDir = path.join(DOC_SRC, 'images');
-	if (fs.existsSync(imagesDir)) {
-		for (const name of fs.readdirSync(imagesDir)) {
-			const src = path.join(imagesDir, name);
-			if (fs.statSync(src).isFile()) {
-				copyFile(src, path.join(IMAGES_OUT, name));
-			}
+	if (!fs.existsSync(imagesDir) || !fs.statSync(imagesDir).isDirectory()) {
+		throw new Error(`sync-docs: required folder missing: ${imagesDir}`);
+	}
+	for (const name of fs.readdirSync(imagesDir)) {
+		const src = path.join(imagesDir, name);
+		if (fs.statSync(src).isFile()) {
+			copyFile(src, path.join(IMAGES_OUT, name));
 		}
 	}
 }
@@ -563,9 +580,19 @@ function syncSchema() {
 	rmrf(SCHEMA_OUT);
 	ensureDir(SCHEMA_OUT);
 	const schemaDir = path.join(SPEC_SRC, 'schema');
+	if (!fs.existsSync(schemaDir) || !fs.statSync(schemaDir).isDirectory()) {
+		throw new Error(`sync-docs: required folder missing: ${schemaDir}`);
+	}
+	const schemaSrc = path.join(schemaDir, '1.0.json');
+	assertSchemaPublished(schemaSrc);
+	let copied = 0;
 	for (const name of fs.readdirSync(schemaDir)) {
 		if (!name.endsWith('.json')) continue;
 		copyFile(path.join(schemaDir, name), path.join(SCHEMA_OUT, name));
+		copied += 1;
+	}
+	if (!copied) {
+		throw new Error(`sync-docs: no JSON schema files under ${schemaDir}`);
 	}
 }
 
@@ -573,7 +600,11 @@ function syncDocs() {
 	rmrf(DOCS_OUT);
 	ensureDir(DOCS_OUT);
 
-	for (const file of fs.readdirSync(DOC_SRC).filter((f) => f.endsWith('.md'))) {
+	const mdFiles = fs.readdirSync(DOC_SRC).filter((f) => f.endsWith('.md'));
+	if (!mdFiles.length) {
+		throw new Error(`sync-docs: no Markdown files under ${DOC_SRC}`);
+	}
+	for (const file of mdFiles) {
 		const src = path.join(DOC_SRC, file);
 		const outName = file === 'README.md' ? 'index.md' : file;
 		writeSyncedMarkdown(src, path.join(DOCS_OUT, outName), 'doc', file);
@@ -587,21 +618,75 @@ function syncSpec() {
 	for (const [file, outName] of Object.entries(SPEC_OUT_NAMES)) {
 		const src = path.join(SPEC_SRC, file);
 		if (!fs.existsSync(src)) {
-			console.warn(`sync-docs: missing ${src}`);
-			continue;
+			throw new Error(`sync-docs: missing required spec file: ${src}`);
 		}
 		writeSyncedMarkdown(src, path.join(SPEC_OUT, outName), 'spec', file);
 	}
 }
 
-function main() {
-	console.log('sync-docs: syncing documentation into website/…');
+function writeBuildSources(resolved) {
+	const demos = readSourcesJson();
+	const payload = {
+		generatedAt: new Date().toISOString(),
+		docs: {
+			repo: 'https://github.com/fannyflows/fanny',
+			ref: resolved.ref,
+			sha: resolved.sha,
+			mode: resolved.mode,
+			doc: resolved.docDir,
+			spec: resolved.specDir,
+		},
+		demos: {
+			fanny: {
+				repo: demos.fanny.repo,
+				sha: demos.fanny.sha,
+				path: demos.fanny.path,
+			},
+			'fanny-web': {
+				repo: demos['fanny-web'].repo,
+				sha: demos['fanny-web'].sha,
+				path: demos['fanny-web'].path,
+				output: demos['fanny-web'].output,
+				build: demos['fanny-web'].build,
+			},
+		},
+	};
+	const publicPath = path.join(websiteRoot, 'public/build-sources.json');
+	const vendorMeta = path.join(websiteRoot, '.vendor/build-sources.json');
+	ensureDir(path.dirname(vendorMeta));
+	const text = `${JSON.stringify(payload, null, 2)}\n`;
+	fs.writeFileSync(publicPath, text);
+	fs.writeFileSync(vendorMeta, text);
+}
+
+async function main() {
+	console.log('sync-docs: resolving documentation sources…');
+	const resolved = await resolveFannySources();
+	DOC_SRC = resolved.docDir;
+	SPEC_SRC = resolved.specDir;
+	DOC_SLUGS = buildDocSlugs(DOC_SRC);
+	if (!Object.keys(DOC_SLUGS).length) {
+		throw new Error(`sync-docs: no Markdown docs under ${DOC_SRC}`);
+	}
+
+	console.log(
+		`sync-docs: syncing from ${resolved.mode}` +
+			(resolved.sha ? ` @ ${resolved.sha}` : '') +
+			'…',
+	);
 	syncImages();
 	syncSchema();
 	syncDocs();
 	syncSpec();
 	writeLlmsFiles();
+	writeBuildSources(resolved);
 	console.log('sync-docs: done.');
+	if (resolved.sha) {
+		console.log(`sync-docs: docs SHA ${resolved.sha}`);
+	}
 }
 
-main();
+main().catch((err) => {
+	console.error(`sync-docs: ${err.message || err}`);
+	process.exit(1);
+});

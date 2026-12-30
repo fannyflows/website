@@ -12,6 +12,9 @@
     "prebuild": "node scripts/sync-docs.mjs",
     "build": "astro build",
     "postbuild": "node scripts/patch-sitemap.mjs",
+    "build:web-demo": "node scripts/build-web-demo.mjs",
+    "build:flutter-demo": "node scripts/build-flutter-demo.mjs",
+    "build:demo": "npm run build:web-demo && npm run build && npm run build:flutter-demo",
     "preview": "astro preview",
     "verify": "node scripts/verify-dist.mjs",
     "astro": "astro"
