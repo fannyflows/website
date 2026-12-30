@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { githubFetch } from './lib/github-http.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const websiteRoot = path.resolve(__dirname, '..');
@@ -58,10 +59,9 @@ function readExistingSource(dir) {
 }
 
 async function fetchBytes(url) {
-	const res = await fetch(url);
-	if (!res.ok) {
-		throw new Error(`GET ${url} → ${res.status} ${res.statusText}`);
-	}
+	const res = await githubFetch(url, {
+		headers: { Accept: '*/*' },
+	});
 	return Buffer.from(await res.arrayBuffer());
 }
 

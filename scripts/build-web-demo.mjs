@@ -14,9 +14,6 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pipeline } from 'node:stream/promises';
-import { createWriteStream } from 'node:fs';
-import { Readable } from 'node:stream';
 import {
 	cacheDir,
 	cacheHit,
@@ -24,6 +21,7 @@ import {
 	storeBuildInCache,
 } from './lib/demo-cache.mjs';
 import { readSourcesJson, websiteRoot } from './lib/fanny-sources.mjs';
+import { fetchRepoAtSha } from './lib/github-http.mjs';
 
 const publicWebDemo = path.join(websiteRoot, 'public/demo/web');
 
@@ -32,28 +30,10 @@ function nodeMajor() {
 }
 
 async function fetchRepo(sha) {
-	const url = `https://codeload.github.com/fannyflows/fanny-web/tar.gz/${sha}`;
-	const res = await fetch(url, {
-		headers: { 'User-Agent': 'fannyflows-website-build' },
-		redirect: 'follow',
-	});
-	if (!res.ok || !res.body) {
-		throw new Error(`GET ${url} → ${res.status} ${res.statusText}`);
-	}
 	const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'fanny-web-'));
-	const archivePath = path.join(tmpRoot, 'fanny-web.tar.gz');
-	const extractRoot = path.join(tmpRoot, 'extract');
-	fs.mkdirSync(extractRoot);
-	await pipeline(Readable.fromWeb(res.body), createWriteStream(archivePath));
-	execFileSync('tar', ['-xzf', archivePath, '-C', extractRoot], {
-		stdio: ['ignore', 'pipe', 'pipe'],
-	});
-	const top = fs.readdirSync(extractRoot);
-	if (top.length !== 1) {
-		throw new Error(`unexpected archive layout: ${top.join(', ')}`);
-	}
+	await fetchRepoAtSha('fannyflows/fanny-web', sha, tmpRoot);
 	return {
-		root: path.join(extractRoot, top[0]),
+		root: tmpRoot,
 		cleanup: () => fs.rmSync(tmpRoot, { recursive: true, force: true }),
 	};
 }

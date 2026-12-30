@@ -1,18 +1,18 @@
 /**
  * Resolve Fanny doc/ and spec/ for a standalone website build.
  *
- * Default: fetch public fanny @ tip of main (no token) into .vendor/fanny/.
+ * Default: fetch public fanny @ tip of main into .vendor/fanny/.
  * Development: set FANNY_CHECKOUT to a local clone, or FANNY_DOC + FANNY_SPEC
  * to the two folders. Optional FANNY_SHA pins the GitHub fetch.
+ *
+ * Uses GITHUB_TOKEN / GH_TOKEN when set; falls back to git when the API fails.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pipeline } from 'node:stream/promises';
-import { createWriteStream } from 'node:fs';
-import { Readable } from 'node:stream';
+import { fetchRepoAtSha, resolveBranchSha } from './github-http.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const websiteRoot = path.resolve(__dirname, '../..');
@@ -20,9 +20,6 @@ export const vendorRoot = path.join(websiteRoot, '.vendor/fanny');
 export const PUBLISHED_SCHEMA_ID = 'https://fannyflows.dev/schema/1.0.json';
 
 const FANNY_REPO = 'fannyflows/fanny';
-const FANNY_API = `https://api.github.com/repos/${FANNY_REPO}`;
-const FANNY_ARCHIVE = (sha) =>
-	`https://codeload.github.com/${FANNY_REPO}/tar.gz/${sha}`;
 
 function requireDir(dir, label) {
 	if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
@@ -44,59 +41,20 @@ async function resolveMainSha() {
 		}
 		return pinned.toLowerCase();
 	}
-	const res = await fetch(`${FANNY_API}/commits/main`, {
-		headers: {
-			Accept: 'application/vnd.github+json',
-			'User-Agent': 'fannyflows-website-build',
-		},
-	});
-	if (!res.ok) {
-		throw new Error(
-			`resolve fanny main: GET ${FANNY_API}/commits/main → ${res.status}`,
-		);
-	}
-	const body = await res.json();
-	const sha = body?.sha;
-	if (typeof sha !== 'string' || !/^[0-9a-f]{40}$/i.test(sha)) {
-		throw new Error('resolve fanny main: response missing full commit SHA');
-	}
-	return sha.toLowerCase();
+	return resolveBranchSha(FANNY_REPO, 'main');
 }
 
 async function fetchAndExtract(sha) {
 	fs.rmSync(vendorRoot, { recursive: true, force: true });
 	fs.mkdirSync(vendorRoot, { recursive: true });
 
-	const url = FANNY_ARCHIVE(sha);
-	const res = await fetch(url, {
-		headers: { 'User-Agent': 'fannyflows-website-build' },
-		redirect: 'follow',
-	});
-	if (!res.ok || !res.body) {
-		throw new Error(`GET ${url} → ${res.status} ${res.statusText}`);
-	}
-
 	const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'fanny-src-'));
-	const archivePath = path.join(tmpRoot, 'fanny.tar.gz');
-	const extractRoot = path.join(tmpRoot, 'extract');
-	fs.mkdirSync(extractRoot);
 	try {
-		await pipeline(Readable.fromWeb(res.body), createWriteStream(archivePath));
-		execFileSync('tar', ['-xzf', archivePath, '-C', extractRoot], {
-			stdio: ['ignore', 'pipe', 'pipe'],
-		});
-		const top = fs.readdirSync(extractRoot);
-		if (top.length !== 1) {
-			throw new Error(
-				`expected one top-level folder in fanny archive, got ${top.join(', ')}`,
-			);
-		}
-		const extracted = path.join(extractRoot, top[0]);
+		const extracted = await fetchRepoAtSha(FANNY_REPO, sha, tmpRoot);
 		const docSrc = path.join(extracted, 'doc');
 		const specSrc = path.join(extracted, 'spec');
 		requireDir(docSrc, 'fanny archive doc/');
 		requireDir(specSrc, 'fanny archive spec/');
-
 		fs.cpSync(docSrc, path.join(vendorRoot, 'doc'), { recursive: true });
 		fs.cpSync(specSrc, path.join(vendorRoot, 'spec'), { recursive: true });
 	} finally {
@@ -108,7 +66,9 @@ function localSha(checkout) {
 	try {
 		return execFileSync('git', ['-C', checkout, 'rev-parse', 'HEAD'], {
 			encoding: 'utf8',
-		}).trim().toLowerCase();
+		})
+			.trim()
+			.toLowerCase();
 	} catch {
 		return null;
 	}
@@ -203,7 +163,11 @@ export function readSourcesJson() {
 	const data = JSON.parse(fs.readFileSync(file, 'utf8'));
 	for (const key of ['fanny', 'fanny-web']) {
 		const entry = data[key];
-		if (!entry || typeof entry.sha !== 'string' || !/^[0-9a-f]{40}$/i.test(entry.sha)) {
+		if (
+			!entry ||
+			typeof entry.sha !== 'string' ||
+			!/^[0-9a-f]{40}$/i.test(entry.sha)
+		) {
 			throw new Error(`sources.json.${key}.sha must be a full 40-char SHA`);
 		}
 	}
