@@ -103,14 +103,17 @@ if (fs.existsSync(landingPath)) {
 	}
 	if (
 		!landing.includes('id="which"') ||
-		!landing.includes('Which one do I need?') ||
+		!landing.includes('Flutter or web?') ||
 		!landing.includes('flutter pub add fanny') ||
-		!landing.includes('Your web app is not built with Flutter')
+		!landing.includes('non-Flutter')
 	) {
-		errors.push('landing missing Which one do I need? Flutter vs Fanny Web cards');
+		errors.push('landing missing Flutter or web? cards for Flutter vs Fanny Web');
 	}
 	if (!landing.includes('Do I use Fanny Web for my Flutter Web app?')) {
 		errors.push('landing FAQ missing Flutter Web vs Fanny Web question');
+	}
+	if (!landing.includes('Explore with AI. Replay without it.')) {
+		errors.push('landing missing motto');
 	}
 	if (!landing.includes('rel="canonical"') || !landing.includes('https://fannyflows.dev/')) {
 		errors.push('landing missing absolute canonical https://fannyflows.dev/');
@@ -126,13 +129,12 @@ if (fs.existsSync(landingPath)) {
 	}
 	if (
 		!landing.includes('id="fanny-web"') ||
-		!landing.includes('non-Flutter') ||
 		!landing.includes('/demo/web/') ||
 		!landing.includes('/web/') ||
 		!landing.includes('Field desk')
 	) {
 		errors.push(
-			'landing missing clearly labelled Fanny Web section linking to /web/, /demo/web/, and Field desk',
+			'landing missing Fanny Web card linking to /web/, /demo/web/, and Field desk',
 		);
 	}
 

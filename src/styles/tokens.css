@@ -16,6 +16,9 @@
 	--fanny-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 	--fanny-radius: 8px;
 	--fanny-max: 1120px;
+	--fanny-prose: 42rem;
+	--fanny-section-pad: 3.5rem;
+	--fanny-card-pad: 1.5rem;
 	--fanny-font: 'IBM Plex Sans', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
 	--fanny-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas,
 		monospace;
@@ -33,8 +36,18 @@
 	--lp-shadow: var(--fanny-shadow);
 	--lp-radius: var(--fanny-radius);
 	--lp-max: var(--fanny-max);
+	--lp-prose: var(--fanny-prose);
+	--lp-section-pad: var(--fanny-section-pad);
+	--lp-card-pad: var(--fanny-card-pad);
 	--lp-font: var(--fanny-font);
 	--lp-mono: var(--fanny-mono);
+}
+
+@media (min-width: 960px) {
+	:root {
+		--fanny-section-pad: 5.5rem;
+		--lp-section-pad: var(--fanny-section-pad);
+	}
 }
 
 html[data-theme='light'],

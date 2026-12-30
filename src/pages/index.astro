@@ -12,7 +12,7 @@ const ogImageAlt =
 const entityDefinition =
 	'Fanny Flows is an open-source Flutter library that lets QA teams and developers record, write, or generate UI tests as JSON flows and run them inside the app and in CI.';
 
-/** Field desk sign_in steps (shared demo-flows), as a Flow Format 1.0 catalog. */
+/** Short Field desk sign_in sample for the desktop hero panel. */
 const signInFlowJson = `{
   "$schema": "https://fannyflows.dev/schema/1.0.json",
   "fannyFlow": "1.0",
@@ -25,34 +25,19 @@ const signInFlowJson = `{
           "id": "enter_email",
           "name": "Enter email",
           "action": "ui.enterText",
-          "params": {
-            "key": "emailField",
-            "text": "ada@field.test"
-          }
+          "params": { "key": "emailField", "text": "ada@field.test" }
         },
         {
           "id": "enter_password",
           "name": "Enter password",
           "action": "ui.enterText",
-          "params": {
-            "key": "passwordField",
-            "text": "field-note"
-          }
+          "params": { "key": "passwordField", "text": "field-note" }
         },
         {
           "id": "tap_sign_in",
           "name": "Tap Sign in",
           "action": "ui.tap",
           "params": { "key": "signInButton" }
-        },
-        {
-          "id": "wait_shell",
-          "name": "Wait for the shell",
-          "action": "ui.waitFor",
-          "params": {
-            "key": "flowsButton",
-            "visible": true
-          }
         }
       ]
     }
@@ -64,7 +49,6 @@ const strTok = (text: string) => `<span class="tok-str">${text}</span>`;
 const punct = (text: string) => `<span class="tok-punct">${text}</span>`;
 const num = (text: string) => `<span class="tok-num">${text}</span>`;
 
-/** Lightweight JSON highlighter for the hero code card. */
 function highlightJson(raw: string): string {
 	return raw.replace(
 		/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[{}\[\],]/g,
@@ -101,13 +85,6 @@ const faqItems: FaqItem[] = [
 			'No. AI is optional and helps you create or repair flows (for example through fanny_mcp). Saved flows run as plain JSON with no model, no API keys, and no per-step cost. Same JSON flow, same result, every run.',
 	},
 	{
-		question: 'Can Fanny Flows replace Appium or Maestro for Flutter testing?',
-		answerHtml:
-			'<p>For many journeys inside a Flutter app, yes: Fanny Flows can tap, enter text, scroll, wait, and check results. It cannot control OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep <a href="https://appium.io/" target="_blank" rel="noopener noreferrer">Appium</a>, <a href="https://maestro.mobile.dev/" target="_blank" rel="noopener noreferrer">Maestro</a>, or <a href="https://patrol.leancode.co/" target="_blank" rel="noopener noreferrer">Patrol</a> for those cases. Fanny Flows is a partial alternative for Flutter UI flows, and a complement when you still need native or multi-app coverage.</p>',
-		answerText:
-			'For many journeys inside a Flutter app, yes: Fanny Flows can tap, enter text, scroll, wait, and check results. It cannot control OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep Appium, Maestro, or Patrol for those cases. Fanny Flows is a partial alternative for Flutter UI flows, and a complement when you still need native or multi-app coverage.',
-	},
-	{
 		question: 'Do testers need to know Dart or write code?',
 		answerHtml:
 			'<p>A developer first adds <code>fanny</code> to the app and registers its actions. After that, testers can record a journey, write or edit JSON flows, or ask an AI assistant to draft a flow. Anyone with access to the Fanny Flows panel in the build can run a saved flow.</p>',
@@ -117,79 +94,23 @@ const faqItems: FaqItem[] = [
 	{
 		question: 'Which platforms does Fanny Flows support?',
 		answerHtml:
-			'<p>Fanny Flows supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. It works on every Flutter platform, including Flutter Web: the same <code>fanny</code> package runs inside the Flutter widget tree. We run it in our own Flutter apps on iOS, Android, and the web.</p>',
+			'<p>Fanny Flows supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. It works on every Flutter platform, including Flutter Web: the same <code>fanny</code> package runs inside the Flutter widget tree.</p>',
 		answerText:
-			'Fanny Flows supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. It works on every Flutter platform, including Flutter Web: the same fanny package runs inside the Flutter widget tree. We run it in our own Flutter apps on iOS, Android, and the web.',
+			'Fanny Flows supports Flutter 3.32 or later and is listed on pub.dev for Android, iOS, web, Linux, macOS, and Windows. It works on every Flutter platform, including Flutter Web: the same fanny package runs inside the Flutter widget tree.',
 	},
 	{
 		question: 'Do I use Fanny Web for my Flutter Web app?',
 		answerHtml:
-			'<p><strong>No.</strong> The Flutter package <code>fanny</code> already supports Flutter Web. Fanny Web is for web apps not built with Flutter (plain JavaScript, React, Vue, and similar). See the <a href="/demo/">Flutter live demo</a> (a Flutter app running on Flutter Web) or the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
+			'<p><strong>No.</strong> The Flutter package <code>fanny</code> already supports Flutter Web. Fanny Web is for web apps not built with Flutter (plain JavaScript, React, Vue, and similar). See the <a href="/demo/">Flutter live demo</a> or the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
 		answerText:
-			'No. The Flutter package fanny already supports Flutter Web. Fanny Web is for web apps not built with Flutter (plain JavaScript, React, Vue, and similar). See the Flutter live demo (a Flutter app running on Flutter Web) at /demo/, or the Fanny Web Field desk demo at /demo/web/.',
+			'No. The Flutter package fanny already supports Flutter Web. Fanny Web is for web apps not built with Flutter (plain JavaScript, React, Vue, and similar). See the Flutter live demo at /demo/, or the Fanny Web Field desk demo at /demo/web/.',
 	},
 	{
-		question: 'What is Fanny Web, and is it the same as Fanny Flows?',
+		question: 'Can Fanny Flows replace Appium or Maestro for Flutter testing?',
 		answerHtml:
-			'<p><strong>No.</strong> <a href="/web/">Fanny Web</a> (<code>fanny-web</code>) is a separate TypeScript library for regular web apps that are <em>not</em> built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It leads with live demos (Follow / Fast / Demo) inside the real app; Playwright runs the same flows in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web. Use the Flutter package <code>fanny</code> there. Overview: <a href="/web/">/web/</a>. Try the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
+			'<p>For many journeys inside a Flutter app, yes: Fanny Flows can tap, enter text, scroll, wait, and check results. It cannot control OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep <a href="https://appium.io/" target="_blank" rel="noopener noreferrer">Appium</a>, <a href="https://maestro.mobile.dev/" target="_blank" rel="noopener noreferrer">Maestro</a>, or <a href="https://patrol.leancode.co/" target="_blank" rel="noopener noreferrer">Patrol</a> for those cases. See <a href="/compare/">Compare</a>.</p>',
 		answerText:
-			'No. Fanny Web (fanny-web) is a separate TypeScript library for regular web apps that are not built with Flutter. It is part of the Fanny Flows family and shares Flow Format 1.0 only. It leads with live demos (Follow / Fast / Demo) inside the real app; Playwright runs the same flows in CI. It is early stage, MIT licensed, and not published on npm yet (install from the GitHub repo; npm package coming soon). It is not required for Flutter Web. Use the Flutter package fanny there. Overview: /web/. Try the Fanny Web Field desk demo at /demo/web/.',
-	},
-	{
-		question: 'Can I use Fanny for live product demos?',
-		answerHtml:
-			'<p><strong>Yes.</strong> Demo is a run pace beside Follow and Fast. It plays the same JSON flows as a polished live walkthrough (human typing, visible taps, smooth scrolling, short pauses, and lower-third narration) inside your real app, not a screenshot or recording. Turn it on in the HUD (Tools → Pace → Demo). Docs: <a href="/docs/demo-mode/">Demo mode</a>. Try the <a href="/demo/">Flutter live demo</a> or the <a href="/demo/web/">Fanny Web Field desk demo</a>.</p>',
-		answerText:
-			'Yes. Demo is a run pace beside Follow and Fast. It plays the same JSON flows as a polished live walkthrough (human typing, visible taps, smooth scrolling, short pauses, and lower-third narration) inside your real app, not a screenshot or recording. Turn it on in the HUD (Tools → Pace → Demo). Docs: /docs/demo-mode/. Try the Flutter live demo or the Fanny Web Field desk demo.',
-	},
-	{
-		question: 'What UI testing problems does Fanny Flows address?',
-		answerHtml:
-			'<p>Brittle selectors (stable keys and approved selector repair), flaky waits (explicit waits, flaky marking, quarantine), CI setup (one Flutter dependency; Fanny Web with Playwright), opaque failures (reports and Time Machine on Flutter), QA authoring (JSON, recording, HUD), costly AI-at-runtime agents (AI creates, replay is deterministic), and stale demos (Demo mode on the real app). Coverage differs by Flutter vs web. See <a href="/#problems">Problems Fanny solves</a> and <a href="/docs/problems-fanny-solves/">the docs page</a>.</p>',
-		answerText:
-			'Brittle selectors (stable keys and approved selector repair), flaky waits (explicit waits, flaky marking, quarantine), CI setup (one Flutter dependency; Fanny Web with Playwright), opaque failures (reports and Time Machine on Flutter), QA authoring (JSON, recording, HUD), costly AI-at-runtime agents (AI creates, replay is deterministic), and stale demos (Demo mode on the real app). Coverage differs by Flutter vs web. See /#problems and /docs/problems-fanny-solves/.',
-	},
-	{
-		question: 'Does Fanny Web replace Playwright?',
-		answerHtml:
-			'<p><strong>No.</strong> Fanny Web is Playwright’s companion, not a competitor. Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression. Playwright does that. Use <code>runFannyFlow</code> from <code>fanny-web/playwright</code> inside a Playwright test. See <a href="/web/#playwright">/web/</a>.</p>',
-		answerText:
-			'No. Fanny Web is Playwright’s companion, not a competitor. Fanny writes and shows your flows inside the app; Playwright runs them in CI. Fanny Web has no CI runner of its own, no browser grid, and no visual regression. Playwright does that. Use runFannyFlow from fanny-web/playwright inside a Playwright test. See /web/#playwright.',
-	},
-	{
-		question: 'How do Fanny Flows tests run in CI?',
-		answerHtml:
-			'<p>With the Flutter package, you can run flows as widget tests with <code>flutter test</code> (no device), or use <code>fanny_ci</code> on a running build. A failed step fails the run. Both Fanny for Flutter and Fanny for web export JSON, JUnit, and Cucumber Messages NDJSON (on web: <strong>Export Cucumber</strong> in the Run All summary, or <code>toCucumberReport</code>). For non-Flutter web apps, Fanny Web pairs with Playwright: call <code>runFannyFlow</code> from <code>fanny-web/playwright</code> in your Playwright tests.</p>',
-		answerText:
-			'With the Flutter package, you can run flows as widget tests with flutter test (no device), or use fanny_ci on a running build. A failed step fails the run. Both Fanny for Flutter and Fanny for web export JSON, JUnit, and Cucumber Messages NDJSON (on web: Export Cucumber in the Run All summary, or toCucumberReport). For non-Flutter web apps, Fanny Web pairs with Playwright: call runFannyFlow from fanny-web/playwright in your Playwright tests.',
-	},
-	{
-		question: 'Does Fanny Flows automatically fix broken tests?',
-		answerHtml:
-			'<p>When certain finders stop matching, Fanny Flows may suggest a replacement selector. The failed step still fails. You can review the suggestion, apply it in the current session, or apply the patch generated in CI. <code>fanny_ci</code> can also write repairs to the flow files when run with <code>--apply-repairs</code>.</p>',
-		answerText:
-			'When certain finders stop matching, Fanny Flows may suggest a replacement selector. The failed step still fails. You can review the suggestion, apply it in the current session, or apply the patch generated in CI. fanny_ci can also write repairs to the flow files when run with --apply-repairs.',
-	},
-	{
-		question: 'Can I use Fanny Flows in release builds?',
-		answerHtml:
-			'<p>Yes. Fanny Flows is added as a regular dependency (<code>fanny</code>). Keep the runner and its panel hidden from end users and make them available to your team through a feature flag, a flavor, or an internal menu. You can also limit access to debug builds.</p>',
-		answerText:
-			'Yes. Fanny Flows is added as a regular dependency (fanny). Keep the runner and its panel hidden from end users and make them available to your team through a feature flag, a flavor, or an internal menu. You can also limit access to debug builds.',
-	},
-	{
-		question: 'Can I update tests without rebuilding the app?',
-		answerHtml:
-			'<p>Yes, if your app loads a flow catalog from a URL, or if you paste a flow into the panel. Flows bundled as app assets change with the next build.</p>',
-		answerText:
-			'Yes, if your app loads a flow catalog from a URL, or if you paste a flow into the panel. Flows bundled as app assets change with the next build.',
-	},
-	{
-		question: 'Can I reuse tests from integration_test, Patrol, or Maestro?',
-		answerHtml:
-			'<p>Yes. The <code>fanny-migrate</code> skill helps an AI assistant convert those tests into JSON flows and points out steps that cannot be converted. Keep the original tests that cover native UI or multiple devices.</p>',
-		answerText:
-			'Yes. The fanny-migrate skill helps an AI assistant convert those tests into JSON flows and points out steps that cannot be converted. Keep the original tests that cover native UI or multiple devices.',
+			'For many journeys inside a Flutter app, yes: Fanny Flows can tap, enter text, scroll, wait, and check results. It cannot control OS permission prompts, notifications, platform views such as WebViews, or other apps. Keep Appium, Maestro, or Patrol for those cases. See /compare/.',
 	},
 ];
 
@@ -265,7 +186,7 @@ const jsonLd = {
 			alternateName: ['fanny-web', 'Fanny Flows for the web'],
 			url: `${site}/web/`,
 			description:
-				'Early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. Runs real UI flows inside the app for live demos and guided QA (Follow / Fast / Demo paces); Playwright runs the same flows in CI. MIT licensed; not yet published on npm.',
+				'Early-stage TypeScript library in the Fanny Flows family for regular (non-Flutter) web apps. Runs real UI flows inside the app for live demos and guided QA; Playwright runs the same flows in CI. MIT licensed; not yet published on npm.',
 			applicationCategory: 'DeveloperApplication',
 			programmingLanguage: 'TypeScript',
 			license: 'https://opensource.org/licenses/MIT',
@@ -324,7 +245,6 @@ const jsonLdString = JSON.stringify(jsonLd);
 			rel="stylesheet"
 		/>
 		<script type="application/ld+json" set:html={jsonLdString} />
-		{/* Match Starlight's starlight-theme key; default dark on first visit. */}
 		<script is:inline>
 			(() => {
 				const key = 'starlight-theme';
@@ -370,7 +290,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<a href="/compare/">Compare</a>
 					<a href="/spec/">Flow Format</a>
 					<a href="/web/">Fanny Web</a>
-					<a href="/demo/">Flutter live demo</a>
+					<a href="/demo/">Live demo</a>
 				</nav>
 
 				<div class="lp-nav__actions">
@@ -436,7 +356,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 				<a href="/compare/">Compare</a>
 				<a href="/spec/">Flow Format</a>
 				<a href="/web/">Fanny Web</a>
-				<a href="/demo/">Flutter live demo</a>
+				<a href="/demo/">Live demo</a>
 				<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
 					>pub.dev</a
 				>
@@ -454,24 +374,22 @@ const jsonLdString = JSON.stringify(jsonLd);
 					<div class="lp-hero__copy">
 						<span class="lp-pill">
 							<span class="lp-pill__dot" aria-hidden="true"></span>
-							Open source · Apache 2.0 · Flow Format 1.0
+							Open source · Apache 2.0 · free
 						</span>
 						<h1>Open-source Flutter test automation for QA teams</h1>
 						<p class="lp-hero__sub">
-							AI helps you <strong>create</strong> flows. Replay is{' '}
-							<strong>deterministic</strong>: same JSON, same steps, every run.
-							No model on the path, no API keys, no per-step cost.
+							Create Flutter UI tests with AI, then replay them as plain JSON:
+							no model, no API keys, no per-step cost. Open source and free for
+							QA teams and developers.
 						</p>
 						<p class="lp-hero__motto">Explore with AI. Replay without it.</p>
 					</div>
 
 					<div class="lp-hero__actions">
 						<div class="lp-cta-row">
-							<a class="lp-btn lp-btn--primary" href="/docs/quickstart/"
-								>Get started with Flutter</a
-							>
-							<a class="lp-btn lp-btn--ghost" href="/demo/"
-								>Try the Flutter live demo</a
+							<a class="lp-btn lp-btn--primary" href="/demo/">Try the live demo</a>
+							<a class="lp-btn lp-btn--ghost" href="/docs/quickstart/"
+								>Quick start</a
 							>
 						</div>
 						<div class="lp-install" role="group" aria-label="Install command">
@@ -480,10 +398,6 @@ const jsonLdString = JSON.stringify(jsonLd);
 								Copy
 							</button>
 						</div>
-						<p class="lp-install-note">
-							Install as <code>fanny</code>. Optional MCP server:{' '}
-							<code>fanny_mcp</code>.
-						</p>
 					</div>
 				</div>
 
@@ -498,7 +412,7 @@ const jsonLdString = JSON.stringify(jsonLd);
 									/>
 									<img
 										src="/images/fanny_demo.gif"
-										alt="Field desk live demo with Fanny step HUD"
+										alt="Field desk live demo running a Fanny Flows sign-in flow"
 										width="360"
 										height="779"
 										decoding="async"
@@ -507,643 +421,148 @@ const jsonLdString = JSON.stringify(jsonLd);
 								</picture>
 							</div>
 						</figure>
-						<span class="lp-hero__preview-label">Live demo · step-by-step HUD</span>
+						<span class="lp-hero__preview-label">Live demo · Field desk</span>
 					</a>
-					<aside class="lp-code-card" aria-label="Field desk sign_in flow">
+					<aside class="lp-code-card lp-code-card--desktop" aria-label="sign_in flow sample">
 						<div class="lp-code-card__tabs">
-							<span class="lp-code-card__file"
-								>flows/field-desk/v1/sign_in.json</span
-							>
+							<span class="lp-code-card__file">sign_in.json</span>
 						</div>
 						<pre><code set:html={signInHighlight}></code></pre>
 					</aside>
 				</div>
 			</section>
 
-			<section class="lp-shell lp-section" id="demo-mode">
+			<section class="lp-shell lp-section" id="how">
 				<div class="lp-section__head">
-					<h2>Demo mode: show your app, live</h2>
+					<h2>How it works</h2>
 					<p>
-						The same JSON flows that power tests can run as a polished product
-						demo inside your real Flutter app, not a screenshot deck, not a
-						click-through capture.
+						Three steps from exploration to a flow you can trust in CI or show as
+						a live demo.
 					</p>
 				</div>
-				<ul class="lp-define">
-					<li>
-						<strong>Demo pace.</strong> Human typing, visible taps, smooth
-						scrolling, short pauses, and lower-third narration. HUD chrome
-						hides while Demo runs so the screen stays clean.
+				<ol class="lp-steps-grid">
+					<li class="lp-card">
+						<span class="lp-steps-grid__n" aria-hidden="true">1</span>
+						<strong>Explore</strong>
+						<p>
+							AI explores your app and writes a JSON flow. You can also record a
+							journey yourself or write the flow by hand. Optional help from the{' '}
+							<a href="/docs/mcp/">MCP server</a> when you create flows.
+						</p>
 					</li>
-					<li>
-						<strong>Follow and Fast.</strong> Watch every step highlight for
-						guided QA, or run at full speed when you just need the result. All
-						three paces live in the HUD Tools panel.
+					<li class="lp-card">
+						<span class="lp-steps-grid__n" aria-hidden="true">2</span>
+						<strong>Review</strong>
+						<p>
+							You read the steps, keep what is right, and edit what is not. The
+							flow stays ordinary JSON that anyone on the team can open.
+						</p>
 					</li>
-					<li>
-						<strong>One flow, many jobs.</strong> Write once. Use it for demos,
-						walkthroughs, and CI, including{' '}
-						<a href="/docs/demo-mode/">Demo mode</a> docs and the{' '}
-						<a href="/demo/">Flutter live demo</a>.
+					<li class="lp-card">
+						<span class="lp-steps-grid__n" aria-hidden="true">3</span>
+						<strong>Replay</strong>
+						<p>
+							The same JSON runs without AI: fast in CI, or as a live walkthrough
+							in demo mode inside your real Flutter app.
+						</p>
 					</li>
-				</ul>
-				<div class="lp-cta-row">
-					<a class="lp-btn lp-btn--primary" href="/demo/">Watch the Flutter demo</a>
-					<a class="lp-btn lp-btn--ghost" href="/docs/demo-mode/">Demo mode docs</a>
-					<a class="lp-btn lp-btn--ghost" href="/compare/demo-tools/"
-						>Vs interactive demo tools</a
-					>
-				</div>
+				</ol>
 			</section>
 
-			<section class="lp-shell lp-section" id="problems">
+			<section class="lp-shell lp-section" id="why">
 				<div class="lp-section__head">
-					<h2>Problems Fanny solves</h2>
+					<h2>Why Fanny Flows</h2>
 					<p>
-						Recurring UI testing pain, and how Fanny Flows handles each one on
-						Flutter (all platforms) and on non-Flutter web. Full write-up:{' '}
-						<a href="/docs/problems-fanny-solves/"
-							>Common UI testing problems</a
-						>.
+						Open source and free. Built so QA and developers can share the same
+						flows without a second toolchain.
 					</p>
 				</div>
-				<ul class="lp-problems">
-					<li>
-						<p class="lp-problems__problem">
-							Tests break whenever the UI changes
+				<ul class="lp-benefit-grid">
+					<li class="lp-card">
+						<strong>Deterministic replay</strong>
+						<p>
+							AI helps you create. Replay uses plain JSON only: same steps, same
+							result, every run. No model on the path, and no per-step cost.
 						</p>
-						<p class="lp-problems__how">
-							Stable keys, one-line JSON edits, and selector repair you approve
-							before it lands. No silent auto-heal.
-						</p>
-						<div class="lp-problems__meta">
-							<span class="lp-problems__scope">Both</span>
-							<ul class="lp-problems__links">
-								<li><a href="/docs/selector-repair/">Selector repair</a></li>
-								<li><a href="/docs/why-fanny/">Why Fanny</a></li>
-							</ul>
-						</div>
 					</li>
-					<li>
-						<p class="lp-problems__problem">Flaky tests</p>
-						<p class="lp-problems__how">
-							Explicit waits, retry that marks a step flaky, history, and
-							quarantine in CI. Timing noise stays visible.
+					<li class="lp-card">
+						<strong>Fast for QA and developers</strong>
+						<p>
+							One Flutter dependency. Testers run saved flows in the app; CI fails
+							a broken step the same way. Easy to add, easy to share across the
+							team.
 						</p>
-						<div class="lp-problems__meta">
-							<span class="lp-problems__scope">Flutter · Web waits</span>
-							<ul class="lp-problems__links">
-								<li><a href="/docs/ci-gate/">CI gate</a></li>
-								<li><a href="/docs/reference/">Flow reference</a></li>
-							</ul>
-						</div>
 					</li>
-					<li>
-						<p class="lp-problems__problem">Setup and CI pain</p>
-						<p class="lp-problems__how">
-							Flutter: one dependency and{' '}
-							<code>fanny_gate --install</code>. Web: install Fanny Web from
-							GitHub and run the same flows through Playwright (npm coming
-							soon).
+					<li class="lp-card">
+						<strong>Demo mode on the real app</strong>
+						<p>
+							The same flows power live product demos: typing, taps, and short
+							pauses inside your app, not a screenshot deck. See{' '}
+							<a href="/docs/demo-mode/">demo mode</a>.
 						</p>
-						<div class="lp-problems__meta">
-							<span class="lp-problems__scope">Flutter · Web partial</span>
-							<ul class="lp-problems__links">
-								<li><a href="/docs/quickstart/">Quick start</a></li>
-								<li><a href="/web/">Fanny Web</a></li>
-							</ul>
-						</div>
-					</li>
-					<li>
-						<p class="lp-problems__problem">Slow feedback when a run fails</p>
-						<p class="lp-problems__how">
-							Reports with before/after screenshots and Time Machine on
-							Flutter. Web: JSON and JUnit from the in-app runner and the
-							Playwright adapter, plus Cucumber Messages NDJSON from the in-app
-							runner (Export Cucumber in the Run All summary) or the
-							toCucumberReport SDK function. Time Machine stays Flutter-first.
-						</p>
-						<div class="lp-problems__meta">
-							<span class="lp-problems__scope">Flutter · Web partial</span>
-							<ul class="lp-problems__links">
-								<li><a href="/docs/reports/">Reports</a></li>
-								<li><a href="/docs/time-machine/">Time Machine</a></li>
-							</ul>
-						</div>
-					</li>
-					<li>
-						<p class="lp-problems__problem">
-							Non-coders in QA struggle to author tests
-						</p>
-						<p class="lp-problems__how">
-							Readable JSON, in-app recording, and a HUD anyone with the build
-							can open. Engineering still ships keys and the dependency.
-						</p>
-						<div class="lp-problems__meta">
-							<span class="lp-problems__scope">Both · Partial</span>
-							<ul class="lp-problems__links">
-								<li><a href="/docs/recording/">Recording</a></li>
-								<li><a href="/docs/hud/">HUD</a></li>
-							</ul>
-						</div>
-					</li>
-					<li>
-						<p class="lp-problems__problem">
-							AI agents are costly and non-deterministic at run time
-						</p>
-						<p class="lp-problems__how">
-							AI creates the flow via MCP. Replay is the saved JSON:
-							deterministic, free per run, no model on the path.
-						</p>
-						<div class="lp-problems__meta">
-							<span class="lp-problems__scope">Both</span>
-							<ul class="lp-problems__links">
-								<li><a href="/docs/mcp/">MCP</a></li>
-								<li>
-									<a href="/docs/write-flows-with-ai/">Write flows with AI</a>
-								</li>
-							</ul>
-						</div>
-					</li>
-					<li>
-						<p class="lp-problems__problem">
-							Demos and product tours go stale
-						</p>
-						<p class="lp-problems__how">
-							Demo mode replays the same QA flows inside the real app. When the
-							UI drifts, the run fails like a test.
-						</p>
-						<div class="lp-problems__meta">
-							<span class="lp-problems__scope">Both</span>
-							<ul class="lp-problems__links">
-								<li><a href="/docs/demo-mode/">Demo mode</a></li>
-								<li>
-									<a href="/compare/demo-tools/">Vs demo tools</a>
-								</li>
-							</ul>
-						</div>
 					</li>
 				</ul>
-				<p class="lp-problems__note">
-					Out of scope by design: native OS dialogs and permissions outside the
-					Flutter tree, and pixel visual regression. Details:{' '}
-					<a href="/docs/problems-fanny-solves/#honest-limits">honest limits</a>.
+				<ul class="lp-problem-lines">
+					<li>Brittle selectors and flaky waits</li>
+					<li>Hard CI setup for Flutter UI tests</li>
+					<li>Opaque failures that are slow to debug</li>
+					<li>Stale click-through demos that drift from the product</li>
+				</ul>
+				<p class="lp-section__more">
+					How Fanny Flows handles each case:{' '}
+					<a href="/docs/problems-fanny-solves/">Problems Fanny solves</a>.
 				</p>
 			</section>
 
-			<section class="lp-shell lp-section lp-which" id="which">
+			<section class="lp-shell lp-section" id="which">
 				<div class="lp-section__head">
-					<h2>Which one do I need?</h2>
-					<p>
-						Two libraries, one JSON format. Pick by what your app is built with.
-					</p>
+					<h2>Flutter or web?</h2>
+					<p>Pick the library that matches how your app is built.</p>
 				</div>
-				<div class="lp-which__grid">
-					<article class="lp-which__card">
-						<p class="lp-which__q">
-							Your app is built with Flutter (mobile, desktop or Flutter Web)
-						</p>
-						<p class="lp-which__a">
-							Fanny Flows for Flutter: <code>flutter pub add fanny</code>
-						</p>
-						<p>
-							Works on every Flutter platform, including Flutter Web. Install
-							the <code>fanny</code> package.
-						</p>
-						<p class="lp-inline-links">
-							<a href="/docs/quickstart/">Quick start</a>
-							<span aria-hidden="true">·</span>
-							<a href="/demo/">Flutter live demo</a>
-						</p>
-					</article>
-					<article class="lp-which__card">
-						<p class="lp-which__q">Your web app is not built with Flutter</p>
-						<p class="lp-which__a">Fanny Web</p>
-						<p>
-							Plain JavaScript, React, Vue, and similar. TypeScript library{' '}
-							<code>fanny-web</code>: not for Flutter Web apps. Live demos and
-							guided QA inside the real app (Follow / Fast / Demo); Playwright
-							runs the same flows in CI. The live demo is Field desk: same
-							amber theme, navigation, and screens as Flutter; dark mode,
-							Follow pace, same 22 flow catalogs; Host catalog switch;{' '}
-							<code>ui.screenshot</code> works so <code>guided_tour</code>{' '}
-							passes.
-						</p>
-						<p class="lp-inline-links">
-							<a href="/web/">Fanny Web overview</a>
-							<span aria-hidden="true">·</span>
-							<a href="/demo/web/">Fanny Web Field desk demo</a>
-						</p>
-					</article>
-				</div>
-			</section>
-
-			<ul class="lp-shell lp-trust">
-				<li>
-					<a href="https://pub.dev/packages/fanny" target="_blank" rel="noopener noreferrer"
-						>pub.dev</a
-					>
-				</li>
-				<li>
-					<a
-						href="https://pub.dev/packages/fanny_mcp"
-						target="_blank"
-						rel="noopener noreferrer">fanny_mcp</a
-					>
-				</li>
-				<li>
-					<a
-						href="https://github.com/fannyflows/fanny"
-						target="_blank"
-						rel="noopener noreferrer">GitHub</a
-					>
-				</li>
-				<li><a href="/spec/">Flow Format</a></li>
-			</ul>
-
-			<section class="lp-shell lp-section" id="what-is-fanny">
-				<div class="lp-section__head">
-					<h2>What is Fanny Flows for Flutter?</h2>
-					<p>{entityDefinition}</p>
-				</div>
-				<ul class="lp-define">
-					<li>
-						<strong>Deterministic runs.</strong> AI can draft a flow; Fanny Flows
-						replays the saved JSON without calling a model.
-					</li>
-					<li>
-						<strong>Readable tests.</strong> Each test is a JSON flow your team
-						can review and version with the app.
-					</li>
-					<li>
-						<strong>Inside the app.</strong> QA runs flows from a panel in the
-						app, without a command line.
-					</li>
-					<li>
-						<strong>Shared with CI.</strong> The same flows run under{' '}
-						<code>flutter test</code>, which fails the build if a step fails.
-					</li>
-					<li>
-						<strong>Open source and free.</strong> Apache 2.0. Requires Flutter
-						3.32 or later. We run Fanny Flows in our own Flutter apps on iOS,
-						Android, and the web.
-					</li>
-				</ul>
-			</section>
-
-			<section class="lp-shell lp-section" id="why-fanny">
-				<div class="lp-section__head">
-					<h2>Why use Fanny Flows instead of typical Flutter testing tools?</h2>
-					<p>
-						Fanny Flows covers user journeys inside your Flutter UI. It can replace
-						some of the tests you write in Dart or run through an external
-						driver, and it can sit alongside tools that test native interfaces.
-					</p>
-				</div>
-
-				<div class="lp-table-wrap" tabindex="0" role="region" aria-label="Comparison of Flutter testing tools">
-					<table class="lp-table">
-						<thead>
-							<tr>
-								<th scope="col"></th>
-								<th scope="col">Fanny Flows</th>
-								<th scope="col">
-									<a href="https://appium.io/" target="_blank" rel="noopener noreferrer"
-										>Appium</a
-									>
-								</th>
-								<th scope="col">
-									<a
-										href="https://maestro.mobile.dev/"
-										target="_blank"
-										rel="noopener noreferrer">Maestro</a
-									>
-								</th>
-								<th scope="col">
-									integration_test /{' '}
-									<a
-										href="https://patrol.leancode.co/"
-										target="_blank"
-										rel="noopener noreferrer">Patrol</a
-									>
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<th scope="row">Test format</th>
-								<td>JSON</td>
-								<td>Code, in the language of your Appium client</td>
-								<td>YAML</td>
-								<td>Dart</td>
-							</tr>
-							<tr>
-								<th scope="row">Where tests run</th>
-								<td>Inside the Flutter app</td>
-								<td>Through an Appium server and driver</td>
-								<td>Outside the app, driving the device</td>
-								<td>From a Flutter test target</td>
-							</tr>
-							<tr>
-								<th scope="row">Authoring options</th>
-								<td>
-									Write JSON, record in the app, or use the <code>fanny_mcp</code> server
-								</td>
-								<td>Write automation code</td>
-								<td>Write YAML, use Maestro Studio, or use Maestro MCP</td>
-								<td>Write Dart tests; Patrol also has an MCP server</td>
-							</tr>
-							<tr>
-								<th scope="row">Native permissions and system UI</th>
-								<td>Not supported</td>
-								<td>Supported through its platform drivers</td>
-								<td>Supported</td>
-								<td>Supported by Patrol; limited in integration_test</td>
-							</tr>
-							<tr>
-								<th scope="row">Best fit</th>
-								<td>Shared Flutter UI flows for QA, demos, and CI</td>
-								<td>Native, hybrid, and multi-platform automation</td>
-								<td>Black-box end-to-end tests</td>
-								<td>Developer-written Flutter integration tests</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-
-				<div class="lp-points">
-					<article>
-						<h3>QA can read, run, and fix tests</h3>
-						<p>
-							A tester can record a journey in the app or edit a JSON step
-							without writing Dart. When a step fails, the in-app panel shows
-							which finder failed and what was on screen.
-						</p>
-						<p class="lp-inline-links">
-							<a href="/docs/recording/">Record a flow</a>
-							<span aria-hidden="true">·</span>
-							<a href="/docs/reports/">Read reports</a>
-						</p>
-					</article>
-					<article>
-						<h3>The same flow works in the app and in CI</h3>
-						<p>
-							Bundle flows with the app, load them from a URL, or paste them
-							into the panel. In a flow, you can combine UI steps with actions
-							registered by your app.
-						</p>
-						<p class="lp-inline-links">
-							<a href="/docs/ci-gate/">Run flows in CI</a>
-						</p>
-					</article>
-					<article>
-						<h3>Use AI to write tests, not to run them</h3>
-						<p>
-							An assistant can create a flow through the <code>fanny_mcp</code> server.
-							After you review it, Fanny Flows replays the JSON without calling a
-							model. That is what QA and dev teams need for reliable
-							automation.
-						</p>
-						<p class="lp-inline-links">
-							<a href="/docs/mcp/">See how Fanny Flows works with MCP</a>
-						</p>
-					</article>
-					<article>
-						<h3>When to choose another tool</h3>
-						<p>
-							Fanny Flows only drives Flutter widgets. For OS permission prompts,
-							notifications, native share sheets, WebViews, native maps, or
-							journeys across several apps, use Appium, Maestro, or Patrol.
-							Fanny Flows does not provide a device farm. If you cannot add a library
-							to the app, choose an external tool.
-						</p>
-						<p class="lp-inline-links">
-							<a href="/compare/">Compare Fanny Flows vs Maestro &amp; Appium</a>
-							<span aria-hidden="true">·</span>
-							<a href="/docs/why-fanny/">Why Fanny Flows</a>
-						</p>
-					</article>
-				</div>
-			</section>
-
-			<section class="lp-shell lp-section">
-				<div class="lp-section__head">
-					<h2>Flutter UI testing shared by QA and developers</h2>
-					<p>
-						One JSON format for QA, product, MCP authoring, and release gates: 
-						replayed inside the build you already ship.
-					</p>
-				</div>
-				<div class="lp-bento">
+				<div class="lp-which-grid">
 					<article class="lp-card">
-						<span class="lp-card__icon" aria-hidden="true">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-								<path
-									d="M9 11.5 11 13.5 15.5 9M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"
-									stroke="currentColor"
-									stroke-width="1.8"
-									stroke-linecap="round"
-									stroke-linejoin="round"></path>
-							</svg>
-						</span>
-						<h3>QA and product</h3>
+						<h3>Fanny Flows for Flutter</h3>
 						<p>
-							Record user journeys, run them from the in-app panel, inspect
-							failures with Time Machine, and export step-by-step guides.
+							Every Flutter platform, including Flutter Web. Same package on
+							mobile, desktop, and the web. Install with{' '}
+							<code>flutter pub add fanny</code>.
 						</p>
 					</article>
-					<article class="lp-card">
-						<span class="lp-card__icon" aria-hidden="true">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-								<path
-									d="M8 8h.01M16 8h.01M9.5 15c.9.7 1.9 1 2.5 1s1.6-.3 2.5-1M7 4h10l2 5-7 9-7-9 2-5Z"
-									stroke="currentColor"
-									stroke-width="1.8"
-									stroke-linecap="round"
-									stroke-linejoin="round"></path>
-							</svg>
-						</span>
-						<h3>AI and MCP</h3>
+					<article class="lp-card" id="fanny-web">
+						<h3>Fanny Web</h3>
 						<p>
-							Connect an MCP client to{' '}
-							<a
-								href="https://pub.dev/packages/fanny_mcp"
-								target="_blank"
-								rel="noopener noreferrer">fanny_mcp</a
-							>
-							{' '}to inspect the Flutter app, record steps, and save reviewed
-							flows. Replay stays model-free.
-						</p>
-					</article>
-					<article class="lp-card">
-						<span class="lp-card__icon" aria-hidden="true">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-								<path
-									d="M5 17h14M7 13V7a5 5 0 0 1 10 0v6M9 17v2a3 3 0 0 0 6 0v-2"
-									stroke="currentColor"
-									stroke-width="1.8"
-									stroke-linecap="round"
-									stroke-linejoin="round"></path>
-							</svg>
-						</span>
-						<h3>CI and automation</h3>
-						<p>
-							Run the same flows in CI and export JSON, JUnit, or Cucumber
-							reports. If a selector stops matching, Fanny Flows can suggest a patch
-							for you to review.
+							For non-Flutter web apps (plain JavaScript, React, Vue, and similar).
+							Live demos in the real app; Playwright for CI. Overview on{' '}
+							<a href="/web/">/web/</a>, try the{' '}
+							<a href="/demo/web/">Field desk</a> demo.
 						</p>
 					</article>
 				</div>
 			</section>
 
-			<section class="lp-shell lp-section">
+			<section class="lp-shell lp-section" id="compare">
 				<div class="lp-section__head">
-					<h2>How to automate your first Flutter test</h2>
-					<p>Three steps from zero to a replayable in-app journey.</p>
-				</div>
-				<ol class="lp-steps">
-					<li>
-						<span class="lp-steps__n">1</span>
-						<div>
-							<strong>Add <code>fanny</code> and register UI actions</strong>
-							<p>Install the package and register UI actions in your app.</p>
-						</div>
-					</li>
-					<li>
-						<span class="lp-steps__n">2</span>
-						<div>
-							<strong>Write, record, or create a JSON flow</strong>
-							<p>
-								Write JSON by hand, record a journey in the app, or create one
-								with AI through MCP.
-							</p>
-						</div>
-					</li>
-					<li>
-						<span class="lp-steps__n">3</span>
-						<div>
-							<strong>Run inside the app or in CI</strong>
-							<p>
-								Replay from the panel or gate merges with{' '}
-								<code>flutter test</code> / <code>fanny_ci</code>.
-							</p>
-						</div>
-					</li>
-				</ol>
-				<div class="lp-cta-row">
-					<a class="lp-btn lp-btn--ghost" href="/docs/quickstart/">Quickstart</a>
-					<a class="lp-btn lp-btn--primary" href="/demo/">Open Flutter live demo</a>
-				</div>
-			</section>
-
-			<section class="lp-shell lp-section" id="mcp">
-				<div class="lp-format">
-					<div>
-						<h2>Create Flutter tests with AI through MCP</h2>
-						<p>
-							<code>fanny_mcp</code> connects MCP clients such as GitHub Copilot,
-							Cursor, and Claude Code to a running Flutter app. The assistant can
-							inspect the screen, perform actions, and record them as a flow. The
-							server starts in read-only mode, connects only to a local Dart VM
-							Service, and does not send data to the cloud. After you review the
-							flow, Fanny Flows replays it without a model.
-						</p>
-					</div>
-					<div class="lp-format__links">
-						<a class="lp-btn lp-btn--primary" href="/docs/mcp/"
-							>Set up the Flutter MCP server</a
-						>
-					</div>
-				</div>
-			</section>
-
-			<section class="lp-shell lp-section" id="flow-format">
-				<div class="lp-format">
-					<div>
-						<h2>Flow Format 1.0: an open JSON format for UI tests</h2>
-						<p>
-							Fanny Flows follows Flow Format 1.0, a published specification with
-							a JSON Schema and conformance tests. Your editor can use the schema
-							to validate flows and autocomplete actions. The same format is
-							shared by Fanny Flows for Flutter and by Fanny Web for non-Flutter web
-							apps: two different libraries, one format.
-						</p>
-					</div>
-					<div class="lp-format__links">
-						<a class="lp-btn lp-btn--ghost" href="/schema/1.0.json">Schema 1.0</a>
-						<a class="lp-btn lp-btn--primary" href="/spec/">Read the spec</a>
-					</div>
-				</div>
-			</section>
-
-			<section class="lp-shell lp-section" id="fanny-web">
-				<div class="lp-section__head">
-					<h2>Fanny Web for non-Flutter web apps</h2>
-					<p>
-						<strong>Fanny Web</strong> is Fanny Flows for the web, a separate
-						project. It is not the Flutter package, and you do not need it for
-						Flutter Web. Lead with live demos: Fanny runs real UI flows inside
-						your app with Follow / Fast / Demo paces. Playwright is the CI
-						layer. Fanny writes and shows your flows inside the app; Playwright
-						runs them in CI. The <a href="/demo/">Flutter live demo</a> is a
-						Flutter app running on Flutter Web. The{' '}
-						<a href="/demo/web/">Fanny Web demo</a> is Field desk, the Flutter
-						example ported to the web. Full overview:{' '}
-						<a href="/web/">/web/</a>.
+					<h2>How Fanny Flows compares</h2>
+					<p class="lp-prose">
+						Fanny Flows runs inside your Flutter app as JSON flows shared by QA and
+						developers. Tools like Appium and Maestro are stronger when you need
+						native OS UI, other apps, or a device farm. Fanny Flows is a partial
+						alternative for Flutter journeys and a complement when you still need
+						that broader coverage outside the Flutter widget tree.
 					</p>
-				</div>
-				<div class="lp-web-card">
-					<p>
-						<a href="/web/">Fanny Web</a>
-						{' '}
-						(<a
-							href="https://github.com/fannyflows/fanny-web"
-							target="_blank"
-							rel="noopener noreferrer">fanny-web</a
-						>) is an early-stage TypeScript library (MIT) for regular web apps that
-						are <em>not</em> built with Flutter. Install from the GitHub repo for
-						now; the npm package is coming soon.
+					<p class="lp-prose lp-prose--follow">
+						Details on the <a href="/compare/">compare</a> pages, including{' '}
+						<a href="/compare/maestro/">Maestro</a> and{' '}
+						<a href="/compare/appium/">Appium</a>. Flow files follow{' '}
+						<a href="/spec/">Flow Format 1.0</a>.
 					</p>
-					<ul class="lp-define">
-						<li>
-							<strong>Demo mode first.</strong> Show the real app live (product
-							demos, guided tours, guided manual QA) with the same HUD paces as
-							Flutter.
-						</li>
-						<li>
-							<strong>Playwright’s companion.</strong> Fanny shows flows live in
-							the app; Playwright runs them in CI via{' '}
-							<code>fanny-web/playwright</code>. Fanny Web has no CI runner of
-							its own, no browser grid, and no visual regression. Playwright
-							does that.
-						</li>
-						<li>
-							<strong>Same format, different runtime.</strong> Shares Flow Format
-							1.0 with Fanny Flows for Flutter. Features such as{' '}
-							<code>flutter test</code> gates belong to the Flutter package; web
-							agents use <code>fanny-web-mcp</code>. Both Fanny for Flutter and
-							Fanny for web export Cucumber Messages NDJSON (on web, use{' '}
-							<strong>Export Cucumber</strong> in the Run All summary, or the{' '}
-							<code>toCucumberReport</code> SDK function).
-						</li>
-					</ul>
-					<div class="lp-cta-row">
-						<a class="lp-btn lp-btn--primary" href="/web/">Fanny Web overview</a>
-						<a class="lp-btn lp-btn--ghost" href="/demo/web/">Try Field desk demo</a>
-						<a
-							class="lp-btn lp-btn--ghost"
-							href="https://github.com/fannyflows/fanny-web"
-							target="_blank"
-							rel="noopener noreferrer">Fanny Web on GitHub</a
-						>
-					</div>
 				</div>
 			</section>
 
 			<section class="lp-shell lp-section" id="faq">
 				<div class="lp-section__head">
-					<h2>Flutter test automation FAQ</h2>
-					<p>Short answers for QA leads and developers evaluating Fanny Flows.</p>
+					<h2>FAQ</h2>
+					<p>Short answers to the questions teams ask first.</p>
 				</div>
 				<div class="lp-faq">
 					{
@@ -1158,26 +577,18 @@ const jsonLdString = JSON.stringify(jsonLd);
 			</section>
 
 			<section class="lp-shell lp-section" id="start">
-				<div class="lp-format lp-format--cta">
-					<div>
-						<h2>Start automating your Flutter app</h2>
-						<p>
-							Add Fanny Flows to your Flutter app with <code>flutter pub add fanny</code>
-							and turn a user journey into a repeatable, deterministic test. 
-							open source and free.
-						</p>
-					</div>
-					<div class="lp-format__links">
+				<div class="lp-closing lp-card">
+					<h2>Start with Flutter</h2>
+					<p>
+						Add <code>fanny</code> to your app, run a first flow from the docs, or
+						watch Field desk in the browser. Optional MCP server:{' '}
+						<code>fanny_mcp</code>.
+					</p>
+					<div class="lp-cta-row">
 						<a class="lp-btn lp-btn--primary" href="/docs/quickstart/"
-							>Get started</a
+							>Quick start</a
 						>
-						<a class="lp-btn lp-btn--ghost" href="/demo/">Try the Flutter live demo</a>
-						<a
-							class="lp-btn lp-btn--ghost"
-							href="https://github.com/fannyflows/fanny"
-							target="_blank"
-							rel="noopener noreferrer">View on GitHub</a
-						>
+						<a class="lp-btn lp-btn--ghost" href="/demo/">Live demo</a>
 					</div>
 				</div>
 			</section>
@@ -1203,17 +614,10 @@ const jsonLdString = JSON.stringify(jsonLd);
 						>
 					</li>
 					<li><a href="/web/">Fanny Web</a></li>
-					<li>
-						<a
-							href="https://github.com/fannyflows/fanny-web"
-							target="_blank"
-							rel="noopener noreferrer">fanny-web</a
-						>
-					</li>
 					<li><a href="/compare/">Compare</a></li>
 					<li><a href="/docs/">Docs</a></li>
 					<li><a href="/spec/">Flow Format</a></li>
-					<li><a href="/demo/">Flutter live demo (Flutter Web)</a></li>
+					<li><a href="/demo/">Live demo</a></li>
 					<li><a href="/demo/web/">Fanny Web demo</a></li>
 					<li>
 						<a
